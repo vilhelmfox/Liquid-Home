@@ -4,9 +4,15 @@
   <p>Glass-style dashboard for iPad Air 1 and other screens, powered by Home Assistant.</p>
 </div>
 
-# Liquid Home 2.1.0
+# Liquid Home 2.2.0
 
-## What's new
+## What's new in 2.2.0
+- **Settings directly on the iPad:** tap the gear icon to change language, wallpapers and photos, screensaver timeout and tap behavior, add/rename/delete dashboard pages and manage notifications. Hold the screensaver to access settings without leaving it. **Dashboard tile types, Home Assistant entity assignments, icons and tile contents are still configured on the phone.**
+- **18 languages throughout the main interface:** English by default; local translations for setup, wizard, device categories, icons, settings, pages, notifications and clock dates. Home Assistant entity names and user-entered labels remain unchanged. Some diagnostic text from Home Assistant itself is not translated.
+- **No Apply button for sliders:** curtains, light brightness/color, music volume and other adjustable controls send updates while you move the slider, with throttling and the last position sent on release. The control responds immediately; the physical device's speed depends on its motor and Home Assistant integration.
+- **Smoother old-iPad experience:** the dashboard does not redraw on status polling, and blur and animations are restrained for iOS 12. The iPad settings panel scrolls, while the dashboard remains fixed.
+
+## Previously added in 2.1.0
 - **Multiple dashboard pages**: up to eight pages, six tiles on each. Switch using the arrows on the iPad. Add, rename or delete pages from the paired phone editor.
 - **Material Symbols**: searchable catalog of **4,304** icon names sourced from Google's official Material Symbols Outlined codepoints. Pick any icon for a tile. The editor uses the Google Fonts stylesheet to render these; the iPad retains an emoji fallback if fonts do not load.
 - **More tile styling**: choose an accent/border color and an icon size per tile.
