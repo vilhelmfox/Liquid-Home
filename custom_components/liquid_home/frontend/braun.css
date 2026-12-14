@@ -1,0 +1,62 @@
+/* Liquid Home — Braun / Rams. iOS 12 compatible; all dimensions CSS px. */
+:root{--surface:#F3F2EE;--paper:#FFFFFF;--ink:#181818;--muted:#66645F;--line:#CBC9C4;--accent:#EA580C;--radius:8px;--motion:180ms}
+html,body{background:var(--surface);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{background:var(--surface)}
+#backdrop{background:var(--surface)!important}
+#scenery,.mountain,.lake,#veil{display:none!important}
+#bgPhoto{opacity:.08;filter:grayscale(100%);-webkit-filter:grayscale(100%)}
+#dashboard{background:var(--surface)!important;color:var(--ink);padding:14px 18px 22px}
+#head{height:74px;border-bottom:1px solid var(--ink);margin-bottom:13px;padding:0 1px 9px}
+#head strong{font-size:23px;font-weight:700;letter-spacing:-.6px}
+#head small{color:var(--muted);font-size:11px;letter-spacing:.065em;text-transform:uppercase}
+.brandIcon{width:34px;height:34px;border-radius:8px;filter:grayscale(100%);-webkit-filter:grayscale(100%)}
+#headButtons{gap:6px}
+.round,#pageNav button{background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:8px!important;box-shadow:none!important;min-height:42px}
+.round:active,#pageNav button:active{border-color:var(--accent)!important;background:#F7E8DE!important}
+#grid{height:calc(100% - 102px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:38px}
+.slot,.slot.musicbox,.slot.empty{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none;padding:17px}
+.slot{transition:border-color var(--motion) ease,background-color var(--motion) ease,transform var(--motion) ease!important;-webkit-transition:border-color var(--motion) ease,background-color var(--motion) ease,-webkit-transform var(--motion) ease!important}
+.slot:active{background:#F9F2EC!important;border-color:var(--accent)!important;-webkit-transform:scale(.992)!important;transform:scale(.992)!important}
+.slot b{font-size:18px;font-weight:650;letter-spacing:-.025em}
+.slot p{color:var(--muted);opacity:1;font-size:12px}
+.slot .ico,.slot .material-symbols-outlined{color:var(--ink)}
+.slot .value,.slot .tinyClock,.slot .musicPlayIndicator{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:-.035em;color:var(--ink)}
+.slot .value{font-size:31px;font-weight:500}
+.slot .tinyClock{font-size:37px;font-weight:400}
+.slot.empty{color:var(--muted)!important;border-style:dashed!important}
+.slot .editMark{border-radius:4px;background:var(--accent);color:white}
+.slot .musicbuttons button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+body.pair-mode .slot{outline:2px solid var(--line)!important;outline-offset:-3px}
+body.pair-mode .slot.pair-selected{outline:2px solid var(--accent)!important;background:#FBF2EC!important}
+#pageNav{bottom:8px;color:var(--ink)}
+#pageLabel{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:12px}
+.toast{border-radius:8px;background:var(--paper);border:1px solid var(--ink);box-shadow:0 5px 16px rgba(0,0,0,.08);-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}
+.toast small{color:var(--muted)}
+#saver{background:var(--surface);color:var(--ink)}
+#glassClock{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:400;letter-spacing:-.07em;background:none!important;-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important;text-shadow:none!important;filter:none!important}
+#glassDate,#tapHint{color:var(--muted);text-shadow:none!important}
+#pairPanel{background:var(--surface);color:var(--ink)}
+#pairCard,#lightCard,#curtainCard,#musicCard,#deviceCard,.localSettingsCard{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#pairPanel p,#lightCard p,#curtainCard p,#musicCard p{color:var(--muted)}
+#pairQR{border:1px solid var(--line);border-radius:8px}
+#pairPanel button,#lightCard button,#curtainCard button,#musicCard button,#deviceCard button,.localSettingsCard button{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
+#pairPanel button:active,#lightCard button:active,#curtainCard button:active,#musicCard button:active,#deviceCard button:active,.localSettingsCard button:active{border-color:var(--accent)!important;color:var(--accent)!important}
+#lightOverlay,#curtainOverlay,#musicOverlay,#deviceOverlay,#localSettings{background:rgba(24,24,24,.55)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#localSettings{color:var(--ink)}
+.localSettingsCard h2,.localSettingsCard h3{letter-spacing:-.025em}
+.localSettingsCard label{color:var(--muted)}
+.localSettingsCard input,.localSettingsCard select,.localSettingsCard textarea,#deviceCard select,#deviceCard input{background:#FFF;color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:none}
+.localSettingsCard input:focus,.localSettingsCard select:focus,.localSettingsCard textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+#localNotificationSettings{border-color:var(--line)}
+#lightCard input[type=range]::-webkit-slider-runnable-track,#curtainPosition::-webkit-slider-runnable-track{height:6px;border-radius:2px;background:#D9D7D1}
+#lightCard #lightHue::-webkit-slider-runnable-track{background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,magenta,red)}
+#lightCard input[type=range]::-webkit-slider-thumb,#curtainPosition::-webkit-slider-thumb{height:23px;width:23px;margin-top:-9px;border:2px solid var(--ink);border-radius:5px;background:var(--paper);box-shadow:none}
+input[type=range]{accent-color:var(--accent)}
+#safariTip{color:var(--muted)}
+/* Editorial motion: no animated entrance for each polling refresh. */
+#dashboard .slot,#glassClock,#glassDate{animation:none!important;-webkit-animation:none!important}
+.toast{animation:braunNotice .2s ease-out both!important;-webkit-animation:braunNotice .2s ease-out both!important}
+@-webkit-keyframes braunNotice{from{opacity:0;-webkit-transform:translateY(-5px)}to{opacity:1;-webkit-transform:translateY(0)}}
+@keyframes braunNotice{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){#dashboard{padding:10px}#head{height:58px;margin-bottom:8px}#grid{height:calc(100% - 79px);gap:6px;padding-bottom:36px}.slot{padding:11px}.slot b{font-size:15px}.slot .value{font-size:22px}#head strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;-webkit-animation:none!important;transition:none!important;-webkit-transition:none!important}}
