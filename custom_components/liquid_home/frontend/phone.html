@@ -29,26 +29,26 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <div class="glass" id="pagesPanel"><h2 id="pagesTitle">Dashboard pages</h2><p class="muted" id="pagesHelp">Use ‹ and › on the iPad to switch pages. Each page has six tiles.</p>
 <div id="activePageName">Home · 1/1</div><label for="newPageName" id="pageNameLabel">Page name</label><input id="newPageName" maxlength="48" placeholder="e.g. Upstairs">
 <button id="addPage" type="button">＋ Add page</button><button id="renamePage" type="button">Rename current page</button>
-<button id="deletePage" type="button">Delete current page</button><div id="pageMessage" class="muted"></div></div><div class="glass"><b>Pauseskærm</b><p class="muted">Bestem hvad et tryk på uret eller baggrunden skal gøre.</p>
-<label for="tapActionPhone">Når man trykker på pauseskærmen</label>
-<select id="tapActionPhone"><option value="dashboard">Åbn dashboardet (3 × 2)</option>
-<option value="qr">Vis QR kode</option>
-<option value="none">Gør ingenting</option></select>
-<button id="saveTapPhone" type="button">Gem trykhandling</button><div id="tapMessage" class="muted"></div></div>
+<button id="deletePage" type="button">Delete current page</button><div id="pageMessage" class="muted"></div></div><div class="glass"><b>Screensaver</b><p class="muted">Bestem hvad et tryk på uret eller baggrunden skal gøre.</p>
+<label for="tapActionPhone">When the screensaver is tapped</label>
+<select id="tapActionPhone"><option value="dashboard">Open dashboard (3 × 2)</option>
+<option value="qr">Show QR code</option>
+<option value="none">Do nothing</option></select>
+<button id="saveTapPhone" type="button">Save tap action</button><div id="tapMessage" class="muted"></div></div>
 
-<div class="glass"><h2>Baggrund</h2><p class="muted">Vælg et foto på telefonen, eller brug et naturbillede. Billedet sendes til iPad'en i lille, kompatibelt JPG format.</p>
+<div class="glass"><h2>Background</h2><p class="muted">Vælg et foto på telefonen, eller brug et naturbillede. Billedet sendes til iPad'en i lille, kompatibelt JPG format.</p>
 <label for="backgroundFile">Vælg billede</label><input id="backgroundFile" type="file" accept="image/*">
 <button id="savePhoto" type="button">Brug dette billede</button>
 <button id="naturePhoto" type="button">Naturfotos: Skift automatisk hver time</button><button id="natureOff" type="button">Slå automatisk skift fra</button>
 <button id="clearPhoto" type="button">Standardbaggrund</button>
 <div id="backgroundMessage" class="muted"></div></div>
-<div class="glass"><h2>Pauseskærm</h2><label for="idlePhone">Tilbage til pauseskærm efter antal minutter (0 = aldrig)</label>
-<input id="idlePhone" type="number" min="0" max="120" value="2"><button id="saveIdlePhone" type="button">Gem tid</button><div id="idleMessage" class="muted"></div></div>
-<div class="glass"><h2>Notifikationer</h2><p class="muted">Vis et kort over uret, når en Home Assistant sensor ændrer tilstand. Virker kun med aktiv HA forbindelse, mens iPad'en er åben.</p>
-<label for="ruleSearch">Søg efter sensor eller enhed</label><input id="ruleSearch" type="search" placeholder="Fx hoveddør, bevægelse eller temperatur" autocomplete="off">
-<label for="ruleEntitySelect">Vælg enhed til notifikation</label><select id="ruleEntitySelect"><option value="">— Hent enheder fra Home Assistant —</option></select>
+<div class="glass"><h2>Pauseskærm</h2><label for="idlePhone">Return to screensaver after minutes (0 = never)</label>
+<input id="idlePhone" type="number" min="0" max="120" value="2"><button id="saveIdlePhone" type="button">Save time</button><div id="idleMessage" class="muted"></div></div>
+<div class="glass"><h2>Notifications</h2><p class="muted">Vis et kort over uret, når en Home Assistant sensor ændrer tilstand. Virker kun med aktiv HA forbindelse, mens iPad'en er åben.</p>
+<label for="ruleSearch">Search for a sensor or device</label><input id="ruleSearch" type="search" placeholder="Fx hoveddør, bevægelse eller temperatur" autocomplete="off">
+<label for="ruleEntitySelect">Notification device</label><select id="ruleEntitySelect"><option value="">— Hent enheder fra Home Assistant —</option></select>
 <details><summary class="muted">Avanceret: Angiv entity ID manuelt</summary><input id="ruleEntity" placeholder="binary_sensor.hoveddor" autocapitalize="none"></details>
-<label for="ruleEmoji">Emoji til notifikationen</label>
+<label for="ruleEmoji">Notification emoji</label>
  <select id="ruleEmoji">
  <option value="🔔">🔔 Klokke</option><option value="🚪">🚪 Dør</option><option value="🔓">🔓 Åben</option><option value="🔒">🔒 Låst</option>
  <option value="💡">💡 Lys</option><option value="🏠">🏠 Hjem</option><option value="👤">👤 Bevægelse</option><option value="📦">📦 Pakke</option>
@@ -56,16 +56,16 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
  <option value="🪟">🪟 Vindue</option><option value="🐕">🐕 Hund</option><option value="✅">✅ OK</option><option value="❌">❌ Fejl</option>
  <option value="🎵">🎵 Musik</option><option value="🔋">🔋 Batteri</option><option value="📱">📱 Telefon</option><option value="🚨">🚨 Alarm</option>
  </select>
- <label>Tilstand</label><input id="ruleState" value="on" autocapitalize="none">
-<label>Overskrift</label><input id="ruleTitle" placeholder="Døren er åbnet">
-<label>Beskrivelse</label><input id="ruleBody" placeholder="Hoveddøren blev åbnet">
-<button id="addRulePhone" type="button">Tilføj regel</button><button id="testRulePhone" type="button">Vis test på iPad</button>
+ <label>State</label><input id="ruleState" value="on" autocapitalize="none">
+<label>Title</label><input id="ruleTitle" placeholder="Døren er åbnet">
+<label>Description</label><input id="ruleBody" placeholder="Hoveddøren blev åbnet">
+<button id="addRulePhone" type="button">Add rule</button><button id="testRulePhone" type="button">Test on iPad</button>
 <div id="rulesList"></div><div id="rulesMessage" class="muted"></div></div>
-<div class="glass"><h2>Forbind til Home Assistant</h2><p class="muted">Indtast den kode, som Home Assistant genererede, da du tilføjede Liquid Home. Du kan altid finde den under Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer. Intet Long-Lived Access Token er nødvendigt.</p>
+<div class="glass"><h2>Connect to Home Assistant</h2><p class="muted">Indtast den kode, som Home Assistant genererede, da du tilføjede Liquid Home. Du kan altid finde den under Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer. Intet Long-Lived Access Token er nødvendigt.</p>
 <label>Liquid Home adgangskode (mindst 12 tegn)</label><input id="haTokenPhone" type="password" autocomplete="off">
-<button id="connectPhone" type="button">Forbind iPad til HA</button><button id="disconnectPhone" type="button">Afbryd iPad</button><div id="connectionMessage" class="muted"></div></div>
-<div class="glass"><h2>Forenklet opsætning</h2><p class="muted">Vælg først et af de seks felter på iPad'en, og vælg derefter hvad det skal gøre. Dropdownmenuerne viser dine Home Assistant enheder automatisk.</p>
-<button id="loadEntities" type="button">↻ Hent enheder fra Home Assistant</button><div id="entityStatus" class="muted">Forbind først med den automatisk genererede parringskode ovenfor.</div></div>
+<button id="connectPhone" type="button">Connect iPad to Home Assistant</button><button id="disconnectPhone" type="button">Disconnect iPad</button><div id="connectionMessage" class="muted"></div></div>
+<div class="glass"><h2>Simple setup</h2><p class="muted">Vælg først et af de seks felter på iPad'en, og vælg derefter hvad det skal gøre. Dropdownmenuerne viser dine Home Assistant enheder automatisk.</p>
+<button id="loadEntities" type="button">↻ Load devices from Home Assistant</button><div id="entityStatus" class="muted">Forbind først med den automatisk genererede parringskode ovenfor.</div></div>
 <div class="glass"><div id="status">Opretter forbindelse …</div><div id="slotHint" class="chip">Afventer valg på iPad</div><form id="form"><label for="kind" id="kindLabel">Tile type</label><select id="kind"><option value="empty">＋ Empty</option><option value="clock">🕒 Clock</option><option value="light">💡 Light</option>
 <option value="switch">🔌 Switch / fan</option><option value="music">🎵 Music player</option><option value="cover">🪟 Blind / curtain</option>
 <option value="sensor">🌡️ Sensor / weather</option><option value="text">✏️ Text</option>
@@ -84,9 +84,9 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <select id="iconResults" size="5"><option value="">Default icon</option></select>
 <label for="accentColor" id="accentLabel">Tile accent color</label><input id="accentColor" type="color" value="#86c5f8">
 <label for="iconSize" id="iconSizeLabel">Icon size</label><select id="iconSize"><option value="24">Small</option><option value="32" selected>Medium</option><option value="40">Large</option></select>
-</div><div id="nameSettings"><label for="label">Navn (valgfrit)</label><input id="label" placeholder="Fx Køkkenlys"></div><div id="textSettings"><label for="value">Tekst / indhold</label><input id="value" placeholder="Fx Velkommen hjem"></div><div id="entitySettings"><label for="deviceFilter" id="deviceFilterLabel">Device category</label><select id="deviceFilter"><option value="all">Alle enheder</option><option value="light">💡 Lys</option><option value="cover">🪟 Gardiner</option><option value="media_player">♫ Musikafspillere</option><option value="switch">🔌 Kontakter</option><option value="sensor">🌡 Sensorer</option><option value="other">Andre</option></select>
+</div><div id="nameSettings"><label for="label">Navn (valgfrit)</label><input id="label" placeholder="Fx Køkkenlys"></div><div id="textSettings"><label for="value">Tekst / indhold</label><input id="value" placeholder="Fx Velkommen hjem"></div><div id="entitySettings"><label for="deviceFilter" id="deviceFilterLabel">Device category</label><select id="deviceFilter"><option value="all">All devices</option><option value="light">💡 Lights</option><option value="cover">🪟 Blinds</option><option value="media_player">♫ Media players</option><option value="switch">🔌 Switches</option><option value="sensor">🌡 Sensors</option><option value="other">Other</option></select>
 <label for="entitySearch" id="deviceSearchLabel">Search devices</label><input id="entitySearch" type="search" placeholder="Søg på navn eller entity ID, fx køkken" autocomplete="off"><label for="entitySelect" id="deviceSelectLabel">Choose a device</label><select id="entitySelect"><option value="">— Vælg fra Home Assistant —</option></select>
-<details><summary class="muted">Avanceret: indtast entity ID selv</summary><input id="entity" autocapitalize="none" autocomplete="off" placeholder="Fx light.koekken"></details></div><div id="legacyActions" style="display:none"><label for="quickAction">Hvad skal feltet gøre?</label><select id="quickAction">
+<details><summary class="muted">Advanced: enter entity ID manually</summary><input id="entity" autocapitalize="none" autocomplete="off" placeholder="Fx light.koekken"></details></div><div id="legacyActions" style="display:none"><label for="quickAction">Hvad skal feltet gøre?</label><select id="quickAction">
 <option value="toggle">Tænd / sluk lys eller kontakt · Åbn / luk gardin</option>
 <option value="music">Musik: Afspil, pause, næste og forrige</option>
 <option value="sensor">Vis status / temperatur</option><option value="none">Kun visning</option>
@@ -94,14 +94,14 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <details id="advancedBox"><summary class="muted">Avancerede handlinger</summary><label for="service">Home Assistant handling</label><input id="service" autocapitalize="none" autocomplete="off" placeholder="Fx light.toggle">
 <label for="tileAction">Trykhandling</label><select id="tileAction"><option value="default">Standard</option><option value="none">Ingen</option><option value="toggle">Tænd / sluk</option><option value="service">Kør handling</option><option value="url">Åbn URL</option><option value="saver">Pauseskærm</option><option value="qr">QR kode</option></select>
 <label for="actionTarget">Mål / URL</label><input id="actionTarget" autocapitalize="none"><label for="actionService">Service</label><input id="actionService" autocapitalize="none"></details>
-</div><div id="mediaOptions" style="display:none"><label for="mediaSource">Sang, playliste eller medie-URI (valgfrit)</label><input id="mediaSource" placeholder="fx media-source://... eller https://..." autocapitalize="none"><label for="mediaType">Medietype</label><select id="mediaType"><option value="music">Musik</option><option value="playlist">Playliste</option><option value="url">URL</option></select><p class="muted">Afspilning af en bestemt sang kræver, at din Home Assistant medieafspiller understøtter medie-URI'en.</p></div><button id="save" type="submit">Save to iPad ✓</button></form><div id="message"></div></div><p class="muted">Forbindelsen udløber automatisk efter 15 minutter. Redigeringen sker lokalt via din Home Assistant, og du skal ikke oprette en konto.</p><div class="glass"><h2>Start forfra</h2><p class="muted">Nulstil Liquid Home på iPad'en og åbn velkomstguiden igen. Dette sletter alle seks felter, baggrund, regler og forbindelsen på iPad'en.</p>
-<button id="resetSetup" type="button" style="background:#ffd8d3;color:#4b1711">Nulstil og start opsætning igen</button><div id="resetMessage" class="muted"></div></div></main>
+</div><div id="mediaOptions" style="display:none"><label for="mediaSource">Sang, playliste eller medie-URI (valgfrit)</label><input id="mediaSource" placeholder="fx media-source://... eller https://..." autocapitalize="none"><label for="mediaType">Medietype</label><select id="mediaType"><option value="music">Musik</option><option value="playlist">Playliste</option><option value="url">URL</option></select><p class="muted">Afspilning af en bestemt sang kræver, at din Home Assistant medieafspiller understøtter medie-URI'en.</p></div><button id="save" type="submit">Save to iPad ✓</button></form><div id="message"></div></div><p class="muted">Forbindelsen udløber automatisk efter 15 minutter. Redigeringen sker lokalt via din Home Assistant, og du skal ikke oprette en konto.</p><div class="glass"><h2>Reset setup</h2><p class="muted">Nulstil Liquid Home på iPad'en og åbn velkomstguiden igen. Dette sletter alle seks felter, baggrund, regler og forbindelsen på iPad'en.</p>
+<button id="resetSetup" type="button" style="background:#ffd8d3;color:#4b1711">Reset and start setup again</button><div id="resetMessage" class="muted"></div></div></main>
 <div id="wizard"><div id="wizardBox">
 <div class="progressText" id="wizardProgress">TRIN 1 AF 4</div>
-<div class="step active" data-step="0"><h2>Velkommen til Liquid Home 👋</h2>
+<div class="step active" data-step="0"><h2>Welcome to Liquid Home 👋</h2>
 <p class="muted">Du er forbundet til iPad'en. Telefonen bruges til at indstille alt. Vi tager de vigtigste valg ét ad gangen.</p>
 <p class="muted">Når du er færdig, vises dit store glasur på iPad'en. Et tryk åbner dit dashboard med seks felter.</p></div>
-<div class="step" data-step="1"><h2>Vælg baggrund</h2><p class="muted">Hvordan skal pauseskærmen se ud?</p>
+<div class="step" data-step="1"><h2>Choose a background</h2><p class="muted">Hvordan skal pauseskærmen se ud?</p>
 <button type="button" class="choice" data-bg="nature">🌲 Naturbilleder, nyt hver time</button>
 <button type="button" class="choice" data-bg="default">🏔 Indbygget landskab (uden internet)</button>
 <button type="button" class="choice" data-bg="custom">🖼 Mit eget billede</button>
@@ -110,10 +110,10 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <p class="muted">Du kan springe dette over. Home Assistant har allerede lavet din parringskode automatisk. Find den under Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer. Du behøver ikke et adgangstoken.</p>
 <label>Liquid Home adgangskode</label><input type="password" id="wizardToken" autocomplete="off" placeholder="Indtast din Liquid Home parringskode">
 <button type="button" id="wizardConnect">Forbind Home Assistant</button><p class="warning">Home Assistant genererer parringskoden automatisk. Find den under Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer. Brug kun et betroet lokalnetværk: HTTP er ikke krypteret.</p><div id="wizardConnectMessage" class="muted"></div></div>
-<div class="step" data-step="3"><h2>Dit dashboard</h2><p class="muted">Nu kan du indrette de seks felter.</p>
+<div class="step" data-step="3"><h2>Your dashboard</h2><p class="muted">Nu kan du indrette de seks felter.</p>
 <p class="muted">Efter du trykker Færdig, åbner du dashboardet på iPad'en. Scan QR koden igen, og tryk på det felt du vil indstille. På telefonen vælger du lys, gardiner, musik, sensor eller andet.</p>
 <p class="muted">Kort tryk på lys og gardiner styrer dem. Langt tryk åbner ekstra betjening.</p></div>
-<div class="nav"><button type="button" class="secondary" id="wizardBack">Tilbage</button><button type="button" id="wizardNext">Fortsæt</button></div>
+<div class="nav"><button type="button" class="secondary" id="wizardBack">Back</button><button type="button" id="wizardNext">Continue</button></div>
 <div class="muted" id="wizardMessage"></div></div></div><script>
 (function(){'use strict';
 function el(x){return document.getElementById(x)}
