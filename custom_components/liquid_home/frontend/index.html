@@ -120,8 +120,8 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 #localSettingsMessage{min-height:18px}
 </style></head><body>
 <div id="backdrop"><div id="scenery"></div><div class="mountain far"></div><div class="mountain near"></div><div class="lake"></div><img id="bgPhoto" alt=""><div id="veil"></div></div>
-<div id="saver" class="screen" role="button" tabindex="0" aria-label="Pauseskærm"><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tryk for at åbne dashboardet</div></div>
-<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid" data-no-i18n></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel" data-no-i18n>Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
+<div id="saver" class="screen" role="button" tabindex="0" aria-label="Screensaver"><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tap to open dashboard</div></div>
+<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Customize with your phone</small></div></div><div id="headButtons"><button class="round" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button><button class="round" id="soundBtn" title="Test notification sound">🔊</button><button class="round" id="editBtn" title="Edit on phone">▦</button><button class="round" id="sleepBtn" title="Back to screensaver">◌</button></div></div><div id="grid" data-no-i18n></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel" data-no-i18n>Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
 <div id="localSettings" role="dialog" aria-modal="true" aria-label="Dashboard settings" style="display:none">
 <div class="localSettingsCard">
 <h2 id="localSettingsHeading" data-i18n="settings">Dashboard settings</h2>
@@ -158,21 +158,21 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div class="settingsRow"><button id="localPhoneEdit" data-i18n="editPhone" type="button">Edit device tiles on phone</button><button id="localCloseSettings" data-i18n="done" type="button">Done</button></div>
 </div></div>
 <div id="toastStack" data-no-i18n aria-live="polite"></div><div id="safariTip" data-i18n="safariTip">Hide Safari controls: Share → Add to Home Screen, then open the icon</div>
-<div id="pairPanel"><div id="pairCard"><div id="setupIntro"><img class="setupBrand" src="/liquid_home/logo.png" alt=""><span data-i18n="pairWelcome">Welcome to Liquid Home</span></div><h2 id="pairTitle">Tilpas med telefonen</h2><p><b>1.</b> <span data-i18n="pairScan">Scan the QR code with your phone.</span><br><b>2.</b> <span data-i18n="pairClose">Close this window and tap the tile you want to edit on the iPad.</span><br><b>3.</b> <span data-i18n="pairSave">Choose content and save it on your phone.</span></p><img id="pairQR" alt="QR kode til telefonens editor"><p id="pairStatus">Opretter sikker forbindelse …</p><button id="pairContinue" type="button">Vælg et felt på iPad →</button><button id="pairEnd" type="button">Afslut redigering</button></div></div>
-<div id="lightOverlay" role="dialog" aria-label="Avanceret lysstyring">
+<div id="pairPanel"><div id="pairCard"><div id="setupIntro"><img class="setupBrand" src="/liquid_home/logo.png" alt=""><span data-i18n="pairWelcome">Welcome to Liquid Home</span></div><h2 id="pairTitle">Customize with your phone</h2><p><b>1.</b> <span data-i18n="pairScan">Scan the QR code with your phone.</span><br><b>2.</b> <span data-i18n="pairClose">Close this window and tap the tile you want to edit on the iPad.</span><br><b>3.</b> <span data-i18n="pairSave">Choose content and save it on your phone.</span></p><img id="pairQR" alt="QR code for phone editor"><p id="pairStatus">Establishing a secure connection…</p><button id="pairContinue" type="button">Select a tile on your iPad →</button><button id="pairEnd" type="button">Finish editing</button></div></div>
+<div id="lightOverlay" role="dialog" aria-label="Light controls">
 <div id="lightCard">
-<h2 id="lightTitle">Lys</h2>
+<h2 id="lightTitle">Light</h2>
 <p data-i18n="lightInstructions">Hold a light tile to adjust brightness and color. Tap it to turn it on or off.</p>
-<label class="lightLabel" for="lightBrightness"><span>Lysstyrke</span><b id="lightBrightnessValue">75 %</b></label>
+<label class="lightLabel" for="lightBrightness"><span>Brightness</span><b id="lightBrightnessValue">75 %</b></label>
 <input id="lightBrightness" type="range" min="1" max="100" value="75">
 <label class="lightLabel" for="lightHue"><span>Farve</span><b id="lightHueValue">180°</b></label>
 <input id="lightHue" type="range" min="0" max="360" value="180">
 <div class="lightActions"><button id="lightClose" type="button">Close</button></div>
 <div id="lightFeedback" aria-live="polite"></div>
 </div></div>
-<div id="curtainOverlay" role="dialog" aria-label="Avanceret gardinstyring"><div id="curtainCard">
-<h2 id="curtainTitle">Gardiner</h2><p data-i18n="curtainInstructions">Tap to open or close. Hold to set an exact position.</p>
-<div class="lightLabel"><span>Åbning</span><b id="curtainPercent">50 %</b></div>
+<div id="curtainOverlay" role="dialog" aria-label="Blind controls"><div id="curtainCard">
+<h2 id="curtainTitle">Blinds</h2><p data-i18n="curtainInstructions">Tap to open or close. Hold to set an exact position.</p>
+<div class="lightLabel"><span>Opening</span><b id="curtainPercent">50 %</b></div>
 <input type="range" min="0" max="100" value="50" id="curtainPosition">
 <div class="lightActions"><button id="curtainCloseAll" data-i18n="closeAll">Close completely</button><button id="curtainOpenAll" data-i18n="openAll">Open completely</button></div>
 <div class="lightActions"><button id="curtainDismiss">Close</button></div>
@@ -183,16 +183,16 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div id="deviceFeedback" style="font-size:13px;margin:12px 0"></div>
 
 <button id="deviceClose" type="button" style="width:100%;min-height:44px;margin:4px 0">Close</button></div></div>
-<div id="musicOverlay" role="dialog" aria-label="Musikstyring"><div id="musicCard">
-<div style="color:#bde4ff;font-size:12px;letter-spacing:2px">MUSIK</div><h2 id="musicPlayerTitle">Musik</h2>
+<div id="musicOverlay" role="dialog" aria-label="Musicstyring"><div id="musicCard">
+<div style="color:#bde4ff;font-size:12px;letter-spacing:2px">MUSIC</div><h2 id="musicPlayerTitle">Music</h2>
 <div id="musicAlbumArt" style="width:110px;height:110px;margin:8px auto;background:rgba(255,255,255,.12);border-radius:20px;background-size:cover;background-position:center"></div>
-<p id="musicNowPlaying">Vælg en medieafspiller på telefonen.</p>
+<p id="musicNowPlaying">Choose a media player on your phone.</p>
 <label class="lightLabel" for="musicVolume"><span>Lydstyrke</span><b id="musicVolumeValue">50 %</b></label><input id="musicVolume" type="range" min="0" max="100" value="50" style="width:100%">
 
 <div class="musicRow"><button type="button" id="musicPrev">⏮</button><button type="button" id="musicToggle">⏯</button><button type="button" id="musicNext">⏭</button></div>
-<button id="musicPlayMedia" type="button">▶ Afspil valgt sang eller playliste</button>
+<button id="musicPlayMedia" type="button">▶ Play selected song or playlist</button>
 <div id="musicFeedback" style="font-size:12px;min-height:21px;margin:10px 0"></div>
-<button id="musicDismiss" type="button">Luk</button>
+<button id="musicDismiss" type="button">Close</button>
 </div></div>
 <script src="/liquid_home/locales.js"></script>
 <script>
@@ -236,7 +236,7 @@ function handlePageAction(u){
  else if(op==='delete'&&config.pages.length>1){config.pages.splice(config.pageIndex,1);config.pageIndex=Math.min(config.pageIndex,config.pages.length-1);}
  config.slots=config.pages[config.pageIndex].slots;pair.selected=-1;save();draw();syncPages();
 }
-function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Kunne ikke gemme','Billedet kan være for stort. Prøv et mindre foto.','⚠');return false;}}
+function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Could not save','The photo may be too large. Try a smaller one.','⚠');return false;}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}ensurePages();}
 function localSettingsOpen(){
  ensurePages();lastTouch=Date.now();el('localSettings').style.display='block';if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(el('localSettings'),config.language||'en');
@@ -362,10 +362,10 @@ function cycleNature(force){
 }
 function applyBackground(){if(config.backgroundMode==='nature'){if(config.natureIndex>=0&&config.natureIndex<nature.length)setBackground(nature[config.natureIndex]);cycleNature(config.natureIndex<0);}else if(config.backgroundMode==='custom')setBackground(config.bg);else setBackground('');}
 
-function deviceError(result){return result&&result.error?result.error:'Tjek Home Assistant forbindelsen og vælg en styrbar enhed.';}
+function deviceError(result){return result&&result.error?result.error:'Check your Home Assistant connection and select a controllable device.';}
 function tileService(entity,svc){
  var parts=(svc||'').split('.');if(!entity||parts.length!==2||!/^[a-z0-9_]+$/.test(parts[0])||!/^[a-z0-9_]+$/.test(parts[1])){toast('Ugyldig handling','Angiv enhed og service, fx light.toggle.','⚠');return;}
- request('POST','services/'+parts[0]+'/'+parts[1],{entity_id:entity},function(ok,result){toast(ok?'Handling udført':'Kunne ikke styre enheden',ok?entity:deviceError(result),ok?'✓':'⚠');});
+ request('POST','services/'+parts[0]+'/'+parts[1],{entity_id:entity},function(ok,result){toast(ok?'Action completed':'Kunne ikke styre enheden',ok?entity:deviceError(result),ok?'✓':'⚠');});
 }
 function performTileAction(w,i,ev){
  var kind=w.type,entity=w.entity||'',domain=entity.split('.')[0];
@@ -383,13 +383,13 @@ function performTileAction(w,i,ev){
  if(w.type==='light'){tileService(w.entity,'light.toggle');return;}
  if(w.type==='switch'){
    var domain=(w.entity||'').split('.')[0];
-   if(['switch','fan','input_boolean'].indexOf(domain)<0){toast('Vælg en kontakt','Vælg en gyldig Home Assistant kontakt.','⚠');return;}
+   if(['switch','fan','input_boolean'].indexOf(domain)<0){toast('Choose a switch','Choose a valid Home Assistant switch.','⚠');return;}
    tileService(w.entity,domain+'.toggle');return;
  }
 
  var a=w.actionType||'default',target=(w.actionTarget||w.entity||'').trim();
  if(a==='none')return;
- if(a==='toggle'){var domain=target.split('.')[0];if(!/^(light|switch|fan|input_boolean|cover)$/.test(domain)){toast('Vælg en kontakt eller et lys','Indsæt fx light.stue som enhed.','⚠');return;}if(domain==='cover'){toggleCurtain(target);return;}tileService(target,domain+'.toggle');return;}
+ if(a==='toggle'){var domain=target.split('.')[0];if(!/^(light|switch|fan|input_boolean|cover)$/.test(domain)){toast('Choose a switch eller et lys','Select a light entity such as light.living_room.','⚠');return;}if(domain==='cover'){toggleCurtain(target);return;}tileService(target,domain+'.toggle');return;}
  if(a==='service'){tileService(target,w.actionService||w.service);return;}
  if(a==='url'){if(!/^https?:\/\//i.test(target)){toast('Ugyldig adresse','Brug en adresse der begynder med https://','⚠');return;}window.location.href=target;return;}
  if(a==='saver'){setScreen('saver');return;}
@@ -410,13 +410,13 @@ function curtainTarget(w){return (w.actionType==='toggle'?(w.actionTarget||w.ent
 function isCurtainTile(w){var e=curtainTarget(w);return /^cover\.[a-z0-9_]+$/.test(e)&&(w.type==='cover'||w.actionType==='toggle'||(w.actionType||'default')==='default'&&w.type==='button');}
 function toggleCurtain(entity){
  var current=states[entity];var svc=(current==='open'||current==='opening')?'close_cover':'open_cover';
- request('POST','services/cover/'+svc,{entity_id:entity},function(ok,result){toast(ok?'Gardiner opdateret':'Gardiner kunne ikke styres',ok?entity:deviceError(result),ok?'✓':'⚠');});
+ request('POST','services/cover/'+svc,{entity_id:entity},function(ok,result){toast(ok?'Blinds opdateret':'Blinds kunne ikke styres',ok?entity:deviceError(result),ok?'✓':'⚠');});
 }
-function openCurtain(w){curtainEntity=curtainTarget(w);el('curtainTitle').textContent=w.label||'Gardiner';el('curtainFeedback').textContent=localText('opening')+' · 0–100 %';
+function openCurtain(w){curtainEntity=curtainTarget(w);el('curtainTitle').textContent=w.label||'Blinds';el('curtainFeedback').textContent=localText('opening')+' · 0–100 %';
  var p=(entityAttributes[curtainEntity]||{}).current_position;
  if(typeof p==='number'){el('curtainPosition').value=p;el('curtainPercent').textContent=p+' %';}el('curtainOverlay').style.display='flex';lastTouch=Date.now();}
 function closeCurtain(){el('curtainOverlay').style.display='none';curtainEntity='';lastTouch=Date.now();}
-function curtainService(svc,position){if(!curtainEntity)return;var body={entity_id:curtainEntity};if(typeof position==='number')body.position=position;request('POST','services/cover/'+svc,body,function(ok){el('curtainFeedback').textContent=ok?'✓ Kommando sendt':'Kunne ikke styre gardinet. Kontrollér forbindelsen og funktionerne på enheden.';});}
+function curtainService(svc,position){if(!curtainEntity)return;var body={entity_id:curtainEntity};if(typeof position==='number')body.position=position;request('POST','services/cover/'+svc,body,function(ok){el('curtainFeedback').textContent=ok?'✓ Kommando sendt':'Could not control the blind. Check the connection and supported functions.';});}
 function lightRGB(h){
  h=Number(h)%360;var x=1-Math.abs((h/60)%2-1);
  var v=h<60?[1,x,0]:h<120?[x,1,0]:h<180?[0,1,x]:h<240?[0,x,1]:h<300?[x,0,1]:[1,0,x];
@@ -424,7 +424,7 @@ function lightRGB(h){
 }
 function openLight(w){
  lightEntity=(w.actionType==='toggle'?(w.actionTarget||w.entity):w.entity)||'';
- lightTitle=w.label||'Lys';
+ lightTitle=w.label||'Light';
  el('lightTitle').textContent=lightTitle;
  var attrs=entityAttributes[lightEntity]||{},modes=attrs.supported_color_modes||[],hasColor=false,hasDim=false;
  for(var j=0;j<modes.length;j++){if(['hs','rgb','rgbw','rgbww','xy'].indexOf(modes[j])>=0)hasColor=true;if(modes[j]!=='onoff')hasDim=true;}
@@ -505,7 +505,7 @@ function iconMarkup(w,emoji,defaultIcon){
 function applyLanguage(){
  var codes={
   en:['Customize with your phone','Edit with phone','Back to screensaver','Tap to open dashboard','Scan the QR code to start','Select a tile on your iPad','Finish editing'],
-  da:['Tilpas med telefonen','Rediger med telefon','Tilbage til pauseskærm','Tryk for at åbne dashboardet','Scan QR koden for at begynde','Vælg et felt på iPad','Afslut redigering'],
+  da:['Customize with your phone','Edit on phone','Back to screensaver','Tap to open dashboard','Scan QR koden for at begynde','Select a tile på iPad','Finish editing'],
   de:['Mit Telefon anpassen','Mit Telefon bearbeiten','Zum Bildschirmschoner','Tippen für Dashboard','QR-Code zum Start scannen','Kachel auf dem iPad wählen','Bearbeitung beenden'],
   fr:['Personnaliser avec téléphone','Modifier sur téléphone','Retour à la veille','Toucher pour le tableau de bord','Scannez le QR code','Choisir une tuile sur iPad','Terminer'],
   es:['Personaliza con tu teléfono','Editar en el teléfono','Volver al reloj','Toca para abrir el panel','Escanea el código QR','Elige un cuadro en iPad','Finalizar'],
@@ -513,7 +513,7 @@ function applyLanguage(){
   pt:['Personalize no telefone','Editar no telefone','Voltar ao relógio','Toque para abrir','Leia o código QR','Selecione um bloco no iPad','Terminar'],
   nl:['Aanpassen op je telefoon','Bewerken via telefoon','Terug naar klok','Tik voor dashboard','Scan de QR-code','Kies een tegel op de iPad','Klaar'],
   sv:['Anpassa med telefonen','Redigera med telefon','Tillbaka till klockan','Tryck för panelen','Skanna QR-koden','Välj en ruta på iPad','Avsluta'],
-  no:['Tilpass med telefon','Rediger med telefon','Tilbake til klokken','Trykk for oversikt','Skann QR-koden','Velg en rute på iPad','Ferdig'],
+  no:['Tilpass med telefon','Edit on phone','Tilbake til klokken','Trykk for oversikt','Skann QR-koden','Velg en rute på iPad','Ferdig'],
   fi:['Muokkaa puhelimella','Muokkaa puhelimella','Takaisin kelloon','Avaa näkymä','Skannaa QR-koodi','Valitse ruutu iPadista','Valmis'],
   pl:['Dostosuj na telefonie','Edytuj na telefonie','Powrót do zegara','Dotknij, aby otworzyć','Zeskanuj kod QR','Wybierz kafelek na iPadzie','Zakończ'],
   uk:['Налаштуйте з телефона','Редагувати з телефона','Назад до годинника','Торкніться для відкриття','Скануйте QR-код','Виберіть плитку на iPad','Готово'],
@@ -553,11 +553,11 @@ x.open(method,'/api/liquid_home/device/'+encodeURIComponent(deviceId)+'/'+p,true
 if(body!==null)x.setRequestHeader('Content-Type','application/json');
 x.onreadystatechange=function(){if(x.readyState===4){var parsed=null;try{parsed=JSON.parse(x.responseText);}catch(e){}cb(x.status>=200&&x.status<300,parsed);}};
 x.onerror=function(){cb(false,null)};x.send(body===null?null:JSON.stringify(body));}
-function runAction(w){if(!w.entity||!w.service){toast('Konfiguration mangler','Udfyld entity ID og service under Rediger.','⚙');return;}var a=w.service.split('.');if(a.length!==2||!(/^[a-z0-9_]+$/.test(a[0])&&/^[a-z0-9_]+$/.test(a[1]))){toast('Ugyldig service','Skriv fx light.toggle.','⚠');return;}request('POST','services/'+a[0]+'/'+a[1],{entity_id:w.entity},function(ok,result){toast(ok?'Handling sendt':'Kunne ikke udføre handling',ok?(w.label||w.entity):deviceError(result),ok?'✓':'⚠');});}
-function openMusic(w){activeMusicWidget=w;el('musicPlayerTitle').textContent=w.label||'Musik';var info=musicStates[w.entity]||{};var art=safeMusicPicture(info.picture||'');el('musicAlbumArt').style.backgroundImage=art?'url("'+art+'")':'none';var v=typeof info.volume==='number'?Math.round(info.volume*100):50;el('musicVolume').value=v;el('musicVolumeValue').textContent=v+' %';el('musicNowPlaying').textContent=(info.title||'Ingen sanginfo')+(info.artist?' · '+info.artist:'');el('musicPlayMedia').style.display=w.mediaSource?'block':'none';el('musicFeedback').textContent='';el('musicOverlay').style.display='flex';lastTouch=Date.now();}
+function runAction(w){if(!w.entity||!w.service){toast('Konfiguration mangler','Udfyld entity ID og service under Rediger.','⚙');return;}var a=w.service.split('.');if(a.length!==2||!(/^[a-z0-9_]+$/.test(a[0])&&/^[a-z0-9_]+$/.test(a[1]))){toast('Ugyldig service','Skriv fx light.toggle.','⚠');return;}request('POST','services/'+a[0]+'/'+a[1],{entity_id:w.entity},function(ok,result){toast(ok?'Handling sendt':'Could not perform action',ok?(w.label||w.entity):deviceError(result),ok?'✓':'⚠');});}
+function openMusic(w){activeMusicWidget=w;el('musicPlayerTitle').textContent=w.label||'Music';var info=musicStates[w.entity]||{};var art=safeMusicPicture(info.picture||'');el('musicAlbumArt').style.backgroundImage=art?'url("'+art+'")':'none';var v=typeof info.volume==='number'?Math.round(info.volume*100):50;el('musicVolume').value=v;el('musicVolumeValue').textContent=v+' %';el('musicNowPlaying').textContent=(info.title||'Ingen sanginfo')+(info.artist?' · '+info.artist:'');el('musicPlayMedia').style.display=w.mediaSource?'block':'none';el('musicFeedback').textContent='';el('musicOverlay').style.display='flex';lastTouch=Date.now();}
 function closeMusic(){el('musicOverlay').style.display='none';activeMusicWidget=null;lastTouch=Date.now();}
-function playConfiguredMedia(w){if(!w||!w.entity||!w.mediaSource)return;request('POST','services/media_player/play_media',{entity_id:w.entity,media_content_id:w.mediaSource,media_content_type:w.mediaType||'music'},function(ok){el('musicFeedback').textContent=ok?'✓ Afspilning sendt':'Kunne ikke afspille. Tjek at medieafspilleren understøtter dette medielink.';});}
-function musicAction(w,a){if(!w.entity){toast('Vælg en afspiller','Vælg en afspiller via telefonen.','♫');return;}var service=a==='previous'?'media_previous_track':a==='next'?'media_next_track':'media_play_pause';request('POST','services/media_player/'+service,{entity_id:w.entity},function(ok,result){toast(ok?'Musik opdateret':'Musik kunne ikke styres',ok?(w.label||'Afspiller'):deviceError(result),'♫');});}
+function playConfiguredMedia(w){if(!w||!w.entity||!w.mediaSource)return;request('POST','services/media_player/play_media',{entity_id:w.entity,media_content_id:w.mediaSource,media_content_type:w.mediaType||'music'},function(ok){el('musicFeedback').textContent=ok?'✓ Afspilning sendt':'Could not play. Check that the player supports this media link.';});}
+function musicAction(w,a){if(!w.entity){toast('Choose a media player','Choose a media player via telefonen.','♫');return;}var service=a==='previous'?'media_previous_track':a==='next'?'media_next_track':'media_play_pause';request('POST','services/media_player/'+service,{entity_id:w.entity},function(ok,result){toast(ok?'Music opdateret':'Music kunne ikke styres',ok?(w.label||'Afspiller'):deviceError(result),'♫');});}
 function readStates(){if(!deviceKey||polling||document.hidden)return;polling=true;request('GET','states',null,function(ok,result){polling=false;if(!ok||!result){toast('Home Assistant',deviceError(result),'⚠');return;}var next={};for(var i=0;i<result.length;i++){next[result[i].entity_id]=result[i].state;entityAttributes[result[i].entity_id]=result[i].attributes||{};if(result[i].entity_id.indexOf('media_player.')===0){var a=result[i].attributes||{};musicStates[result[i].entity_id]={title:a.media_title||'',artist:a.media_artist||'',source:a.source||'',picture:a.entity_picture||'',volume:a.volume_level};}}if(baseline){for(var j=0;j<config.rules.length;j++){var r=config.rules[j];if(Object.prototype.hasOwnProperty.call(states,r.entity)&&states[r.entity]!==next[r.entity]&&next[r.entity]===r.state)notificationToast(r.title,r.body||'',r.emoji||'🔔');}}states=next;baseline=true;if(screen==='dashboard')refreshLiveValues();});}
 var nature=[
 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1300&q=75',
@@ -566,61 +566,61 @@ var nature=[
 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1300&q=75'
 ];var natureCursor=0;
 
-function pairRequest(method,path,obj,cb){var x=new XMLHttpRequest();x.open(method,'/api/liquid_home/'+path,true);if(obj!==null)x.setRequestHeader('Content-Type','application/json');x.onreadystatechange=function(){if(x.readyState===4){var data={};try{data=JSON.parse(x.responseText)}catch(e){}cb(x.status>=200&&x.status<300,data)}};x.onerror=function(){cb(false,{error:'Netværksfejl'})};x.send(obj===null?null:JSON.stringify(obj))}
+function pairRequest(method,path,obj,cb){var x=new XMLHttpRequest();x.open(method,'/api/liquid_home/'+path,true);if(obj!==null)x.setRequestHeader('Content-Type','application/json');x.onreadystatechange=function(){if(x.readyState===4){var data={};try{data=JSON.parse(x.responseText)}catch(e){}cb(x.status>=200&&x.status<300,data)}};x.onerror=function(){cb(false,{error:'Network error'})};x.send(obj===null?null:JSON.stringify(obj))}
 function startPair(){
- if(pair.active){pair.editing=true;el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';el('pairPanel').style.display='block';document.body.className+=' pair-mode';draw();return;}
+ if(pair.active){pair.editing=true;el('editBtn').textContent='✓';el('editBtn').title='Finish editing';el('pairPanel').style.display='block';document.body.className+=' pair-mode';draw();return;}
  el('pairPanel').style.display='block';el('pairStatus').textContent='Opretter forbindelse …';if(!config.setupComplete){document.body.className+=' first-run';el('pairTitle').textContent='Scan QR koden for at komme i gang';}
  pairRequest('POST','new',{settings:{tapAction:config.tapAction,idle:config.idle,rules:config.rules,backgroundMode:config.backgroundMode,setupComplete:config.setupComplete,language:config.language||'en'},widgets:config.slots},function(ok,r){
-  if(!ok){el('pairStatus').textContent='Forbindelsen kræver Liquid Home integrationen på Home Assistant. Kontrollér, at den er installeret, og at Home Assistant er genstartet.';el('pairQR').style.display='none';return;}
-  el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';pair.active=true;pair.editing=true;pair.id=r.id;pair.key=r.ipad_key;pair.rev=0;pair.selected=-1;
+  if(!ok){el('pairStatus').textContent='This connection requires the Liquid Home integration. Check that it is installed in Home Assistant.';el('pairQR').style.display='none';return;}
+  el('editBtn').textContent='✓';el('editBtn').title='Finish editing';pair.active=true;pair.editing=true;pair.id=r.id;pair.key=r.ipad_key;pair.rev=0;pair.selected=-1;
   el('pairQR').style.display='block';el('pairQR').src=r.qr;
-  el('pairStatus').textContent='QR koden virker i 15 minutter. Telefonen skal være på samme Home Assistant adresse.';
+  el('pairStatus').textContent='The QR code is valid for 15 minutes. Use the same Home Assistant address on your phone.';
   document.body.className+=' pair-mode';draw();syncPages();
  });
 }
 function selectForPhone(index){
  if(!pair.active)return;
  pairRequest('POST','select/'+encodeURIComponent(pair.id),{key:pair.key,slot:index},function(ok,r){
-  if(!ok){toast('Valg mislykkedes',r.error||'Forbindelsen er udløbet','⚠');return;}
-  pair.selected=index;draw();toast('Felt '+(index+1)+' valgt','Ret feltet på telefonen og gem.','✎');
+  if(!ok){toast('Valg mislykkedes',r.error||'The connection has expired','⚠');return;}
+  pair.selected=index;draw();toast('Tile '+(index+1)+' valgt','Edit this tile on your phone and save.','✎');
  });
 }
 function pollPhoneChanges(){
  if(!pair.active||pair.busy)return;
  pair.busy=true;
  pairRequest('GET','state/'+encodeURIComponent(pair.id)+'?key='+encodeURIComponent(pair.key)+'&since='+pair.rev,null,function(ok,r){
-  pair.busy=false;if(!ok){el('editBtn').textContent='▦';el('editBtn').title='Rediger med telefon';pair.editing=false;pair.active=false;document.body.className=document.body.className.replace(' pair-mode','');toast('Redigering udløbet','Scan en ny QR kode for at fortsætte','⚠');return;}
+  pair.busy=false;if(!ok){el('editBtn').textContent='▦';el('editBtn').title='Edit on phone';pair.editing=false;pair.active=false;document.body.className=document.body.className.replace(' pair-mode','');toast('Edit session expired','Scan a new QR code to continue','⚠');return;}
   pair.rev=r.revision||0;
   var updates=r.updates||[];
   for(var j=0;j<updates.length;j++){
    var u=updates[j];
    if(u.type==='page_action'){handlePageAction(u);}
    else if(u.type==='language'){config.language=u.value;save();applyLanguage();}
-   else if(u.type==='tap_action'&&['dashboard','qr','none'].indexOf(u.value)>=0){config.tapAction=u.value;save();updateTapHint();toast('Trykhandling opdateret','Ændret fra telefonen.','✓');}
-   else if(u.type==='idle'){config.idle=u.value;save();toast('Pauseskærm','Tid gemt fra telefonen.','✓');}
+   else if(u.type==='tap_action'&&['dashboard','qr','none'].indexOf(u.value)>=0){config.tapAction=u.value;save();updateTapHint();toast('Trykhandling opdateret','Updated from your phone.','✓');}
+   else if(u.type==='idle'){config.idle=u.value;save();toast('Screensaver','Tid gemt fra telefonen.','✓');}
    else if(u.type==='rules'){config.rules=u.value;save();toast('Notifikationer opdateret','Regler gemt fra telefonen.','✓');}
    else if(u.type==='test_notification'){notificationToast(u.title,u.body,u.emoji||'🔔');}
    else if(u.type==='background'){var previous=config.bg;config.bg=u.value;config.backgroundMode=u.value?'custom':'default';if(save())applyBackground();else config.bg=previous;}
    else if(u.type==='background_mode'){config.backgroundMode=u.value;config.natureIndex=-1;config.natureChangedAt=0;save();applyBackground();}
-   else if(u.type==='reset_all'){try{localStorage.removeItem(KEY);}catch(e){}config=JSON.parse(JSON.stringify(defaults));ensurePages();token='';deviceId='';deviceKey='';try{localStorage.removeItem('liquid_home_access');}catch(e){}states={};musicStates={};baseline=false;virginInstall=true;save();updateTapHint();applyBackground();draw();setScreen('saver');document.body.className+=' first-run';el('pairTitle').textContent='Scan QR koden for at komme i gang';el('pairPanel').style.display='block';toast('Nulstillet','Start opsætningen på telefonen.','✓');}
-   else if(u.type==='setup_complete'){config.setupComplete=true;save();document.body.className=document.body.className.replace(' first-run','');el('pairPanel').style.display='none';setScreen('saver');toast('Klar!','Din Liquid Home er sat op. Tryk på uret for dashboardet.','✓');}
+   else if(u.type==='reset_all'){try{localStorage.removeItem(KEY);}catch(e){}config=JSON.parse(JSON.stringify(defaults));ensurePages();token='';deviceId='';deviceKey='';try{localStorage.removeItem('liquid_home_access');}catch(e){}states={};musicStates={};baseline=false;virginInstall=true;save();updateTapHint();applyBackground();draw();setScreen('saver');document.body.className+=' first-run';el('pairTitle').textContent='Scan QR koden for at komme i gang';el('pairPanel').style.display='block';toast('Nulstillet','Complete the setup on your phone.','✓');}
+   else if(u.type==='setup_complete'){config.setupComplete=true;save();document.body.className=document.body.className.replace(' first-run','');el('pairPanel').style.display='none';setScreen('saver');toast('Klar!','Liquid Home is configured. Tap the clock to open the dashboard.','✓');}
    else if(u.type==='device_authorization'){
       deviceId=u.id;deviceKey=u.key;token='local';
       try{localStorage.setItem('liquid_home_access',JSON.stringify({id:deviceId,key:deviceKey}));}catch(e){}
       baseline=false;states={};toast('Home Assistant forbundet','Serveren styrer enhederne direkte.','✓');readStates();
    }
    else if(u.type==='ha_token'){
-     if(location.protocol!=='https:'){toast('HTTPS nødvendigt','Home Assistant token blev ikke overført.','🔒');}
+     if(location.protocol!=='https:'){toast('HTTPS required','Home Assistant token was not transferred.','🔒');}
      else {token=u.value;baseline=false;states={};request('GET','',null,function(ok){if(ok){toast('Home Assistant forbundet','Kommandoer og sensorer er aktiveret.','✓');readStates();}else{token='';toast('Forbindelsen fejlede','Kontrollér tokenet i telefonen.','⚠');}});}
    }
    else if(u.type==='ha_disconnect'){token='';deviceKey='';deviceId='';try{localStorage.removeItem('liquid_home_access');}catch(e){}states={};baseline=false;toast('Afbrudt','Home Assistant er afbrudt.','◌');}
-   else if(u.slot>=0&&u.slot<6){config.slots[u.slot]=u.widget;save();toast('Felt '+(u.slot+1)+' opdateret','Gemt fra telefonen.','✓');}
+   else if(u.slot>=0&&u.slot<6){config.slots[u.slot]=u.widget;save();toast('Tile '+(u.slot+1)+' opdateret','Saved from your phone.','✓');}
   }
   if(updates.length)draw();
  });
 }
-function endPair(){el('editBtn').textContent='▦';el('editBtn').title='Rediger med telefon';pair.editing=false;pair.active=false;pair.id='';pair.key='';pair.selected=-1;el('pairPanel').style.display='none';document.body.className=document.body.className.replace(' pair-mode','');draw();}
-el('pairContinue').onclick=function(){pair.editing=true;el('pairPanel').style.display='none';document.body.className=document.body.className.replace(' pair-mode','')+' pair-mode';setScreen('dashboard');el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';toast('Vælg et felt','Tryk på det felt du vil redigere. Tryk ✓ øverst for at bruge dashboardet normalt.','✎');};
+function endPair(){el('editBtn').textContent='▦';el('editBtn').title='Edit on phone';pair.editing=false;pair.active=false;pair.id='';pair.key='';pair.selected=-1;el('pairPanel').style.display='none';document.body.className=document.body.className.replace(' pair-mode','');draw();}
+el('pairContinue').onclick=function(){pair.editing=true;el('pairPanel').style.display='none';document.body.className=document.body.className.replace(' pair-mode','')+' pair-mode';setScreen('dashboard');el('editBtn').textContent='✓';el('editBtn').title='Finish editing';toast('Select a tile','Tap the tile you want to edit. Tap ✓ at the top to return to normal dashboard controls.','✎');};
 el('pairEnd').onclick=endPair;
 
 var saverHeld=false;
@@ -743,7 +743,7 @@ function scheduleLiveDevice(immediate){
 }
 el('prevPage').onclick=function(){changePage(-1);};
 el('nextPage').onclick=function(){changePage(1);};
-el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','Lydtest. Hvis du hører et ding, er lyden aktiveret i Safari.','🔊');};
+el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','If you hear a ding, Safari can play notification sounds.','🔊');};
 el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{startPair();}};
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
 setInterval(function(){clock();if(screen==='dashboard'&&el('localSettings').style.display!=='block'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
