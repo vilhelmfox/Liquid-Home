@@ -1,0 +1,41 @@
+name: Validate Liquid Home
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Python syntax and frontend JavaScript
+        run: |
+          python -m compileall -q custom_components/liquid_home
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess, json
+          root = Path('custom_components/liquid_home/frontend')
+          for name in ('index.html', 'phone.html'):
+              html = (root/name).read_text(encoding='utf-8')
+              scripts = re.findall(r'<script[^>]*>(.*?)</script>', html, re.DOTALL)
+              if not scripts:
+                  raise SystemExit('Missing JavaScript: ' + name)
+              for i, script in enumerate(scripts):
+                  file = Path('/tmp') / (name + '_' + str(i) + '.js')
+                  file.write_text(script, encoding='utf-8')
+                  subprocess.run(['node', '--check', str(file)], check=True)
+          manifest = json.loads(Path('custom_components/liquid_home/manifest.json').read_text())
+          icons = json.loads((root/'icons.json').read_text())
+          assert len(icons) > 4000, 'Material Symbols icon catalog incomplete'
+          assert manifest['config_flow'] is True
+          assert (root/'logo.png').exists()
+          assert Path('custom_components/liquid_home/brand/icon.png').exists()
+          print('Liquid Home source validation passed; icon count:', len(icons))
+          PY
