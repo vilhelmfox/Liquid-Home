@@ -137,7 +137,10 @@ if(sessionAuthorized&&!entitiesLoaded&&!entitiesLoading&&!entitiesAttempted)refr
 if(!sessionAuthorized&&!entitiesLoading){
  el('entityStatus').textContent='Forbind først Home Assistant: indtast den automatisk genererede Liquid Home parringskode under “Forbind til Home Assistant” ovenfor. Derefter hentes enhederne automatisk.';
 }
-if(r.settings && !window.initialSettings){if(r.settings.setupComplete===false)startWizard();window.initialSettings=true;localRules=r.settings.rules||[];el('idlePhone').value=r.settings.idle===undefined?2:r.settings.idle;el('tapActionPhone').value=r.settings.tapAction||'dashboard';renderRulesPhone();}if(r.page_index!==undefined&&r.page_index!==pageIndex){pageIndex=r.page_index;selected=-1;}
+if(r.settings && !window.initialSettings){
+ el('appLanguage').value=r.settings.language||'en';
+ applyEditorLanguage(el('appLanguage').value);
+ if(r.settings.setupComplete===false)startWizard();window.initialSettings=true;localRules=r.settings.rules||[];el('idlePhone').value=r.settings.idle===undefined?2:r.settings.idle;el('tapActionPhone').value=r.settings.tapAction||'dashboard';renderRulesPhone();}if(r.page_index!==undefined&&r.page_index!==pageIndex){pageIndex=r.page_index;selected=-1;}
 if(r.page_count!==undefined)pageCount=r.page_count;
 el('activePageName').textContent=(r.page_name||'Home')+' · '+(pageIndex+1)+'/'+pageCount;
 if(selected!==r.selected){selected=r.selected;if(selected>=0){if(r.widget){['kind','label','value','entity','service','tileAction','actionTarget','actionService'].forEach(function(id){var property=id==='kind'?'type':id;el(id).value=r.widget[property]||((id==='kind')?'empty':(id==='tileAction'?'default':''));});}el('iconSearch').value=(r.widget&&r.widget.icon)||'';
@@ -195,10 +198,10 @@ function populateEntitySelect(current){
  // Preserve an old selection only when it belongs to the selected type.
  if(previous&&selectedFound)select.value=previous;else select.value='';
  if(!count){
-  placeholder.textContent=available?(term?'Ingen træffere – ryd søgningen.':'Ingen enheder fundet.'):
-   (availableEntities.length?'Ingen enheder af denne type. Prøv en anden type.':'Hent enheder fra Home Assistant.');
+  placeholder.textContent=available?(term?'No results – clear the search.':'No devices found.'):
+   (availableEntities.length?'No devices of this type. Try another type.':'Connect to Home Assistant and load devices.');
  }
- el('entityStatus').textContent=availableEntities.length+' Home Assistant enheder indlæst · '+count+' matcher '+(kind||'valgt type')+'.';
+ el('entityStatus').textContent=availableEntities.length+' Home Assistant devices loaded · '+count+' match '+(kind||'selected type')+'.';
 }
 function populateRuleSelect(){
  var select=el('ruleEntitySelect'),current=select.value||el('ruleEntity').value,term=(el('ruleSearch').value||'').toLocaleLowerCase().trim();
@@ -222,7 +225,7 @@ function updateKindUI(){
  el('deviceFilter').value=kind==='switch'?'switch':kind==='light'?'light':kind==='cover'?'cover':kind==='music'?'media_player':kind==='sensor'?'sensor':'all';
  el('mediaOptions').style.display='none';
  el('legacyActions').style.display='none';
- var descriptions={clock:'Uret vises uden ekstra indstillinger.',light:'Kort tryk tænder og slukker. Hold for lysstyrke og farve.',switch:'Kort tryk tænder og slukker.',music:'Kort tryk afspiller eller pauser. Hold for lydstyrke og skift nummer.',cover:'Kort tryk åbner eller lukker. Hold for præcis position.',sensor:'Viser sensorens aktuelle værdi.',text:'Viser teksten, du skriver.',empty:'Intet indhold.'};
+ var descriptions={clock:'Displays the time; no setup.',light:'Tap to toggle. Hold for brightness and color.',switch:'Tap to toggle.',music:'Tap to play or pause; hold for volume and tracks.',cover:'Tap to open or close; hold for position.',sensor:'Shows the current state.',text:'Displays your own text.',empty:'No content.',climate:'Adjust target temperature.',vacuum:'Tap to start or pause; hold to send home.',humidifier:'Tap on/off; hold for humidity.',water_heater:'Tap on/off; hold for temperature.',scene:'Tap to activate the scene.',script:'Tap to run the script.',automation:'Tap to enable or disable.',button_entity:'Tap to press.',number:'Tap or hold for a slider.',select:'Tap or hold to choose an option.',lock:'Tap to lock only; unlocking is disabled on HTTP.',valve:'Tap to open/close; hold for position.',remote:'Tap to turn on/off.',camera:'Displays camera status; live video requires HA login.'};
  el('kindHelp').textContent=descriptions[kind]||'';
  populateEntitySelect(el('entity').value);
 }
@@ -277,7 +280,7 @@ el('form').onsubmit=function(ev){
  var kind=el('kind').value,entity=(el('entitySelect').value||el('entity').value||'').trim();
  var domain=entity.split('.')[0];
  var allowed={light:['light'],switch:['switch','input_boolean','fan'],music:['media_player'],cover:['cover'],sensor:['sensor','binary_sensor','weather','sun','timer','counter','person','device_tracker','alarm_control_panel'],climate:['climate'],vacuum:['vacuum'],humidifier:['humidifier'],water_heater:['water_heater'],scene:['scene'],script:['script'],automation:['automation'],button_entity:['button'],number:['number','input_number'],select:['select','input_select'],lock:['lock'],valve:['valve'],remote:['remote'],camera:['camera']};
- if(allowed[kind]&&allowed[kind].indexOf(domain)<0){el('message').textContent='Vælg en Home Assistant enhed, der passer til typen '+kind+'.';return;}
+ if(allowed[kind]&&allowed[kind].indexOf(domain)<0){el('message').textContent='Choose a Home Assistant device of type '+kind+'.';return;}
  var w={type:kind,label:el('label').value.trim(),value:el('value').value,entity:allowed[kind]?entity:'',
  service:'',actionType:'default',actionTarget:'',actionService:'',mediaSource:'',mediaType:'music',
  icon:el('iconSearch').value.trim(),accent:el('accentColor').value,iconSize:el('iconSize').value};
@@ -290,7 +293,7 @@ el('form').onsubmit=function(ev){
  }
  el('save').disabled=true;
  req('POST','/api/liquid_home/update/'+encodeURIComponent(sid),{key:key,widget:w},function(ok,r){
-  el('save').disabled=false;el('message').textContent=ok?'✓ Gemt! Tryk på feltet på iPad for at prøve det.':(r.error||'Kunne ikke gemme');
+  el('save').disabled=false;el('message').textContent=ok?'✓ Saved! Tap the tile on your iPad to test.':(r.error||'Unable to save');
  });
 };
 
@@ -364,6 +367,7 @@ var choices=el('wizard').querySelectorAll('[data-bg]');for(var ci=0;ci<choices.l
 setWizardBgChoice('nature');
 el('wizardUploadBtn').onclick=function(){uploadFile(el('wizardBgFile'),'wizardBgMessage');};
 el('wizardConnect').onclick=function(){authorizePhone(el('wizardToken').value.trim(),'wizardConnectMessage');};
-if(!sid||!key){el('status').textContent='QR linket er ugyldigt';closed=true;}else{poll();setInterval(poll,1200)}
+applyEditorLanguage('en');
+if(!sid||!key){el('status').textContent='Invalid QR link';closed=true;}else{poll();setInterval(poll,1200)}
 })();
 </script></body></html>
