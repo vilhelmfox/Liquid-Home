@@ -33,12 +33,38 @@ Object.keys(aliases).forEach(function(x){lookup[x]=aliases[x];});
 function tr(value,locale){var code=words[locale]?locale:'en',key=lookup[String(value||'').trim()]||value;return words[code][key]||words.en[key]||value;}
 function t(key,locale){var code=words[locale]?locale:'en';return words[code][key]||words.en[key]||key;}
 function apply(root,locale){if(!root)return;var lang=words[locale]?locale:'en';
+ function translateSource(original){
+  var trim=String(original||'').trim();
+  var canonical=lookup[trim];
+  if(canonical)return original.replace(trim,t(canonical,lang));
+  /* Preserve emoji and symbols before a translated tile/device label. */
+  var firstSpace=trim.indexOf(' ');
+  if(firstSpace>0&&firstSpace<6){
+   var prefix=trim.slice(0,firstSpace+1),rest=trim.slice(firstSpace+1);
+   if(lookup[rest])return original.replace(trim,prefix+t(lookup[rest],lang));
+   var slash=rest.split(' / ');
+   if(slash.length===2&&lookup[slash[0]]&&lookup[slash[1]])
+    return original.replace(trim,prefix+t(lookup[slash[0]],lang)+' / '+t(lookup[slash[1]],lang));
+  }
+  return original;
+ }
  function walk(node){
-  if(node.nodeType===3){var text=node.nodeValue||'',trim=text.trim(),canonical=lookup[trim];if(canonical)node.nodeValue=text.replace(trim,t(canonical,lang));return;}
+  if(node.nodeType===3){
+   if(node.__liquidOriginal===undefined)node.__liquidOriginal=node.nodeValue||'';
+   node.nodeValue=translateSource(node.__liquidOriginal);
+   return;
+  }
   if(node.nodeType!==1)return;
-  var tag=node.tagName;if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA'||node.getAttribute('data-no-i18n')!==null)return;
+  var tag=node.tagName;
+  if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA'||node.getAttribute('data-no-i18n')!==null)return;
+  var key=node.getAttribute('data-i18n');
+  if(key){node.textContent=t(key,lang);return;}
   var attrs=['title','placeholder','aria-label'];
-  for(var i=0;i<attrs.length;i++){var a=attrs[i],old=node.getAttribute(a);if(old&&lookup[old])node.setAttribute(a,t(lookup[old],lang));}
+  for(var i=0;i<attrs.length;i++){
+   var a=attrs[i],old=node.getAttribute('data-li-original-'+a);
+   if(old===null){old=node.getAttribute(a);if(old!==null)node.setAttribute('data-li-original-'+a,old);}
+   if(old)node.setAttribute(a,translateSource(old));
+  }
   for(var c=node.firstChild;c;c=c.nextSibling)walk(c);
  }
  walk(root);root.setAttribute('lang',lang);
