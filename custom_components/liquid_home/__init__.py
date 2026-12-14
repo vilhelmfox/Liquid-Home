@@ -453,6 +453,11 @@ class PairUpdate(HomeAssistantView):
             if action["op"] == "delete" and item.get("page_count", 1) <= 1:
                 return as_json(request, {"error": "Keep at least one page"}, 400)
             update = {"type": "page_action", "op": action["op"], "name": name or "Page"}
+        elif "custom_css" in data:
+            value = data["custom_css"]
+            if not isinstance(value, str) or len(value) > 16000:
+                return as_json(request, {"error": "CSS must be text under 16 KB"}, 400)
+            update = {"type": "custom_css", "value": value}
         elif "language" in data:
             language = data["language"]
             if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2}(?:-[a-z]{2})?", language):
