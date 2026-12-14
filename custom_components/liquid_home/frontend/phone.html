@@ -30,52 +30,52 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <div id="activePageName">Home · 1/1</div><label for="newPageName" id="pageNameLabel">Page name</label><input id="newPageName" maxlength="48" placeholder="e.g. Upstairs">
 <button id="addPage" type="button">＋ Add page</button><button id="renamePage" type="button">Rename current page</button>
 <button id="deletePage" type="button">Delete current page</button><div id="pageMessage" class="muted"></div></div><div class="glass"><b>Screensaver</b><p class="muted">What happens when you tap the clock or wallpaper?</p>
-<label for="tapActionPhone">When the screensaver is tapped</label>
+<label for="tapActionPhone" data-i18n="tap">Tap on screensaver</label>
 <select id="tapActionPhone"><option value="dashboard">Open dashboard (3 × 2)</option>
 <option value="qr">Show QR code</option>
 <option value="none">Do nothing</option></select>
-<button id="saveTapPhone" type="button">Save tap action</button><div id="tapMessage" class="muted"></div></div>
+<button id="saveTapPhone" type="button" data-i18n="save">Save</button><div id="tapMessage" class="muted"></div></div>
 
 <div class="glass"><h2>Background</h2><p class="muted">Use your own photo or automatic nature photos.</p>
-<label for="backgroundFile">Vælg billede</label><input id="backgroundFile" type="file" accept="image/*">
+<label for="backgroundFile" data-i18n="photo">Choose a photo</label><input id="backgroundFile" type="file" accept="image/*">
 <button id="savePhoto" type="button">Use this photo</button>
 <button id="naturePhoto" type="button">Naturfotos: Skift automatisk hver time</button><button id="natureOff" type="button">Stop automatic changes</button>
 <button id="clearPhoto" type="button">Standardbaggrund</button>
 <div id="backgroundMessage" class="muted"></div></div>
 <div class="glass"><h2>Screensaver</h2><label for="idlePhone">Return to screensaver after minutes (0 = never)</label>
-<input id="idlePhone" type="number" min="0" max="120" value="2"><button id="saveIdlePhone" type="button">Save time</button><div id="idleMessage" class="muted"></div></div>
+<input id="idlePhone" type="number" min="0" max="120" value="2"><button id="saveIdlePhone" type="button" data-i18n="save">Save</button><div id="idleMessage" class="muted"></div></div>
 <div class="glass"><h2>Notifications</h2><p class="muted">Show a notification when a Home Assistant sensor changes.</p>
 <label for="ruleSearch">Search for a sensor or device</label><input id="ruleSearch" type="search" placeholder="Fx hoveddør, bevægelse eller temperatur" autocomplete="off">
 <label for="ruleEntitySelect">Notification device</label><select id="ruleEntitySelect"><option value="">— Load devices from Home Assistant —</option></select>
 <details><summary class="muted">Advanced: enter entity ID manually</summary><input id="ruleEntity" placeholder="binary_sensor.hoveddor" autocapitalize="none"></details>
 <label for="ruleEmoji">Notification emoji</label>
  <select id="ruleEmoji">
- <option value="🔔">🔔 Klokke</option><option value="🚪">🚪 Dør</option><option value="🔓">🔓 Åben</option><option value="🔒">🔒 Låst</option>
- <option value="💡">💡 Lys</option><option value="🏠">🏠 Hjem</option><option value="👤">👤 Bevægelse</option><option value="📦">📦 Pakke</option>
- <option value="🌡️">🌡️ Temperatur</option><option value="💧">💧 Vand</option><option value="🔥">🔥 Brand</option><option value="⚠️">⚠️ Advarsel</option>
- <option value="🪟">🪟 Vindue</option><option value="🐕">🐕 Hund</option><option value="✅">✅ OK</option><option value="❌">❌ Fejl</option>
- <option value="🎵">🎵 Musik</option><option value="🔋">🔋 Batteri</option><option value="📱">📱 Telefon</option><option value="🚨">🚨 Alarm</option>
+ <option value="🔔">🔔</option><option value="🚪">🚪</option><option value="🔓">🔓</option><option value="🔒">🔒</option>
+ <option value="💡">💡</option><option value="🏠">🏠</option><option value="👤">👤</option><option value="📦">📦</option>
+ <option value="🌡️">🌡️</option><option value="💧">💧</option><option value="🔥">🔥</option><option value="⚠️">⚠️</option>
+ <option value="🪟">🪟</option><option value="🐕">🐕</option><option value="✅">✅</option><option value="❌">❌</option>
+ <option value="🎵">🎵</option><option value="🔋">🔋</option><option value="📱">📱</option><option value="🚨">🚨</option>
  </select>
  <label>State</label><input id="ruleState" value="on" autocapitalize="none">
 <label>Title</label><input id="ruleTitle" placeholder="Døren er åbnet">
 <label>Description</label><input id="ruleBody" placeholder="Hoveddøren blev åbnet">
-<button id="addRulePhone" type="button">Add rule</button><button id="testRulePhone" type="button">Test on iPad</button>
+<button id="addRulePhone" type="button" data-i18n="addNotification">Add notification</button><button id="testRulePhone" type="button" data-i18n="testSound">Test notification sound</button>
 <div id="rulesList"></div><div id="rulesMessage" class="muted"></div></div>
 <div class="glass"><h2>Connect to Home Assistant</h2><p class="muted">Enter the pairing code generated by Home Assistant. No access token needed.</p>
 <label>Liquid Home pairing code</label><input id="haTokenPhone" type="password" autocomplete="off">
 <button id="connectPhone" type="button">Connect iPad to Home Assistant</button><button id="disconnectPhone" type="button">Disconnect iPad</button><div id="connectionMessage" class="muted"></div></div>
 <div class="glass"><h2>Simple setup</h2><p class="muted">Select a tile on your iPad, then choose its Home Assistant device.</p>
-<button id="loadEntities" type="button">↻ Load devices from Home Assistant</button><div id="entityStatus" class="muted">Connect using the pairing code above.</div></div>
-<div class="glass"><div id="status">Connecting…</div><div id="slotHint" class="chip">Waiting for tile selection</div><form id="form"><label for="kind" id="kindLabel">Tile type</label><select id="kind"><option value="empty">＋ Empty</option><option value="clock">🕒 Clock</option><option value="light">💡 Light</option>
-<option value="switch">🔌 Switch / fan</option><option value="music">🎵 Music player</option><option value="cover">🪟 Blind / curtain</option>
-<option value="sensor">🌡️ Sensor / weather</option><option value="text">✏️ Text</option>
-<option value="climate">🌡️ Thermostat</option><option value="vacuum">🧹 Robot vacuum</option>
-<option value="humidifier">💧 Humidifier</option><option value="water_heater">♨️ Water heater</option>
-<option value="scene">🎬 Scene</option><option value="script">▶️ Script</option>
-<option value="automation">⚙️ Automation</option><option value="button_entity">🔘 Button</option>
-<option value="number">🔢 Number / slider</option><option value="select">📋 Select / dropdown</option>
-<option value="lock">🔒 Lock (lock only)</option><option value="valve">🚰 Valve</option>
-<option value="remote">📺 Remote</option><option value="camera">📷 Camera (status)</option></select>
+<button id="loadEntities" type="button" data-i18n="loadDevices" data-prefix="↻ ">↻ Load devices</button><div id="entityStatus" class="muted">Connect using the pairing code above.</div></div>
+<div class="glass"><div id="status">Connecting…</div><div id="slotHint" class="chip">Waiting for tile selection</div><form id="form"><label for="kind" id="kindLabel">Tile type</label><select id="kind"><option value="empty" data-i18n="empty" data-prefix="＋ ">＋ Empty</option><option value="clock" data-i18n="clock" data-prefix="🕒 ">🕒 Clock</option><option value="light" data-i18n="light" data-prefix="💡 ">💡 Light</option>
+<option value="switch" data-i18n="switch,fan" data-prefix="🔌 ">🔌 Switch / fan</option><option value="music" data-i18n="music" data-prefix="🎵 ">🎵 Music player</option><option value="cover" data-i18n="blind" data-prefix="🪟 ">🪟 Blind / curtain</option>
+<option value="sensor" data-i18n="sensor" data-prefix="🌡️ ">🌡️ Sensor / weather</option><option value="text" data-i18n="text" data-prefix="✏️ ">✏️ Text</option>
+<option value="climate" data-i18n="thermostat" data-prefix="🌡️ ">🌡️ Thermostat</option><option value="vacuum" data-i18n="vacuum" data-prefix="🧹 ">🧹 Robot vacuum</option>
+<option value="humidifier" data-i18n="humidifier" data-prefix="💧 ">💧 Humidifier</option><option value="water_heater" data-i18n="waterHeater" data-prefix="♨️ ">♨️ Water heater</option>
+<option value="scene" data-i18n="scene" data-prefix="🎬 ">🎬 Scene</option><option value="script" data-i18n="script" data-prefix="▶️ ">▶️ Script</option>
+<option value="automation" data-i18n="automation" data-prefix="⚙️ ">⚙️ Automation</option><option value="button_entity" data-i18n="button" data-prefix="🔘 ">🔘 Button</option>
+<option value="number" data-i18n="number" data-prefix="🔢 ">🔢 Number / slider</option><option value="select" data-i18n="select" data-prefix="📋 ">📋 Select / dropdown</option>
+<option value="lock" data-i18n="lock" data-prefix="🔒 ">🔒 Lock (lock only)</option><option value="valve" data-i18n="valve" data-prefix="🚰 ">🚰 Valve</option>
+<option value="remote" data-i18n="remote" data-prefix="📺 ">📺 Remote</option><option value="camera" data-i18n="camera" data-prefix="📷 ">📷 Camera (status)</option></select>
 <p class="muted" id="kindHelp">Choose the type; actions are selected automatically.</p>
 <div id="styleSettings">
 <label for="iconSearch" id="iconSearchLabel">Icon (search all Material Symbols)</label>
@@ -84,7 +84,7 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <select id="iconResults" size="5"><option value="">Default icon</option></select>
 <label for="accentColor" id="accentLabel">Tile accent color</label><input id="accentColor" type="color" value="#86c5f8">
 <label for="iconSize" id="iconSizeLabel">Icon size</label><select id="iconSize"><option value="24">Small</option><option value="32" selected>Medium</option><option value="40">Large</option></select>
-</div><div id="nameSettings"><label for="label">Navn (valgfrit)</label><input id="label" placeholder="Fx Køkkenlys"></div><div id="textSettings"><label for="value">Tekst / indhold</label><input id="value" placeholder="Fx Velkommen hjem"></div><div id="entitySettings"><label for="deviceFilter" id="deviceFilterLabel">Device category</label><select id="deviceFilter"><option value="all">All devices</option><option value="light">💡 Lights</option><option value="cover">🪟 Blinds</option><option value="media_player">♫ Media players</option><option value="switch">🔌 Switches</option><option value="sensor">🌡 Sensors</option><option value="other">Other</option></select>
+</div><div id="nameSettings"><label for="label" data-i18n="name">Name</label><input id="label" placeholder="Fx Køkkenlys"></div><div id="textSettings"><label for="value" data-i18n="text">Text</label><input id="value" placeholder="Fx Velkommen hjem"></div><div id="entitySettings"><label for="deviceFilter" id="deviceFilterLabel">Device category</label><select id="deviceFilter"><option value="all" data-i18n="allDevices" data-prefix="All ">All devices</option><option value="light" data-i18n="light" data-prefix="💡 ">💡 Lights</option><option value="cover" data-i18n="blind" data-prefix="🪟 ">🪟 Blinds</option><option value="media_player" data-i18n="music" data-prefix="♫ ">♫ Media players</option><option value="switch" data-i18n="switch" data-prefix="🔌 ">🔌 Switches</option><option value="sensor" data-i18n="sensor" data-prefix="🌡 ">🌡 Sensors</option><option value="other" data-i18n="other" data-prefix="">Other</option></select>
 <label for="entitySearch" id="deviceSearchLabel">Search devices</label><input id="entitySearch" type="search" placeholder="Søg på navn eller entity ID, fx køkken" autocomplete="off"><label for="entitySelect" id="deviceSelectLabel">Choose a device</label><select id="entitySelect"><option value="">— Vælg fra Home Assistant —</option></select>
 <details><summary class="muted">Advanced: enter entity ID manually</summary><input id="entity" autocapitalize="none" autocomplete="off" placeholder="Fx light.koekken"></details></div><div id="legacyActions" style="display:none"><label for="quickAction">Hvad skal feltet gøre?</label><select id="quickAction">
 <option value="toggle">Tænd / sluk lys eller kontakt · Åbn / luk gardin</option>
@@ -108,7 +108,7 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <div id="wizardUpload" style="display:none"><label data-i18n="wizardChooseImage"></label><input type="file" accept="image/*" id="wizardBgFile"><button type="button" id="wizardUploadBtn" data-i18n="wizardUploadImage"></button></div><div id="wizardBgMessage" class="muted"></div></div>
 <div class="step" data-step="2"><h2>Home Assistant</h2><p class="muted" data-i18n="wizardHaQuestion"></p>
 <p class="muted" data-i18n="wizardHaSkip"></p>
-<label>Liquid Home adgangskode</label><input type="password" id="wizardToken" autocomplete="off" placeholder="Indtast din Liquid Home parringskode">
+<label data-i18n="password">Pairing code</label><input type="password" id="wizardToken" autocomplete="off" placeholder="Indtast din Liquid Home parringskode">
 <button type="button" id="wizardConnect">Forbind Home Assistant</button><p class="warning" data-i18n="wizardHaCodeInfo"></p><div id="wizardConnectMessage" class="muted"></div></div>
 <div class="step" data-step="3"><h2>Your dashboard</h2><p class="muted" data-i18n="wizardDashboardHelp"></p>
 <p class="muted" data-i18n="wizardTileHowTo"></p>
