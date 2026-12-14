@@ -118,48 +118,48 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 </style></head><body>
 <div id="backdrop"><div id="scenery"></div><div class="mountain far"></div><div class="mountain near"></div><div class="lake"></div><img id="bgPhoto" alt=""><div id="veil"></div></div>
 <div id="saver" class="screen" role="button" tabindex="0" aria-label="Pauseskærm"><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tryk for at åbne dashboardet</div></div>
-<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid"></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel">Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
+<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid" data-no-i18n></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel" data-no-i18n>Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
 <div id="localSettings" role="dialog" aria-modal="true" aria-label="Dashboard settings" style="display:none">
 <div class="localSettingsCard">
-<h2 id="localSettingsHeading">Dashboard settings</h2>
-<p id="localSettingsHelp">Change screensaver, language and pages here. Configure device tiles using the phone QR editor.</p>
-<label for="localLanguage" id="localLanguageLabel">Language</label>
+<h2 id="localSettingsHeading" data-i18n="settings">Dashboard settings</h2>
+<p id="localSettingsHelp" data-i18n="settingsHelp">Change screensaver, language and pages here. Configure device tiles using the phone QR editor.</p>
+<label for="localLanguage" id="localLanguageLabel" data-i18n="language">Language</label>
 <select id="localLanguage"><option value="en">English</option><option value="da">Dansk</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select>
-<label for="localBgMode" id="localBgModeLabel">Background</label>
+<label for="localBgMode" id="localBgModeLabel" data-i18n="background">Background</label>
 <select id="localBgMode"><option value="default">Built-in landscape</option><option value="nature">Nature photos (hourly)</option><option value="custom">My photo</option></select>
-<label id="localPhotoLabel" for="localPhoto">Choose a background photo</label><input id="localPhoto" type="file" accept="image/*">
-<label for="localIdle" id="localIdleLabel">Screensaver after minutes (0 = never)</label>
+<label id="localPhotoLabel" data-i18n="photo" for="localPhoto">Choose a background photo</label><input id="localPhoto" type="file" accept="image/*">
+<label for="localIdle" id="localIdleLabel" data-i18n="idle">Screensaver after minutes (0 = never)</label>
 <input id="localIdle" type="number" min="0" max="120" value="2">
-<label for="localTap" id="localTapLabel">Tap on screensaver</label>
+<label for="localTap" id="localTapLabel" data-i18n="tap">Tap on screensaver</label>
 <select id="localTap"><option value="dashboard">Open dashboard</option><option value="qr">Open QR editor</option><option value="none">Do nothing</option></select>
-<h3 id="localPagesHeading">Pages</h3><div id="localPageLabel">Home · 1/1</div>
+<h3 id="localPagesHeading" data-i18n="pages">Pages</h3><div id="localPageLabel" data-no-i18n>Home · 1/1</div>
 <input id="localPageName" maxlength="48" placeholder="Page name">
-<div class="settingsRow"><button id="localAddPage" type="button">Add page</button><button id="localRenamePage" type="button">Rename</button><button id="localRemovePage" type="button">Delete</button></div>
+<div class="settingsRow"><button id="localAddPage" data-i18n="add" type="button">Add page</button><button id="localRenamePage" data-i18n="rename" type="button">Rename</button><button id="localRemovePage" data-i18n="delete" type="button">Delete</button></div>
 <div id="localNotificationSettings">
-<h3 id="localNotificationsHeading">Notifications</h3>
-<p id="localNotificationsHelp">Create alerts using devices already paired with this iPad.</p>
-<div id="localRuleList"></div>
-<label id="localRuleEntityLabel" for="localRuleEntity">Device</label><select id="localRuleEntity"></select>
-<label id="localRuleStateLabel" for="localRuleState">Trigger state</label><input id="localRuleState" value="on" maxlength="80">
-<label id="localRuleTitleLabel" for="localRuleTitle">Title</label><input id="localRuleTitle" maxlength="120">
-<label id="localRuleBodyLabel" for="localRuleBody">Message</label><input id="localRuleBody" maxlength="160">
-<label id="localRuleEmojiLabel" for="localRuleEmoji">Emoji</label><select id="localRuleEmoji">
+<h3 id="localNotificationsHeading" data-i18n="notifications">Notifications</h3>
+<p id="localNotificationsHelp" data-i18n="alertsAvailable">Create alerts using devices already paired with this iPad.</p>
+<div id="localRuleList" data-no-i18n></div>
+<label id="localRuleEntityLabel" data-i18n="device" for="localRuleEntity">Device</label><select id="localRuleEntity"></select>
+<label id="localRuleStateLabel" data-i18n="triggerState" for="localRuleState">Trigger state</label><input id="localRuleState" value="on" maxlength="80">
+<label id="localRuleTitleLabel" data-i18n="title" for="localRuleTitle">Title</label><input id="localRuleTitle" maxlength="120">
+<label id="localRuleBodyLabel" data-i18n="alertMessage" for="localRuleBody">Message</label><input id="localRuleBody" maxlength="160">
+<label id="localRuleEmojiLabel" data-i18n="emojiLabel" for="localRuleEmoji">Emoji</label><select id="localRuleEmoji">
 <option value="🔔">🔔</option><option value="🚪">🚪</option><option value="🔓">🔓</option><option value="🔒">🔒</option>
 <option value="💡">💡</option><option value="🏠">🏠</option><option value="👤">👤</option><option value="🌡️">🌡️</option>
 <option value="💧">💧</option><option value="🚨">🚨</option><option value="🐕">🐕</option><option value="✅">✅</option>
 </select>
-<button id="localAddRule" type="button">Add notification</button>
-<button id="localTestRule" type="button">Test notification sound</button>
+<button id="localAddRule" data-i18n="addNotification" type="button">Add notification</button>
+<button id="localTestRule" data-i18n="testSound" type="button">Test notification sound</button>
 </div>
-<p id="localSettingsMessage" role="status"></p>
-<div class="settingsRow"><button id="localPhoneEdit" type="button">Edit device tiles on phone</button><button id="localCloseSettings" type="button">Done</button></div>
+<p id="localSettingsMessage" data-no-i18n role="status"></p>
+<div class="settingsRow"><button id="localPhoneEdit" data-i18n="editPhone" type="button">Edit device tiles on phone</button><button id="localCloseSettings" data-i18n="done" type="button">Done</button></div>
 </div></div>
-<div id="toastStack" aria-live="polite"></div><div id="safariTip">Fjern Safari-toppen: Del → Føj til hjemmeskærm, åbn derefter ikonet</div>
-<div id="pairPanel"><div id="pairCard"><div id="setupIntro"><img class="setupBrand" src="/liquid_home/logo.png" alt=""> Velkommen til Liquid Home</div><h2 id="pairTitle">Tilpas med telefonen</h2><p><b>1.</b> Scan QR koden med din telefon.<br><b>2.</b> Luk dette vindue, og tryk på det felt på iPad'en, du vil ændre.<br><b>3.</b> Vælg indhold og gem på telefonen.</p><img id="pairQR" alt="QR kode til telefonens editor"><p id="pairStatus">Opretter sikker forbindelse …</p><button id="pairContinue" type="button">Vælg et felt på iPad →</button><button id="pairEnd" type="button">Afslut redigering</button></div></div>
+<div id="toastStack" data-no-i18n aria-live="polite"></div><div id="safariTip" data-i18n="safariTip">Hide Safari controls: Share → Add to Home Screen, then open the icon</div>
+<div id="pairPanel"><div id="pairCard"><div id="setupIntro"><img class="setupBrand" src="/liquid_home/logo.png" alt=""><span data-i18n="pairWelcome">Welcome to Liquid Home</span></div><h2 id="pairTitle">Tilpas med telefonen</h2><p><b>1.</b> <span data-i18n="pairScan">Scan the QR code with your phone.</span><br><b>2.</b> <span data-i18n="pairClose">Close this window and tap the tile you want to edit on the iPad.</span><br><b>3.</b> <span data-i18n="pairSave">Choose content and save it on your phone.</span></p><img id="pairQR" alt="QR kode til telefonens editor"><p id="pairStatus">Opretter sikker forbindelse …</p><button id="pairContinue" type="button">Vælg et felt på iPad →</button><button id="pairEnd" type="button">Afslut redigering</button></div></div>
 <div id="lightOverlay" role="dialog" aria-label="Avanceret lysstyring">
 <div id="lightCard">
 <h2 id="lightTitle">Lys</h2>
-<p>Hold på et lysfelt for at åbne dette panel. Tryk kort på feltet for tænd/sluk.</p>
+<p data-i18n="lightInstructions">Hold a light tile to adjust brightness and color. Tap it to turn it on or off.</p>
 <label class="lightLabel" for="lightBrightness"><span>Lysstyrke</span><b id="lightBrightnessValue">75 %</b></label>
 <input id="lightBrightness" type="range" min="1" max="100" value="75">
 <label class="lightLabel" for="lightHue"><span>Farve</span><b id="lightHueValue">180°</b></label>
@@ -168,11 +168,11 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div id="lightFeedback" aria-live="polite"></div>
 </div></div>
 <div id="curtainOverlay" role="dialog" aria-label="Avanceret gardinstyring"><div id="curtainCard">
-<h2 id="curtainTitle">Gardiner</h2><p>Kort tryk: Åbn eller luk. Langt tryk: Vælg præcis position.</p>
+<h2 id="curtainTitle">Gardiner</h2><p data-i18n="curtainInstructions">Tap to open or close. Hold to set an exact position.</p>
 <div class="lightLabel"><span>Åbning</span><b id="curtainPercent">50 %</b></div>
 <input type="range" min="0" max="100" value="50" id="curtainPosition">
-<div class="lightActions"><button id="curtainCloseAll">Luk helt</button><button id="curtainOpenAll">Åbn helt</button></div>
-<div class="lightActions"><button id="curtainDismiss">Tilbage</button><button id="curtainApply">Anvend position</button></div>
+<div class="lightActions"><button id="curtainCloseAll" data-i18n="closeAll">Close completely</button><button id="curtainOpenAll" data-i18n="openAll">Open completely</button></div>
+<div class="lightActions"><button id="curtainDismiss">Tilbage</button><button id="curtainApply" data-i18n="applyPosition">Apply position</button></div>
 <div id="curtainFeedback" class="muted" style="margin-top:9px;font-size:12px"></div>
 </div></div><div id="deviceOverlay" role="dialog" aria-label="Device controls" style="display:none;position:absolute;inset:0;top:0;right:0;bottom:0;left:0;z-index:45;background:rgba(2,12,25,.86);align-items:center;justify-content:center;padding:16px">
 <div id="deviceCard" style="max-width:460px;width:100%;border-radius:24px;padding:22px;background:#244660;border:1px solid rgba(255,255,255,.25)">
@@ -185,7 +185,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div id="musicAlbumArt" style="width:110px;height:110px;margin:8px auto;background:rgba(255,255,255,.12);border-radius:20px;background-size:cover;background-position:center"></div>
 <p id="musicNowPlaying">Vælg en medieafspiller på telefonen.</p>
 <label class="lightLabel" for="musicVolume"><span>Lydstyrke</span><b id="musicVolumeValue">50 %</b></label><input id="musicVolume" type="range" min="0" max="100" value="50" style="width:100%">
-<button type="button" id="musicVolumeApply">Indstil lydstyrke</button>
+<button type="button" id="musicVolumeApply" data-i18n="musicSetVolume">Set volume</button>
 <div class="musicRow"><button type="button" id="musicPrev">⏮</button><button type="button" id="musicToggle">⏯</button><button type="button" id="musicNext">⏭</button></div>
 <button id="musicPlayMedia" type="button">▶ Afspil valgt sang eller playliste</button>
 <div id="musicFeedback" style="font-size:12px;min-height:21px;margin:10px 0"></div>
