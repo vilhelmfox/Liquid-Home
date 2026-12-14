@@ -109,7 +109,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 
 #localSettings{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(7,22,37,.9);padding:12px;overflow:auto;-webkit-overflow-scrolling:touch;justify-content:center;align-items:flex-start}
 .localSettingsCard{max-width:570px;width:100%;margin:12px auto;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.32);background:rgba(30,67,92,.98);box-shadow:0 12px 45px rgba(0,0,0,.4)}
-.localSettingsCard h2{margin:0 0 8px}.localSettingsCard p{font-size:13px;line-height:1.4}.localSettingsCard h3{margin:16px 0 7px}
+.localSettingsCard h2{margin:0 0 8px}#localNotificationSettings{border-top:1px solid rgba(255,255,255,.25);margin-top:20px;padding-top:12px}#localRuleList>div{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}#localRuleList button{width:auto;padding:7px 10px;min-height:36px;border-radius:10px;color:#162739;background:#dcefff}#localRuleList .ruleSummary{flex:1;overflow-wrap:anywhere;font-size:12px}.localSettingsCard h2{margin:0 0 8px}.localSettingsCard p{font-size:13px;line-height:1.4}.localSettingsCard h3{margin:16px 0 7px}
 .localSettingsCard label{display:block;font-size:13px;margin:12px 0 5px}
 .localSettingsCard select,.localSettingsCard input{width:100%;background:#102e47;color:#fff;min-height:40px;padding:8px;border:1px solid #7ba5bf;border-radius:11px}
 .localSettingsCard input[type=file]{font-size:13px}.settingsRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -135,6 +135,22 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <h3 id="localPagesHeading">Pages</h3><div id="localPageLabel">Home · 1/1</div>
 <input id="localPageName" maxlength="48" placeholder="Page name">
 <div class="settingsRow"><button id="localAddPage" type="button">Add page</button><button id="localRenamePage" type="button">Rename</button><button id="localRemovePage" type="button">Delete</button></div>
+<div id="localNotificationSettings">
+<h3 id="localNotificationsHeading">Notifications</h3>
+<p id="localNotificationsHelp">Create alerts using devices already paired with this iPad.</p>
+<div id="localRuleList"></div>
+<label id="localRuleEntityLabel" for="localRuleEntity">Device</label><select id="localRuleEntity"></select>
+<label id="localRuleStateLabel" for="localRuleState">Trigger state</label><input id="localRuleState" value="on" maxlength="80">
+<label id="localRuleTitleLabel" for="localRuleTitle">Title</label><input id="localRuleTitle" maxlength="120">
+<label id="localRuleBodyLabel" for="localRuleBody">Message</label><input id="localRuleBody" maxlength="160">
+<label id="localRuleEmojiLabel" for="localRuleEmoji">Emoji</label><select id="localRuleEmoji">
+<option value="🔔">🔔</option><option value="🚪">🚪</option><option value="🔓">🔓</option><option value="🔒">🔒</option>
+<option value="💡">💡</option><option value="🏠">🏠</option><option value="👤">👤</option><option value="🌡️">🌡️</option>
+<option value="💧">💧</option><option value="🚨">🚨</option><option value="🐕">🐕</option><option value="✅">✅</option>
+</select>
+<button id="localAddRule" type="button">Add notification</button>
+<button id="localTestRule" type="button">Test notification sound</button>
+</div>
 <p id="localSettingsMessage" role="status"></p>
 <div class="settingsRow"><button id="localPhoneEdit" type="button">Edit device tiles on phone</button><button id="localCloseSettings" type="button">Done</button></div>
 </div></div>
@@ -228,7 +244,41 @@ function localSettingsOpen(){
  el('localPageLabel').textContent=config.pages[config.pageIndex].name+' · '+(config.pageIndex+1)+'/'+config.pages.length;
  el('localPageName').value=config.pages[config.pageIndex].name;
  el('localSettingsMessage').textContent='';
+ renderLocalRules();
 }
+function renderLocalRules(){
+ var list=el('localRuleList');list.innerHTML='';
+ var select=el('localRuleEntity'),chosen=select.value||'';
+ select.innerHTML='';
+ var ids=Object.keys(states).sort();
+ for(var j=0;j<config.rules.length;j++){if(ids.indexOf(config.rules[j].entity)<0)ids.push(config.rules[j].entity);}
+ for(var i=0;i<ids.length;i++){
+  var opt=document.createElement('option');opt.value=ids[i];opt.textContent=ids[i];select.appendChild(opt);
+ }
+ if(ids.indexOf(chosen)>=0)select.value=chosen;
+ for(var n=0;n<config.rules.length;n++){
+  (function(index){var rule=config.rules[index],row=document.createElement('div'),label=document.createElement('span'),del=document.createElement('button');
+   label.className='ruleSummary';label.textContent=(rule.emoji||'🔔')+' '+(rule.title||rule.entity)+' · '+rule.entity+' = '+rule.state;
+   del.type='button';del.textContent=localText('delete');del.onclick=function(){config.rules.splice(index,1);save();renderLocalRules();};
+   row.appendChild(label);row.appendChild(del);list.appendChild(row);
+  })(n);
+ }
+}
+function localText(key){
+ return window.LiquidHomeL10n?window.LiquidHomeL10n.t(key,config.language||'en'):key;
+}
+function addLocalRule(){
+ var e=el('localRuleEntity').value;
+ if(!e||!Object.prototype.hasOwnProperty.call(states,e)){
+  el('localSettingsMessage').textContent=localText('ruleChooseAuthorized');return;
+ }
+ if(config.rules.length>=20){el('localSettingsMessage').textContent=localText('ruleLimit');return;}
+ var title=el('localRuleTitle').value.trim(),state=el('localRuleState').value.trim();
+ if(!title||!state){el('localSettingsMessage').textContent=localText('ruleRequired');return;}
+ config.rules.push({entity:e,state:state,title:title,body:el('localRuleBody').value.trim(),emoji:el('localRuleEmoji').value});
+ save();renderLocalRules();el('localSettingsMessage').textContent=localText('ruleSaved');
+}
+
 function localSettingsClose(){el('localSettings').style.display='none';lastTouch=Date.now();save();if(screen==='dashboard')draw();}
 function localPageEdit(op){
  ensurePages();var name=(el('localPageName').value||'Page').trim().slice(0,48);
@@ -631,12 +681,14 @@ el('localTap').onchange=function(){config.tapAction=this.value;save();updateTapH
 el('localAddPage').onclick=function(){localPageEdit('add');};
 el('localRenamePage').onclick=function(){localPageEdit('rename');};
 el('localRemovePage').onclick=function(){localPageEdit('delete');};
+el('localAddRule').onclick=addLocalRule;
+el('localTestRule').onclick=function(){notificationToast(el('localRuleTitle').value||localText('testNotification'),el('localRuleBody').value,el('localRuleEmoji').value||'🔔');};
 el('prevPage').onclick=function(){changePage(-1);};
 el('nextPage').onclick=function(){changePage(1);};
 el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','Lydtest. Hvis du hører et ding, er lyden aktiveret i Safari.','🔊');};
 el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{startPair();}};
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
-setInterval(function(){clock();if(screen==='dashboard'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
+setInterval(function(){clock();if(screen==='dashboard'&&el('localSettings').style.display!=='block'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
 setInterval(readStates,5000);setInterval(pollPhoneChanges,1100);setInterval(function(){cycleNature(false);},60000);
 load();applyLanguage();try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(function(faces){if(faces&&faces.length){document.body.className+=' material-ready';draw();}},function(){});}}catch(e){}updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
 })();
