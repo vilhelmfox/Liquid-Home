@@ -106,6 +106,9 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 .materialWrap{display:none;align-items:center;justify-content:center}.material-ready .materialWrap{display:inline-flex}.material-ready .emojiFallback{display:none}
 .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:27px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
 #grid{padding-bottom:42px}
+.slot{transition:background .16s ease,border-color .2s ease}
+@media(max-width:1024px){.slot{-webkit-backdrop-filter:blur(8px) saturate(130%);backdrop-filter:blur(8px) saturate(130%)}}
+@media(prefers-reduced-motion:reduce){.slot{transition:none!important}}
 
 #localSettings{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(7,22,37,.9);padding:12px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;justify-content:center;align-items:flex-start}
 .localSettingsCard{max-width:570px;width:100%;margin:12px auto;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.32);background:rgba(30,67,92,.98);box-shadow:0 12px 45px rgba(0,0,0,.4)}
@@ -409,7 +412,7 @@ function toggleCurtain(entity){
  var current=states[entity];var svc=(current==='open'||current==='opening')?'close_cover':'open_cover';
  request('POST','services/cover/'+svc,{entity_id:entity},function(ok,result){toast(ok?'Gardiner opdateret':'Gardiner kunne ikke styres',ok?entity:deviceError(result),ok?'✓':'⚠');});
 }
-function openCurtain(w){curtainEntity=curtainTarget(w);el('curtainTitle').textContent=w.label||'Gardiner';el('curtainFeedback').textContent='Vælg åbning fra 0 % (lukket) til 100 % (åbent).';
+function openCurtain(w){curtainEntity=curtainTarget(w);el('curtainTitle').textContent=w.label||'Gardiner';el('curtainFeedback').textContent=localText('opening')+' · 0–100 %';
  var p=(entityAttributes[curtainEntity]||{}).current_position;
  if(typeof p==='number'){el('curtainPosition').value=p;el('curtainPercent').textContent=p+' %';}el('curtainOverlay').style.display='flex';lastTouch=Date.now();}
 function closeCurtain(){el('curtainOverlay').style.display='none';curtainEntity='';lastTouch=Date.now();}
@@ -430,7 +433,7 @@ function openLight(w){
  el('lightBrightness').style.display=hasDim?'block':'none';
  var brightnessLabel=el('lightBrightness').previousElementSibling;if(brightnessLabel)brightnessLabel.style.display=hasDim?'flex':'none';
  if(typeof attrs.brightness==='number'){var level=Math.max(1,Math.round(attrs.brightness*100/255));el('lightBrightness').value=level;el('lightBrightnessValue').textContent=level+' %';}
- el('lightFeedback').textContent='Indstillingerne styres her. Opsætning af feltet sker på telefonen.';
+ el('lightFeedback').textContent='';
  el('lightOverlay').style.display='flex';
  lastTouch=Date.now();
 }
@@ -460,7 +463,7 @@ function openDevicePanel(w){
  var entity=w.entity||'',domain=entity.split('.')[0],a=entityAttributes[entity]||{},status=states[entity]||'—';
  var controls=el('deviceControls');controls.innerHTML='';
  el('deviceTitle').textContent=w.label||entity||'Device';
- el('deviceDescription').textContent='State: '+status;
+ el('deviceDescription').textContent=localText('state')+': '+status;
  el('deviceFeedback').textContent='';
  
  if(['climate','number','humidifier','water_heater','valve'].indexOf(w.type)>=0){
@@ -551,7 +554,7 @@ if(body!==null)x.setRequestHeader('Content-Type','application/json');
 x.onreadystatechange=function(){if(x.readyState===4){var parsed=null;try{parsed=JSON.parse(x.responseText);}catch(e){}cb(x.status>=200&&x.status<300,parsed);}};
 x.onerror=function(){cb(false,null)};x.send(body===null?null:JSON.stringify(body));}
 function runAction(w){if(!w.entity||!w.service){toast('Konfiguration mangler','Udfyld entity ID og service under Rediger.','⚙');return;}var a=w.service.split('.');if(a.length!==2||!(/^[a-z0-9_]+$/.test(a[0])&&/^[a-z0-9_]+$/.test(a[1]))){toast('Ugyldig service','Skriv fx light.toggle.','⚠');return;}request('POST','services/'+a[0]+'/'+a[1],{entity_id:w.entity},function(ok,result){toast(ok?'Handling sendt':'Kunne ikke udføre handling',ok?(w.label||w.entity):deviceError(result),ok?'✓':'⚠');});}
-function openMusic(w){activeMusicWidget=w;el('musicPlayerTitle').textContent=w.label||'Musik';var info=musicStates[w.entity]||{};var art=safeMusicPicture(info.picture||'');el('musicAlbumArt').style.backgroundImage=art?'url("'+art+'")':'none';var v=typeof info.volume==='number'?Math.round(info.volume*100):50;el('musicVolume').value=v;el('musicVolumeValue').textContent=v+' %';el('musicNowPlaying').textContent=(info.title||'Ingen sanginfo')+(info.artist?' · '+info.artist:'');el('musicPlayMedia').style.display=w.mediaSource?'block':'none';el('musicFeedback').textContent='Afspiller og sang vælges i telefoneditoren.';el('musicOverlay').style.display='flex';lastTouch=Date.now();}
+function openMusic(w){activeMusicWidget=w;el('musicPlayerTitle').textContent=w.label||'Musik';var info=musicStates[w.entity]||{};var art=safeMusicPicture(info.picture||'');el('musicAlbumArt').style.backgroundImage=art?'url("'+art+'")':'none';var v=typeof info.volume==='number'?Math.round(info.volume*100):50;el('musicVolume').value=v;el('musicVolumeValue').textContent=v+' %';el('musicNowPlaying').textContent=(info.title||'Ingen sanginfo')+(info.artist?' · '+info.artist:'');el('musicPlayMedia').style.display=w.mediaSource?'block':'none';el('musicFeedback').textContent='';el('musicOverlay').style.display='flex';lastTouch=Date.now();}
 function closeMusic(){el('musicOverlay').style.display='none';activeMusicWidget=null;lastTouch=Date.now();}
 function playConfiguredMedia(w){if(!w||!w.entity||!w.mediaSource)return;request('POST','services/media_player/play_media',{entity_id:w.entity,media_content_id:w.mediaSource,media_content_type:w.mediaType||'music'},function(ok){el('musicFeedback').textContent=ok?'✓ Afspilning sendt':'Kunne ikke afspille. Tjek at medieafspilleren understøtter dette medielink.';});}
 function musicAction(w,a){if(!w.entity){toast('Vælg en afspiller','Vælg en afspiller via telefonen.','♫');return;}var service=a==='previous'?'media_previous_track':a==='next'?'media_next_track':'media_play_pause';request('POST','services/media_player/'+service,{entity_id:w.entity},function(ok,result){toast(ok?'Musik opdateret':'Musik kunne ikke styres',ok?(w.label||'Afspiller'):deviceError(result),'♫');});}
