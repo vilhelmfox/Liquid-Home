@@ -56,7 +56,7 @@ body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflo
 #lightCard #lightHue::-webkit-slider-runnable-track{background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,magenta,red)}
 #lightCard input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:27px;height:27px;margin-top:-8px;border-radius:50%;border:3px solid white;background:#e4f6ff;box-shadow:0 2px 10px #0007}
 .lightActions{display:flex;gap:10px;margin-top:18px}.lightActions button{flex:1;min-height:49px;border-radius:16px;color:white;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.23)}
-.lightActions #lightApply{background:rgba(187,228,255,.35)}
+
 #lightFeedback{font-size:12px;min-height:18px;margin-top:11px;color:#dbf6dc}
 @media(max-height:570px){#lightCard{padding:14px}#lightCard h2{font-size:19px}#lightCard p{margin-bottom:7px}.lightLabel{margin:6px 0 3px}.lightActions{margin-top:9px}}
 
@@ -107,7 +107,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:27px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
 #grid{padding-bottom:42px}
 
-#localSettings{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(7,22,37,.9);padding:12px;overflow:auto;-webkit-overflow-scrolling:touch;justify-content:center;align-items:flex-start}
+#localSettings{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(7,22,37,.9);padding:12px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;justify-content:center;align-items:flex-start}
 .localSettingsCard{max-width:570px;width:100%;margin:12px auto;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.32);background:rgba(30,67,92,.98);box-shadow:0 12px 45px rgba(0,0,0,.4)}
 .localSettingsCard h2{margin:0 0 8px}#localNotificationSettings{border-top:1px solid rgba(255,255,255,.25);margin-top:20px;padding-top:12px}#localRuleList>div{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}#localRuleList button{width:auto;padding:7px 10px;min-height:36px;border-radius:10px;color:#162739;background:#dcefff}#localRuleList .ruleSummary{flex:1;overflow-wrap:anywhere;font-size:12px}.localSettingsCard h2{margin:0 0 8px}.localSettingsCard p{font-size:13px;line-height:1.4}.localSettingsCard h3{margin:16px 0 7px}
 .localSettingsCard label{display:block;font-size:13px;margin:12px 0 5px}
@@ -674,10 +674,15 @@ el('lightBrightness').onchange=function(){sendLightLive(true);};
 el('lightHue').oninput=function(){el('lightHueValue').textContent=this.value+'°';sendLightLive(false);};
 el('lightHue').onchange=function(){sendLightLive(true);};
 document.addEventListener('touchmove',function(ev){
+ var node=ev.target;
+ while(node){if(node.id==='localSettings'||node.id==='deviceOverlay')return;node=node.parentNode;}
  if(ev.target&&ev.target.tagName==='INPUT'&&ev.target.type==='range')return;
  if(ev.cancelable)ev.preventDefault();
 },{passive:false});
-document.addEventListener('wheel',function(ev){if(ev.cancelable)ev.preventDefault();},{passive:false});
+document.addEventListener('wheel',function(ev){
+ var node=ev.target;while(node){if(node.id==='localSettings')return;node=node.parentNode;}
+ if(ev.cancelable)ev.preventDefault();
+},{passive:false});
 el('musicDismiss').onclick=closeMusic;
 el('musicOverlay').onclick=function(e){if(e.target===el('musicOverlay'))closeMusic();};
 el('musicPrev').onclick=function(){if(activeMusicWidget)musicAction(activeMusicWidget,'previous');};
