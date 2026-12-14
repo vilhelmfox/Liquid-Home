@@ -121,7 +121,7 @@ function el(x){return document.getElementById(x)}
 function qp(name){var m=new RegExp('[?&]'+name+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):''}
 var sid=qp('sid'),key=qp('key'),pageIndex=0,pageCount=1,selected=-1,busy=false,closed=false,wizardStep=0,wizardStarted=false,wizardBg='nature',entitiesLoaded=false,entitiesLoading=false,entitiesAttempted=false,sessionAuthorized=false;
 function req(method,url,data,cb){var x=new XMLHttpRequest();x.open(method,url,true);if(data!==null)x.setRequestHeader('Content-Type','application/json');x.onreadystatechange=function(){if(x.readyState===4){var r={};try{r=JSON.parse(x.responseText)}catch(e){}cb(x.status>=200&&x.status<300,r,x.status)}};x.onerror=function(){cb(false,{error:'Netværksfejl'},0)};x.send(data===null?null:JSON.stringify(data))}
-function showWizardStep(n){wizardStep=n;var arr=el('wizard').querySelectorAll('.step');for(var i=0;i<arr.length;i++)arr[i].className='step'+(i===n?' active':'');el('wizardProgress').textContent='TRIN '+(n+1)+' AF 4';el('wizardBack').style.visibility=n===0?'hidden':'visible';el('wizardNext').textContent=n===3?'Færdig':'Fortsæt';}
+function showWizardStep(n){wizardStep=n;var arr=el('wizard').querySelectorAll('.step');for(var i=0;i<arr.length;i++)arr[i].className='step'+(i===n?' active':'');el('wizardProgress').textContent=(window.LiquidHomeL10n?window.LiquidHomeL10n.t('wizardStep',el('appLanguage').value||'en'):'Step {n} of 4').replace('{n}',n+1);el('wizardBack').style.visibility=n===0?'hidden':'visible';el('wizardNext').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t(n===3?'done':'next',el('appLanguage').value||'en'):(n===3?'Done':'Continue');}
 function startWizard(){if(wizardStarted)return;wizardStarted=true;el('wizard').style.display='block';showWizardStep(0);}
 function setWizardBgChoice(mode){wizardBg=mode;var items=el('wizard').querySelectorAll('[data-bg]');for(var i=0;i<items.length;i++)items[i].className='choice'+(items[i].getAttribute('data-bg')===mode?' chosen':'');el('wizardUpload').style.display=mode==='custom'?'block':'none';}
 function finishWizard(){saveChange({setup_complete:true},'wizardMessage',function(ok){if(ok){el('wizard').style.display='none';el('status').textContent='Opsætning fuldført';}else el('wizardMessage').textContent='Kunne ikke gemme opsætningen. Prøv igen.';});}
@@ -360,6 +360,7 @@ function applyEditorLanguage(code){
  document.documentElement.lang=code;
  document.documentElement.dir=code==='ar'?'rtl':'ltr';
  if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(document.body,code);
+ showWizardStep(wizardStep);
 }
 el('appLanguage').onchange=function(){var lang=this.value;applyEditorLanguage(lang);saveChange({language:lang},'languageMessage');};
 
