@@ -191,7 +191,11 @@ function handlePageAction(u){
 function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Kunne ikke gemme','Billedet kan være for stort. Prøv et mindre foto.','⚠');return false;}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}ensurePages();}
 function clock(){var d=new Date();var t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);el('glassClock').textContent=t;el('glassDate').textContent=d.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'});var cl=document.getElementsByClassName('tinyClock');for(var i=0;i<cl.length;i++)cl[i].textContent=t;}
-function tapDescription(){var a=config.tapAction||'dashboard';return a==='dashboard'?'Tryk for at åbne dashboardet':a==='qr'?'Tryk for QR kode':'Hold fingeren nede for QR kode';}
+function tapDescription(){
+ var a=config.tapAction||'dashboard',lang=config.language||'en';
+ if(lang==='da')return a==='dashboard'?'Tryk for at åbne dashboardet':a==='qr'?'Tryk for QR kode':'Hold for QR kode';
+ return a==='dashboard'?'Tap to open dashboard':a==='qr'?'Tap for QR code':'Hold to show QR code';
+}
 function updateTapHint(){el('tapHint').textContent=tapDescription();}
 function performSaverTap(){var a=config.tapAction||'dashboard';if(a==='qr')startPair();else if(a==='dashboard')setScreen('dashboard');}
 function setScreen(which){screen=which;el('saver').style.display=which==='saver'?'flex':'none';el('dashboard').style.display=which==='dashboard'?'block':'none';lastTouch=Date.now();if(which==='dashboard')draw();}
@@ -545,6 +549,6 @@ el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{s
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
 setInterval(function(){clock();if(screen==='dashboard'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
 setInterval(readStates,5000);setInterval(pollPhoneChanges,1100);setInterval(function(){cycleNature(false);},60000);
-load();applyLanguage();try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(function(){document.body.className+=' material-ready';draw();},function(){});}}catch(e){}updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
+load();applyLanguage();try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(function(faces){if(faces&&faces.length){document.body.className+=' material-ready';draw();}},function(){});}}catch(e){}updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
 })();
 </script></body></html>
