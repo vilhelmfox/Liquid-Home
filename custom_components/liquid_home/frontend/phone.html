@@ -98,21 +98,21 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <button id="resetSetup" type="button" style="background:#ffd8d3;color:#4b1711">Reset and start setup again</button><div id="resetMessage" class="muted"></div></div></main>
 <div id="wizard"><div id="wizardBox">
 <div class="progressText" id="wizardProgress">TRIN 1 AF 4</div>
-<div class="step active" data-step="0"><h2>Welcome to Liquid Home 👋</h2>
-<p class="muted">Du er forbundet til iPad'en. Telefonen bruges til at indstille alt. Vi tager de vigtigste valg ét ad gangen.</p>
-<p class="muted">Når du er færdig, vises dit store glasur på iPad'en. Et tryk åbner dit dashboard med seks felter.</p></div>
-<div class="step" data-step="1"><h2>Choose a background</h2><p class="muted">Hvordan skal pauseskærmen se ud?</p>
-<button type="button" class="choice" data-bg="nature">🌲 Naturbilleder, nyt hver time</button>
-<button type="button" class="choice" data-bg="default">🏔 Indbygget landskab (uden internet)</button>
-<button type="button" class="choice" data-bg="custom">🖼 Mit eget billede</button>
-<div id="wizardUpload" style="display:none"><label>Vælg JPG eller foto</label><input type="file" accept="image/*" id="wizardBgFile"><button type="button" id="wizardUploadBtn">Send billedet til iPad</button></div><div id="wizardBgMessage" class="muted"></div></div>
-<div class="step" data-step="2"><h2>Home Assistant</h2><p class="muted">Vil du styre rigtige enheder og modtage notifikationer?</p>
-<p class="muted">Du kan springe dette over. Home Assistant har allerede lavet din parringskode automatisk. Find den under Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer. Du behøver ikke et adgangstoken.</p>
+<div class="step active" data-step="0"><h2><span data-i18n="pairWelcome"></span> 👋</h2>
+<p class="muted" data-i18n="wizardIntro"></p>
+<p class="muted" data-i18n="wizardClock"></p></div>
+<div class="step" data-step="1"><h2>Choose a background</h2><p class="muted" data-i18n="wizardBgHelp"></p>
+<button type="button" class="choice" data-bg="nature">🌲 <span data-i18n="wizardNature"></span></button>
+<button type="button" class="choice" data-bg="default">🏔 <span data-i18n="wizardBuiltIn"></span></button>
+<button type="button" class="choice" data-bg="custom">🖼 <span data-i18n="wizardMyPhoto"></span></button>
+<div id="wizardUpload" style="display:none"><label data-i18n="wizardChooseImage"></label><input type="file" accept="image/*" id="wizardBgFile"><button type="button" id="wizardUploadBtn" data-i18n="wizardUploadImage"></button></div><div id="wizardBgMessage" class="muted"></div></div>
+<div class="step" data-step="2"><h2>Home Assistant</h2><p class="muted" data-i18n="wizardHaQuestion"></p>
+<p class="muted" data-i18n="wizardHaSkip"></p>
 <label>Liquid Home adgangskode</label><input type="password" id="wizardToken" autocomplete="off" placeholder="Indtast din Liquid Home parringskode">
-<button type="button" id="wizardConnect">Forbind Home Assistant</button><p class="warning">Home Assistant genererer parringskoden automatisk. Find den under Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer. Brug kun et betroet lokalnetværk: HTTP er ikke krypteret.</p><div id="wizardConnectMessage" class="muted"></div></div>
-<div class="step" data-step="3"><h2>Your dashboard</h2><p class="muted">Nu kan du indrette de seks felter.</p>
-<p class="muted">Efter du trykker Færdig, åbner du dashboardet på iPad'en. Scan QR koden igen, og tryk på det felt du vil indstille. På telefonen vælger du lys, gardiner, musik, sensor eller andet.</p>
-<p class="muted">Kort tryk på lys og gardiner styrer dem. Langt tryk åbner ekstra betjening.</p></div>
+<button type="button" id="wizardConnect">Forbind Home Assistant</button><p class="warning" data-i18n="wizardHaCodeInfo"></p><div id="wizardConnectMessage" class="muted"></div></div>
+<div class="step" data-step="3"><h2>Your dashboard</h2><p class="muted" data-i18n="wizardDashboardHelp"></p>
+<p class="muted" data-i18n="wizardTileHowTo"></p>
+<p class="muted" data-i18n="wizardTapHold"></p></div>
 <div class="nav"><button type="button" class="secondary" id="wizardBack">Back</button><button type="button" id="wizardNext">Continue</button></div>
 <div class="muted" id="wizardMessage"></div></div></div><script src="/liquid_home/locales.js"></script>
 <script>
