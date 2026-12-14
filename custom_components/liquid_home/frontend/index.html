@@ -435,7 +435,7 @@ function pairRequest(method,path,obj,cb){var x=new XMLHttpRequest();x.open(metho
 function startPair(){
  if(pair.active){pair.editing=true;el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';el('pairPanel').style.display='block';document.body.className+=' pair-mode';draw();return;}
  el('pairPanel').style.display='block';el('pairStatus').textContent='Opretter forbindelse …';if(!config.setupComplete){document.body.className+=' first-run';el('pairTitle').textContent='Scan QR koden for at komme i gang';}
- pairRequest('POST','new',{settings:{tapAction:config.tapAction,idle:config.idle,rules:config.rules,backgroundMode:config.backgroundMode,setupComplete:config.setupComplete},widgets:config.slots},function(ok,r){
+ pairRequest('POST','new',{settings:{tapAction:config.tapAction,idle:config.idle,rules:config.rules,backgroundMode:config.backgroundMode,setupComplete:config.setupComplete,language:config.language||'en'},widgets:config.slots},function(ok,r){
   if(!ok){el('pairStatus').textContent='Forbindelsen kræver Liquid Home integrationen på Home Assistant. Kontrollér, at den er installeret, og at Home Assistant er genstartet.';el('pairQR').style.display='none';return;}
   el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';pair.active=true;pair.editing=true;pair.id=r.id;pair.key=r.ipad_key;pair.rev=0;pair.selected=-1;
   el('pairQR').style.display='block';el('pairQR').src=r.qr;
