@@ -23,7 +23,7 @@ from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 DOMAIN = "liquid_home"
 TTL = 15 * 60
 MAX_SESSIONS = 20
-MAX_UPDATES = 30
+MAX_UPDATES = 120
 ALLOWED_DOMAINS = {"light", "cover", "switch", "fan", "input_boolean", "scene", "script", "media_player"}
 ALLOWED_SERVICES = {
     "light": {"toggle", "turn_on", "turn_off"},
@@ -122,7 +122,7 @@ class PairNew(HomeAssistantView):
         ipad_key = secrets.token_urlsafe(30)
         phone_key = secrets.token_urlsafe(30)
         self.store[sid] = {"ipad": ipad_key, "phone": phone_key, "expiry": time.monotonic()+TTL, "authorized": False,
-                           "selected": -1, "revision": 0, "updates": [], "count": 0, "settings": {"idle": idle, "rules": rules, "tapAction": tap, "backgroundMode": settings.get("backgroundMode", "default") if settings.get("backgroundMode") in ("default", "nature", "custom") else "default", "setupComplete": settings.get("setupComplete") is True}, "widgets": widgets, "page_index": 0, "page_name": "Home", "page_count": 1, "all_widgets": [widgets]}
+                           "selected": -1, "revision": 0, "updates": [], "count": 0, "settings": {"idle": idle, "rules": rules, "tapAction": tap, "backgroundMode": settings.get("backgroundMode", "default") if settings.get("backgroundMode") in ("default", "nature", "custom") else "default", "setupComplete": settings.get("setupComplete") is True, "language": settings.get("language", "en") if isinstance(settings.get("language", "en"), str) else "en"}, "widgets": widgets, "page_index": 0, "page_name": "Home", "page_count": 1, "all_widgets": [widgets]}
         return as_json(request, {"id": sid, "ipad_key": ipad_key,
                                  "qr": "/api/liquid_home/qr/"+sid, "expires_seconds": TTL})
 
@@ -538,7 +538,7 @@ class PairUpdate(HomeAssistantView):
         if kind not in ("empty", "clock", "text", "sensor", "button", "music", "light", "switch", "cover", "climate", "fan", "lock", "vacuum", "humidifier", "water_heater", "scene", "script", "number", "select", "button_entity", "automation", "input_number", "input_select"):
             return as_json(request, {"error": "Ukendt widgettype"}, 400)
         clean = {"type": kind}
-        for field in ("label", "value", "entity", "service", "actionTarget", "actionService", "mediaSource", "mediaType", "icon"):
+        for field in ("label", "value", "entity", "service", "actionTarget", "actionService", "mediaSource", "mediaType", "icon", "accent", "iconSize"):
             value = widget.get(field, "")
             if not isinstance(value, str) or len(value) > 180:
                 return as_json(request, {"error": "Et tekstfelt er for langt"}, 400)
@@ -547,6 +547,10 @@ class PairUpdate(HomeAssistantView):
         if action_type not in ("default", "none", "toggle", "service", "url", "saver", "settings", "qr"):
             return as_json(request, {"error": "Ukendt trykhandling"}, 400)
         clean["actionType"] = action_type
+        if clean.get("accent") and not re.fullmatch(r"#[a-fA-F0-9]{6}", clean["accent"]):
+            return as_json(request, {"error": "Invalid accent color"}, 400)
+        if clean.get("iconSize") and clean["iconSize"] not in ("24", "32", "40"):
+            return as_json(request, {"error": "Invalid icon size"}, 400)
         if clean.get("icon") and not re.fullmatch(r"[a-z0-9_]{1,48}", clean["icon"]):
             return as_json(request, {"error": "Invalid icon"}, 400)
         # Fixed tile types always use server-defined commands; ignore stale advanced actions.
