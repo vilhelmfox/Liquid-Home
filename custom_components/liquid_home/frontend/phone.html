@@ -85,16 +85,16 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <label for="accentColor" id="accentLabel">Tile accent color</label><input id="accentColor" type="color" value="#86c5f8">
 <label for="iconSize" id="iconSizeLabel">Icon size</label><select id="iconSize"><option value="24" data-i18n="small">Small</option><option value="32" selected data-i18n="medium">Medium</option><option value="40" data-i18n="large">Large</option></select>
 </div><div id="nameSettings"><label for="label" data-i18n="name">Name</label><input id="label" placeholder="Fx Køkkenlys"></div><div id="textSettings"><label for="value" data-i18n="text">Text</label><input id="value" placeholder="Fx Velkommen hjem"></div><div id="entitySettings"><label for="deviceFilter" id="deviceFilterLabel">Device category</label><select id="deviceFilter"><option value="all" data-i18n="allDevices" data-prefix="All ">All devices</option><option value="light" data-i18n="light" data-prefix="💡 ">💡 Lights</option><option value="cover" data-i18n="blind" data-prefix="🪟 ">🪟 Blinds</option><option value="media_player" data-i18n="music" data-prefix="♫ ">♫ Media players</option><option value="switch" data-i18n="switch" data-prefix="🔌 ">🔌 Switches</option><option value="sensor" data-i18n="sensor" data-prefix="🌡 ">🌡 Sensors</option><option value="other" data-i18n="other" data-prefix="">Other</option></select>
-<label for="entitySearch" id="deviceSearchLabel">Search devices</label><input id="entitySearch" type="search" placeholder="Søg på navn eller entity ID, fx køkken" autocomplete="off"><label for="entitySelect" id="deviceSelectLabel">Choose a device</label><select id="entitySelect"><option value="">— Vælg fra Home Assistant —</option></select>
-<details><summary class="muted">Advanced: enter entity ID manually</summary><input id="entity" autocapitalize="none" autocomplete="off" placeholder="Fx light.koekken"></details></div><div id="legacyActions" style="display:none"><label for="quickAction">Hvad skal feltet gøre?</label><select id="quickAction">
-<option value="toggle">Tænd / sluk lys eller kontakt · Åbn / luk gardin</option>
-<option value="music">Musik: Afspil, pause, næste og forrige</option>
+<label for="entitySearch" id="deviceSearchLabel">Search devices</label><input id="entitySearch" type="search" placeholder="Søg på navn eller entity ID, fx køkken" autocomplete="off"><label for="entitySelect" id="deviceSelectLabel">Choose a device</label><select id="entitySelect"><option value="">— Select from Home Assistant —</option></select>
+<details><summary class="muted">Advanced: enter entity ID manually</summary><input id="entity" autocapitalize="none" autocomplete="off" placeholder="Fx light.koekken"></details></div><div id="legacyActions" style="display:none"><label for="quickAction">What should this tile do?</label><select id="quickAction">
+<option value="toggle">Toggle light or switch · Open or close blind</option>
+<option value="music">Music: play, pause, next and previous</option>
 <option value="sensor">Vis status / temperatur</option><option value="none">Kun visning</option>
 <option value="advanced">Avancerede handlinger</option></select>
 <details id="advancedBox"><summary class="muted">Avancerede handlinger</summary><label for="service">Home Assistant handling</label><input id="service" autocapitalize="none" autocomplete="off" placeholder="Fx light.toggle">
-<label for="tileAction">Trykhandling</label><select id="tileAction"><option value="default">Standard</option><option value="none">Ingen</option><option value="toggle">Tænd / sluk</option><option value="service">Kør handling</option><option value="url">Åbn URL</option><option value="saver">Pauseskærm</option><option value="qr">QR kode</option></select>
-<label for="actionTarget">Mål / URL</label><input id="actionTarget" autocapitalize="none"><label for="actionService">Service</label><input id="actionService" autocapitalize="none"></details>
-</div><div id="mediaOptions" style="display:none"><label for="mediaSource">Sang, playliste eller medie-URI (valgfrit)</label><input id="mediaSource" placeholder="fx media-source://... eller https://..." autocapitalize="none"><label for="mediaType">Medietype</label><select id="mediaType"><option value="music">Musik</option><option value="playlist">Playliste</option><option value="url">URL</option></select><p class="muted">Afspilning af en bestemt sang kræver, at din Home Assistant medieafspiller understøtter medie-URI'en.</p></div><button id="save" type="submit">Save to iPad ✓</button></form><div id="message"></div></div><p class="muted">Forbindelsen udløber automatisk efter 15 minutter. Redigeringen sker lokalt via din Home Assistant, og du skal ikke oprette en konto.</p><div class="glass"><h2>Reset setup</h2><p class="muted" data-i18n="resetWarning"></p>
+<label for="tileAction">Trykhandling</label><select id="tileAction"><option value="default">Standard</option><option value="none">Ingen</option><option value="toggle">Toggle</option><option value="service">Run action</option><option value="url">Åbn URL</option><option value="saver">Pauseskærm</option><option value="qr">QR kode</option></select>
+<label for="actionTarget">Target / URL</label><input id="actionTarget" autocapitalize="none"><label for="actionService">Service</label><input id="actionService" autocapitalize="none"></details>
+</div><div id="mediaOptions" style="display:none"><label for="mediaSource">Sang, playliste eller medie-URI (valgfrit)</label><input id="mediaSource" placeholder="fx media-source://... eller https://..." autocapitalize="none"><label for="mediaType">Medietype</label><select id="mediaType"><option value="music">Musik</option><option value="playlist">Playliste</option><option value="url">URL</option></select><p class="muted">Playing a particular song requires your Home Assistant media player to support the media URI.</p></div><button id="save" type="submit">Save to iPad ✓</button></form><div id="message"></div></div><p class="muted">Pairing expires after 15 minutes. Changes run through your local Home Assistant; no additional account is needed.</p><div class="glass"><h2>Reset setup</h2><p class="muted" data-i18n="resetWarning"></p>
 <button id="resetSetup" type="button" style="background:#ffd8d3;color:#4b1711" data-i18n="resetAll">Reset and start again</button><div id="resetMessage" class="muted"></div></div></main>
 <div id="wizard"><div id="wizardBox">
 <div class="progressText" id="wizardProgress">TRIN 1 AF 4</div>
@@ -120,23 +120,23 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 function el(x){return document.getElementById(x)}
 function qp(name){var m=new RegExp('[?&]'+name+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):''}
 var sid=qp('sid'),key=qp('key'),pageIndex=0,pageCount=1,selected=-1,busy=false,closed=false,wizardStep=0,wizardStarted=false,wizardBg='nature',entitiesLoaded=false,entitiesLoading=false,entitiesAttempted=false,sessionAuthorized=false;
-function req(method,url,data,cb){var x=new XMLHttpRequest();x.open(method,url,true);if(data!==null)x.setRequestHeader('Content-Type','application/json');x.onreadystatechange=function(){if(x.readyState===4){var r={};try{r=JSON.parse(x.responseText)}catch(e){}cb(x.status>=200&&x.status<300,r,x.status)}};x.onerror=function(){cb(false,{error:'Netværksfejl'},0)};x.send(data===null?null:JSON.stringify(data))}
+function req(method,url,data,cb){var x=new XMLHttpRequest();x.open(method,url,true);if(data!==null)x.setRequestHeader('Content-Type','application/json');x.onreadystatechange=function(){if(x.readyState===4){var r={};try{r=JSON.parse(x.responseText)}catch(e){}cb(x.status>=200&&x.status<300,r,x.status)}};x.onerror=function(){cb(false,{error:'Network error'},0)};x.send(data===null?null:JSON.stringify(data))}
 function showWizardStep(n){wizardStep=n;var arr=el('wizard').querySelectorAll('.step');for(var i=0;i<arr.length;i++)arr[i].className='step'+(i===n?' active':'');el('wizardProgress').textContent=(window.LiquidHomeL10n?window.LiquidHomeL10n.t('wizardStep',el('appLanguage').value||'en'):'Step {n} of 4').replace('{n}',n+1);el('wizardBack').style.visibility=n===0?'hidden':'visible';el('wizardNext').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t(n===3?'done':'next',el('appLanguage').value||'en'):(n===3?'Done':'Continue');}
 function startWizard(){if(wizardStarted)return;wizardStarted=true;el('wizard').style.display='block';showWizardStep(0);}
 function setWizardBgChoice(mode){wizardBg=mode;var items=el('wizard').querySelectorAll('[data-bg]');for(var i=0;i<items.length;i++)items[i].className='choice'+(items[i].getAttribute('data-bg')===mode?' chosen':'');el('wizardUpload').style.display=mode==='custom'?'block':'none';}
-function finishWizard(){saveChange({setup_complete:true},'wizardMessage',function(ok){if(ok){el('wizard').style.display='none';el('status').textContent='Opsætning fuldført';}else el('wizardMessage').textContent='Kunne ikke gemme opsætningen. Prøv igen.';});}
+function finishWizard(){saveChange({setup_complete:true},'wizardMessage',function(ok){if(ok){el('wizard').style.display='none';el('status').textContent='Setup complete';}else el('wizardMessage').textContent='Could not save your setup. Please try again.';});}
 function wizardAdvance(){if(wizardStep===3){finishWizard();return;}
- if(wizardStep===1){if(wizardBg==='custom'){el('wizardBgMessage').textContent='Upload først dit billede, og tryk derefter Fortsæt.';if(!wizardUploaded)return;}
+ if(wizardStep===1){if(wizardBg==='custom'){el('wizardBgMessage').textContent='Upload your picture first, then tap Continue.';if(!wizardUploaded)return;}
  else saveChange({background_mode:wizardBg},'wizardBgMessage');}
  showWizardStep(wizardStep+1);
 }
 var wizardUploaded=false;
-function uploadFile(input,message,done){var f=input.files&&input.files[0];if(!f){el(message).textContent='Vælg et billede først';return;}var reader=new FileReader();reader.onload=function(){var im=new Image();im.onload=function(){compressImage(im,function(data){saveChange({background:data},message,function(ok){if(ok){wizardUploaded=true;if(done)done();}});});};im.onerror=function(){el(message).textContent='Billedet kunne ikke læses';};im.src=reader.result;};reader.readAsDataURL(f);}
-function poll(){if(busy||closed)return;busy=true;req('GET','/api/liquid_home/state/'+encodeURIComponent(sid)+'?key='+encodeURIComponent(key),null,function(ok,r){busy=false;if(!ok){el('status').textContent='Forbindelsen er afbrudt';el('message').textContent=r.error||'Prøv at scanne en ny QR kode';el('form').style.display='none';closed=true;return;}el('status').textContent='Forbundet til iPad';
+function uploadFile(input,message,done){var f=input.files&&input.files[0];if(!f){el(message).textContent='Choose a picture first';return;}var reader=new FileReader();reader.onload=function(){var im=new Image();im.onload=function(){compressImage(im,function(data){saveChange({background:data},message,function(ok){if(ok){wizardUploaded=true;if(done)done();}});});};im.onerror=function(){el(message).textContent='The picture could not be read';};im.src=reader.result;};reader.readAsDataURL(f);}
+function poll(){if(busy||closed)return;busy=true;req('GET','/api/liquid_home/state/'+encodeURIComponent(sid)+'?key='+encodeURIComponent(key),null,function(ok,r){busy=false;if(!ok){el('status').textContent='Forbindelsen er afbrudt';el('message').textContent=r.error||'Try scanning a new QR code';el('form').style.display='none';closed=true;return;}el('status').textContent='Forbundet til iPad';
 sessionAuthorized=r.authorized===true;
 if(sessionAuthorized&&!entitiesLoaded&&!entitiesLoading&&!entitiesAttempted)refreshEntityList();
 if(!sessionAuthorized&&!entitiesLoading){
- el('entityStatus').textContent='Forbind først Home Assistant: indtast den automatisk genererede Liquid Home parringskode under “Forbind til Home Assistant” ovenfor. Derefter hentes enhederne automatisk.';
+ el('entityStatus').textContent='Connect to Home Assistant first: enter your automatically generated Liquid Home pairing code above. Devices will then load automatically.';
 }
 if(r.settings && !window.initialSettings){
  el('appLanguage').value=r.settings.language||'en';
@@ -151,12 +151,12 @@ updateIconPreview();
 el('mediaSource').value=(r.widget&&r.widget.mediaSource)||'';el('mediaType').value=(r.widget&&r.widget.mediaType)||'music';var oldKind=r.widget&&r.widget.type;
 if(oldKind==='button'){var oldEntity=(r.widget.entity||r.widget.actionTarget||'');oldKind=oldEntity.split('.')[0];if(['light','switch','cover'].indexOf(oldKind)<0)oldKind='switch';}
 if(oldKind&&el('kind').querySelector('option[value="'+oldKind+'"]'))el('kind').value=oldKind;
-updateKindUI();el('slotHint').textContent='Redigerer felt '+(selected+1)+' af 6';el('form').style.display='block';el('message').textContent='Vælg indhold, og tryk Gem på iPad.';}else{el('slotHint').textContent='Tryk på et felt på iPad';el('form').style.display='none';}}});}
+updateKindUI();el('slotHint').textContent='Redigerer felt '+(selected+1)+' af 6';el('form').style.display='block';el('message').textContent='Choose content, then tap Save to iPad.';}else{el('slotHint').textContent='Tap a tile on your iPad';el('form').style.display='none';}}});}
 var availableEntities=[];
 function refreshEntityList(){
  if(!sid||!key||closed||entitiesLoading)return;
  if(!sessionAuthorized){
-  el('entityStatus').textContent='Godkend først forbindelsen med din Liquid Home parringskode i afsnittet “Forbind til Home Assistant”.';
+  el('entityStatus').textContent='First authorize the connection with your Liquid Home pairing code in Connect to Home Assistant.';
   return;
  }
  entitiesLoading=true;entitiesAttempted=true;
@@ -167,11 +167,11 @@ function refreshEntityList(){
     entitiesLoaded=false;
     if(httpStatus===403){
       sessionAuthorized=false;
-      el('entityStatus').textContent='Adgangen til enhedslisten er afvist: '+(r.error||'Godkend igen med parringskoden.')+' Brug den aktuelle QR kode og godkend på telefonen.';
+      el('entityStatus').textContent='Adgangen til enhedslisten er afvist: '+(r.error||'Godkend igen med parringskoden.')+' Scan the current QR code and authorize on your phone.';
     }else if(httpStatus===404){
-      el('entityStatus').textContent='QR forbindelsen er udløbet eller integrationens adresse mangler. Vis en ny QR kode på iPad og scan igen.';
+      el('entityStatus').textContent='The QR pairing has expired or its address is missing. Display a new QR code on the iPad and scan again.';
     }else{
-      el('entityStatus').textContent='Home Assistant kunne ikke levere enhedslisten (HTTP '+(httpStatus||'netværksfejl')+'): '+(r.error||'Tjek Home Assistant logfiler under Indstillinger → System → Logfiler.');
+      el('entityStatus').textContent='Home Assistant kunne ikke levere enhedslisten (HTTP '+(httpStatus||'network error')+'): '+(r.error||'Tjek Home Assistant logfiler under Indstillinger → System → Logfiler.');
     }
     return;
    }
@@ -186,7 +186,7 @@ function populateEntitySelect(current){
  var domains=allowed[kind]||[];
  var previous=typeof current==='string'?current:(select.value||'');
  select.innerHTML='';
- var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='— Vælg en Home Assistant enhed —';select.appendChild(placeholder);
+ var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='— Select a Home Assistant device —';select.appendChild(placeholder);
  var count=0,selectedFound=false,available=0;
  for(var i=0;i<availableEntities.length;i++){
   var e=availableEntities[i];
@@ -207,7 +207,7 @@ function populateEntitySelect(current){
 function populateRuleSelect(){
  var select=el('ruleEntitySelect'),current=select.value||el('ruleEntity').value,term=(el('ruleSearch').value||'').toLocaleLowerCase().trim();
  select.innerHTML='';
- var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='— Vælg en sensor eller enhed —';select.appendChild(placeholder);
+ var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='— Select a sensor or device —';select.appendChild(placeholder);
  for(var i=0;i<availableEntities.length;i++){
   var e=availableEntities[i];if(term&&(e.name+' '+e.id).toLocaleLowerCase().indexOf(term)===-1)continue;
   var opt=document.createElement('option');opt.value=e.id;opt.textContent=e.name+' ('+e.id+')';select.appendChild(opt);
@@ -238,11 +238,11 @@ el('entitySearch').oninput=function(){populateEntitySelect(el('entity').value);}
 el('entitySelect').onchange=function(){el('entity').value=this.value;var o=this.options[this.selectedIndex];if(o&&o.value&&!el('label').value.trim())el('label').value=o.textContent.replace(/ \([^)]*\)$/,'');};
 el('quickAction').onchange=syncQuickAction;
 el('resetSetup').onclick=function(){
- if(!confirm('Vil du nulstille Liquid Home? Alle seks felter, baggrund og regler bliver slettet på iPad’en.'))return;
+ if(!confirm('Reset Liquid Home? All dashboard tiles, backgrounds and rules on the iPad will be deleted.'))return;
  req('POST','/api/liquid_home/update/'+encodeURIComponent(sid),{key:key,reset_all:true},function(ok,r){
   if(!ok){el('resetMessage').textContent=r.error||'Nulstilling mislykkedes';return;}
   localRules=[];renderRulesPhone();el('idlePhone').value=2;el('tapActionPhone').value='dashboard';selected=-1;el('form').style.display='none';
-  el('resetMessage').textContent='✓ Nulstillet. Velkomstguiden er åbnet på telefonen.';
+  el('resetMessage').textContent='✓ Reset. Welcome guide opened on your phone.';
   wizardStarted=false;wizardUploaded=false;setWizardBgChoice('nature');startWizard();
  });
 };
@@ -252,19 +252,19 @@ var naturePhotos=[
  'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1100&q=70',
  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1100&q=70',
  'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1100&q=70'];
-function saveChange(data,id,cb){if(closed)return;req('POST','/api/liquid_home/update/'+encodeURIComponent(sid),Object.assign({key:key},data),function(ok,r){el(id).textContent=ok?'✓ Gemt på iPad':(r.error||'Kunne gemme');if(cb)cb(ok,r);});}
+function saveChange(data,id,cb){if(closed)return;req('POST','/api/liquid_home/update/'+encodeURIComponent(sid),Object.assign({key:key},data),function(ok,r){el(id).textContent=ok?'✓ Saved on iPad':(r.error||'Kunne gemme');if(cb)cb(ok,r);});}
 function renderRulesPhone(){var box=el('rulesList');box.innerHTML='';localRules.forEach(function(rule,i){var div=document.createElement('div');div.className='muted';div.textContent=(rule.emoji||'🔔')+' '+rule.title+' · '+rule.entity+' = '+rule.state+' ';var del=document.createElement('button');del.textContent='Slet';del.type='button';del.onclick=function(){localRules.splice(i,1);renderRulesPhone();saveChange({rules:localRules},'rulesMessage');};div.appendChild(del);box.appendChild(div);});}
 el('addRulePhone').onclick=function(){var r={entity:(el('ruleEntitySelect').value||el('ruleEntity').value).trim(),state:el('ruleState').value.trim(),title:el('ruleTitle').value.trim(),body:el('ruleBody').value.trim(),emoji:el('ruleEmoji').value||'🔔'};if(!r.entity||!r.state||!r.title){el('rulesMessage').textContent='Udfyld entity, tilstand og titel';return;}localRules.push(r);renderRulesPhone();saveChange({rules:localRules},'rulesMessage');};
-el('testRulePhone').onclick=function(){saveChange({test_notification:{title:'Test fra telefonen',body:'Sådan ser notifikationer ud.',emoji:el('ruleEmoji').value||'🔔'}},'rulesMessage');};
+el('testRulePhone').onclick=function(){saveChange({test_notification:{title:'Test fra telefonen',body:'This is how notifications look.',emoji:el('ruleEmoji').value||'🔔'}},'rulesMessage');};
 el('saveIdlePhone').onclick=function(){saveChange({idle:Math.max(0,Math.min(120,Number(el('idlePhone').value)||0))},'idleMessage');};
 function sendBg(data){saveChange({background:data},'backgroundMessage');}
 el('clearPhoto').onclick=function(){sendBg('');};
 el('naturePhoto').onclick=function(){saveChange({background_mode:'nature'},'backgroundMessage');};
 el('natureOff').onclick=function(){saveChange({background_mode:'default'},'backgroundMessage');};
-function compressImage(im,cb){try{var c=document.createElement('canvas'),scale=Math.min(1,960/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);var data=c.toDataURL('image/jpeg',.56);if(data.length>620000){el('backgroundMessage').textContent='Billedet er for stort. Vælg et mindre billede.';return;}if(cb)cb(data);else sendBg(data);}catch(e){el('backgroundMessage').textContent='Kunne ikke behandle billedet. Prøv et almindeligt JPG.';}}
-el('savePhoto').onclick=function(){var f=el('backgroundFile').files[0];if(!f){el('backgroundMessage').textContent='Vælg et billede først';return;}var reader=new FileReader();reader.onload=function(){var im=new Image();im.onload=function(){compressImage(im);};im.onerror=function(){el('backgroundMessage').textContent='Kunne ikke læse billedet';};im.src=reader.result;};reader.readAsDataURL(f);};
+function compressImage(im,cb){try{var c=document.createElement('canvas'),scale=Math.min(1,960/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);var data=c.toDataURL('image/jpeg',.56);if(data.length>620000){el('backgroundMessage').textContent='The picture is too large. Choose a smaller one.';return;}if(cb)cb(data);else sendBg(data);}catch(e){el('backgroundMessage').textContent='Could not process the photo. Try a standard JPG.';}}
+el('savePhoto').onclick=function(){var f=el('backgroundFile').files[0];if(!f){el('backgroundMessage').textContent='Choose a picture first';return;}var reader=new FileReader();reader.onload=function(){var im=new Image();im.onload=function(){compressImage(im);};im.onerror=function(){el('backgroundMessage').textContent='Could not read the picture';};im.src=reader.result;};reader.readAsDataURL(f);};
 function authorizePhone(pin,target){
- if(pin.length<12){el(target).textContent='Adgangskoden skal være mindst 12 tegn.';return;}
+ if(pin.length<12){el(target).textContent='The pairing code must be at least 12 characters.';return;}
  req('POST','/api/liquid_home/authorize/'+encodeURIComponent(sid),{key:key,pin:pin},function(ok,r){
  el(target).textContent=ok?'✓ Home Assistant er forbundet!':'Kunne ikke forbinde: '+(r.error||'Fejl');
  if(ok){sessionAuthorized=true;entitiesLoaded=false;entitiesAttempted=false;el('haTokenPhone').value='';el('wizardToken').value='';refreshEntityList();}
@@ -274,7 +274,7 @@ el('connectPhone').onclick=function(){authorizePhone(el('haTokenPhone').value.tr
 el('disconnectPhone').onclick=function(){saveChange({ha_disconnect:true},'connectionMessage',function(ok){if(ok){sessionAuthorized=false;entitiesLoaded=false;availableEntities=[];populateEntitySelect('');populateRuleSelect();el('entityStatus').textContent='Forbindelsen er afbrudt. Godkend med parringskoden for at hente enheder igen.';}});};
 el('saveTapPhone').onclick=function(){if(closed)return;el('saveTapPhone').disabled=true;
 req('POST','/api/liquid_home/update/'+encodeURIComponent(sid),{key:key,tap_action:el('tapActionPhone').value},function(ok,r){
-el('saveTapPhone').disabled=false;el('tapMessage').textContent=ok?'✓ Gemt! Tryk på iPad ændret.':(r.error||'Kunne ikke gemme');
+el('saveTapPhone').disabled=false;el('tapMessage').textContent=ok?'✓ Saved! iPad interaction updated.':(r.error||'Kunne ikke gemme');
 });};
 el('form').onsubmit=function(ev){
  ev.preventDefault();if(selected<0)return;
