@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Liquid Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#172b36"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
-<link rel="apple-touch-icon" sizes="256x256" href="/liquid_home/logo.png"><link rel="icon" type="image/png" href="/liquid_home/logo.png"><title>Liquid Home v2.2.1</title>
+<meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Liquid Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#F3F2EE"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="apple-touch-icon" sizes="256x256" href="/liquid_home/logo.png"><link rel="icon" type="image/png" href="/liquid_home/logo.png"><title>Liquid Home v2.3.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;overflow:hidden;position:relative;overscroll-behavior:none;-webkit-overflow-scrolling:auto;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:white;background:#18384a}button,input,select{font:inherit}button{cursor:pointer}button:focus{outline-color:#cef4ff}
 #backdrop{position:fixed;top:0;right:0;bottom:0;left:0;background:linear-gradient(160deg,#7dbac0 0%,#668f9e 31%,#2d6c6c 60%,#102c37 100%);z-index:0;overflow:hidden}
@@ -118,7 +118,10 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 .localSettingsCard input[type=file]{font-size:13px}.settingsRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .settingsRow button{flex:1;min-width:85px;min-height:42px;border-radius:12px;color:#0c243b;background:#cbe9ff;border:0;padding:8px}
 #localSettingsMessage{min-height:18px}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="/liquid_home/braun.css?v=230">
+<style id="userCssOverrides"></style>
+</head><body>
 <div id="backdrop"><div id="scenery"></div><div class="mountain far"></div><div class="mountain near"></div><div class="lake"></div><img id="bgPhoto" alt=""><div id="veil"></div></div>
 <div id="saver" class="screen" role="button" tabindex="0" aria-label="Screensaver"><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tap to open dashboard</div></div>
 <div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Customize with your phone</small></div></div><div id="headButtons"><button class="round" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button><button class="round" id="soundBtn" title="Test notification sound">🔊</button><button class="round" id="editBtn" title="Edit on phone">▦</button><button class="round" id="sleepBtn" title="Back to screensaver">◌</button></div></div><div id="grid" data-no-i18n></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel" data-no-i18n>Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
@@ -154,6 +157,12 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <button id="localAddRule" data-i18n="addNotification" type="button">Add notification</button>
 <button id="localTestRule" data-i18n="testSound" type="button">Test notification sound</button>
 </div>
+<section id="customCssSettings">
+<h3 id="customCssHeading">Custom CSS</h3>
+<p id="customCssHint">Optional. Overrides the default Braun style. Changes are saved on this iPad.</p>
+<textarea id="customCssInput" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="/* Example: .slot { border-color: #EA580C; } */"></textarea>
+<div class="settingsRow"><button id="customCssPreview" type="button">Preview CSS</button><button id="customCssSave" type="button">Save CSS</button><button id="customCssReset" type="button">Reset CSS</button></div>
+</section>
 <p id="localSettingsMessage" data-no-i18n role="status"></p>
 <div class="settingsRow"><button id="localPhoneEdit" data-i18n="editPhone" type="button">Edit device tiles on phone</button><button id="localCloseSettings" data-i18n="done" type="button">Done</button></div>
 </div></div>
@@ -238,6 +247,19 @@ function handlePageAction(u){
 }
 function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Could not save','The photo may be too large. Try a smaller one.','⚠');return false;}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}ensurePages();}
+function applyUserCSS(css){
+ // CSS is user-authored, stored only on this iPad. No script or HTML is accepted.
+ var value=typeof css==='string'?css:'';
+ if(value.length>16000)value=value.slice(0,16000);
+ el('userCssOverrides').textContent=value;
+}
+function loadUserCSS(){
+ try{applyUserCSS(localStorage.getItem('liquid_home_user_css')||'');}catch(e){applyUserCSS('');}
+}
+function saveUserCSS(css){
+ if(typeof css!=='string'||css.length>16000)return false;
+ try{localStorage.setItem('liquid_home_user_css',css);applyUserCSS(css);return true;}catch(e){return false;}
+}
 function localSettingsOpen(){
  ensurePages();lastTouch=Date.now();el('localSettings').style.display='block';if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(el('localSettings'),config.language||'en');
  el('localLanguage').value=config.language||'en';
@@ -247,6 +269,7 @@ function localSettingsOpen(){
  el('localPageLabel').textContent=config.pages[config.pageIndex].name+' · '+(config.pageIndex+1)+'/'+config.pages.length;
  el('localPageName').value=config.pages[config.pageIndex].name;
  el('localSettingsMessage').textContent='';
+ el('customCssInput').value=el('userCssOverrides').textContent||'';
  renderLocalRules();
 }
 function renderLocalRules(){
@@ -718,6 +741,9 @@ el('localRenamePage').onclick=function(){localPageEdit('rename');};
 el('localRemovePage').onclick=function(){localPageEdit('delete');};
 el('localAddRule').onclick=addLocalRule;
 el('localTestRule').onclick=function(){notificationToast(el('localRuleTitle').value||localText('testNotification'),el('localRuleBody').value,el('localRuleEmoji').value||'🔔');};
+el('customCssPreview').onclick=function(){applyUserCSS(el('customCssInput').value);el('localSettingsMessage').textContent='CSS preview active. Save to keep changes.';};
+el('customCssSave').onclick=function(){el('localSettingsMessage').textContent=saveUserCSS(el('customCssInput').value)?'Custom CSS saved.':'CSS could not be saved (16 KB limit).';};
+el('customCssReset').onclick=function(){el('customCssInput').value='';saveUserCSS('');el('localSettingsMessage').textContent='Default style restored.';};
 el('localSettings').addEventListener('click',function(ev){if(ev.target===el('localSettings'))localSettingsClose();},false);
 el('sleepBtn').onclick=function(){setScreen('saver');};
 var saverHoldTimer=null,saverHoldUsed=false;
@@ -748,6 +774,6 @@ el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{s
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
 setInterval(function(){clock();if(screen==='dashboard'&&el('localSettings').style.display!=='block'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
 setInterval(readStates,5000);setInterval(pollPhoneChanges,1100);setInterval(function(){cycleNature(false);},60000);
-load();applyLanguage();try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(function(faces){if(faces&&faces.length){document.body.className+=' material-ready';draw();}},function(){});}}catch(e){}updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
+load();loadUserCSS();applyLanguage();try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(function(faces){if(faces&&faces.length){document.body.className+=' material-ready';draw();}},function(){});}}catch(e){}updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
 })();
 </script></body></html>
