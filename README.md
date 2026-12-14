@@ -4,7 +4,20 @@
   <p>Glass-style dashboard for iPad Air 1 and other screens, powered by Home Assistant.</p>
 </div>
 
-# Liquid Home 2.2.1
+# Liquid Home 2.3.0
+
+## Design in 2.3.0
+
+Liquid Home now uses a **Braun / Dieter Rams–inspired editorial interface** by default. The dashboard code has been updated on the `main` branch, not merely illustrated.
+
+- **Matte surfaces:** `#F3F2EE` main background, `#FFFFFF` tiles, `#181818` text, orange `#EA580C` active controls and thin 1px borders.
+- **Simple layout:** a balanced two-column, three-row instrument panel rather than a three-column feature-card row. Eight pages of six tiles remain supported, and device interactions are unchanged.
+- **No glassmorphism:** the dashboard no longer shows glowing panels, translucent glass cards, color gradients, backdrop blur or circular gauges. The screensaver clock is high-contrast, monochrome and tabular.
+- **Motion:** subtle press and notification transitions, optimized for iOS 12. Reduced-motion system preferences are supported. Entity polling does not re-run tile animations.
+- **Custom CSS:** open the iPad's ⚙ Settings to preview, save or reset CSS (up to 16 KB). CSS is stored locally on that iPad under `liquid_home_user_css`. You can also send custom CSS from the paired phone editor; it is applied to the iPad's local stylesheet.
+- **Separated styling:** `frontend/braun.css` styles the tablet; `frontend/studio.css` styles the phone editor. Both can be modified independently without changing the HA integration's device controls.
+
+The existing dashboard configuration and pages are preserved during update. An existing custom CSS override will take precedence over the new theme. To return to the default Braun style, choose **Reset CSS** in the iPad Settings.
 
 ## Fixes in 2.2.1
 - **Fixed iPad Settings:** connected all previously missing handlers for the settings gear, close button, language, wallpaper/photo, timeout, screensaver tap, page management, notification rules and phone editor. These buttons were present in 2.2.0 but not functional.
