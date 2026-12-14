@@ -469,6 +469,7 @@ function applyLanguage(){
  };
  var lang=config.language||'en',c=codes[lang]||codes.en;
  document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  var h=el('head');if(h){var small=h.querySelector('small');if(small)small.textContent=c[0];}
  el('editBtn').title=c[1];el('sleepBtn').title=c[2];el('tapHint').textContent=c[3];
  el('pairTitle').textContent=config.setupComplete?c[1]:c[4];
@@ -566,12 +567,7 @@ function endPair(){el('editBtn').textContent='▦';el('editBtn').title='Rediger 
 el('pairContinue').onclick=function(){pair.editing=true;el('pairPanel').style.display='none';document.body.className=document.body.className.replace(' pair-mode','')+' pair-mode';setScreen('dashboard');el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';toast('Vælg et felt','Tryk på det felt du vil redigere. Tryk ✓ øverst for at bruge dashboardet normalt.','✎');};
 el('pairEnd').onclick=endPair;
 
-var saverHold=null,saverHeld=false;
-function cancelSaverHold(){if(saverHold){clearTimeout(saverHold);saverHold=null;}}
-el('saver').addEventListener('touchstart',function(){cancelSaverHold();saverHeld=false;saverHold=setTimeout(function(){saverHeld=true;startPair();},3000);},{passive:true});
-el('saver').addEventListener('touchend',cancelSaverHold,false);
-el('saver').addEventListener('touchcancel',cancelSaverHold,false);
-el('saver').addEventListener('touchmove',cancelSaverHold,false);
+var saverHeld=false;
 el('saver').onclick=function(){if(saverHeld){saverHeld=false;return;}performSaverTap();};
 el('saver').onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();performSaverTap();}};
 el('curtainDismiss').onclick=closeCurtain;
