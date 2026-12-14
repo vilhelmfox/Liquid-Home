@@ -700,6 +700,25 @@ function sendMusicVolume(immediate){
 el('musicVolume').oninput=function(){el('musicVolumeValue').textContent=this.value+' %';sendMusicVolume(false);};
 el('musicVolume').onchange=function(){sendMusicVolume(true);};
 el('musicPlayMedia').onclick=function(){if(activeMusicWidget)playConfiguredMedia(activeMusicWidget);};
+/* Local iPad configuration, independent of phone tile editor. */
+el('settingsBtn').onclick=function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation();localSettingsOpen();};
+el('localCloseSettings').onclick=localSettingsClose;
+el('localPhoneEdit').onclick=function(){localSettingsClose();startPair();};
+el('localLanguage').onchange=function(){config.language=this.value;save();applyLanguage();updateTapHint();clock();if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(el('localSettings'),config.language);};
+el('localBgMode').onchange=function(){
+ var next=this.value;
+ if(next==='custom'&&!config.bg){el('localPhoto').click();return;}
+ config.backgroundMode=next;save();applyBackground();
+};
+el('localPhoto').onchange=function(){if(this.files&&this.files[0])localPhotoUpload(this.files[0]);};
+el('localIdle').onchange=function(){config.idle=Math.max(0,Math.min(120,parseInt(this.value,10)||0));save();};
+el('localTap').onchange=function(){config.tapAction=this.value;save();updateTapHint();};
+el('localAddPage').onclick=function(){localPageEdit('add');};
+el('localRenamePage').onclick=function(){localPageEdit('rename');};
+el('localRemovePage').onclick=function(){localPageEdit('delete');};
+el('localAddRule').onclick=addLocalRule;
+el('localTestRule').onclick=function(){notificationToast(el('localRuleTitle').value||localText('testNotification'),el('localRuleBody').value,el('localRuleEmoji').value||'🔔');};
+el('localSettings').addEventListener('click',function(ev){if(ev.target===el('localSettings'))localSettingsClose();},false);
 el('sleepBtn').onclick=function(){setScreen('saver');};
 var saverHoldTimer=null,saverHoldUsed=false;
 el('saver').addEventListener('touchstart',function(){saverHoldUsed=false;saverHoldTimer=setTimeout(function(){saverHoldUsed=true;saverHeld=true;localSettingsOpen();},950);},false);
