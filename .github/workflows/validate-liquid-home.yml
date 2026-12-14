@@ -35,6 +35,19 @@ jobs:
           icons = json.loads((root/'icons.json').read_text())
           assert len(icons) > 4000, 'Material Symbols icon catalog incomplete'
           assert manifest['config_flow'] is True
+          ipad = (root/'index.html').read_text(encoding='utf-8')
+          phone = (root/'phone.html').read_text(encoding='utf-8')
+          braun = (root/'braun.css').read_text(encoding='utf-8')
+          assert '/liquid_home/braun.css' in ipad
+          assert '/liquid_home/studio.css' in phone
+          assert (root/'studio.css').is_file()
+          for required in ('#F3F2EE','#FFFFFF','#181818','#EA580C','1px solid','grid-template-columns:repeat(2'):
+              assert required in braun, 'Theme token/layout missing: ' + required
+          for element in ('customCssInput','customCssPreview','customCssSave','customCssReset'):
+              assert 'id="'+element+'"' in ipad
+          assert "saveUserCSS" in ipad and "'custom_css'" in ipad
+          assert "custom_css" in Path('custom_components/liquid_home/__init__.py').read_text(encoding='utf-8')
+          assert "phoneCSSApply" in phone
           assert (root/'logo.png').exists()
           assert Path('custom_components/liquid_home/brand/icon.png').exists()
           ipad = (root/'index.html').read_text(encoding='utf-8')
