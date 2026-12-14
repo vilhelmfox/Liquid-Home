@@ -1,4 +1,6 @@
-# Liquid Home v2.0.3 – rettet gemning af lys og gardiner
+# Liquid Home v2.0.4 – officielt appikon
+
+**Nyt i v2.0.4:** Brugerens blå huslogo er tilføjet som appikon (Apple touch icon og favicon) samt diskret i iPad headeren, pauseskærmen, QR opsætningen og telefoneditoren. De eksisterende dashboardfunktioner er bevaret.
 
 **Rettet i v2.0.3:** Lys, kontakter og gardiner gemmes nu i et format, som både nye og ældre Liquid Home serverversioner forstår. Fejlen **Ukendt widgettype** ved valg af f.eks. Gardin undgås dermed. Hvis Home Assistant stadig bruger gammel kode efter en HACS opdatering, skal du genstarte Home Assistant for at indlæse Python ændringer.
 
