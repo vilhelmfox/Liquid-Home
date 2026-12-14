@@ -102,6 +102,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 #pageNav{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
 #pageNav button{min-width:42px;min-height:32px;padding:2px 12px;color:#e8f7ff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);border-radius:14px;font-size:26px}
 #pageNav button:disabled{opacity:.3}#pageLabel{font-size:12px;min-width:92px;text-align:center;color:#e4f2ff}
+.materialWrap{display:none;align-items:center;justify-content:center}.material-ready .materialWrap{display:inline-flex}.material-ready .emojiFallback{display:none}
 .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:27px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
 #grid{padding-bottom:42px}
 </style></head><body>
@@ -308,7 +309,43 @@ function safeMusicPicture(src){
  if(typeof src!=='string')return '';
  return /^\/api\/media_player_proxy\/[a-z0-9_.-]+(?:\?[^\s"'<>]*)?$/.test(src)?src:'';
 }
-function renderSlot(i){var w=config.slots[i]||{type:'empty'},e=w.entity||'',st=states[e],html='',n=w.label||'';switch(w.type){case 'clock':html='<span class="ico">◷</span><div><div class="tinyClock"></div><p>'+escape(n||'Ur')+'</p></div>';break;case 'text':html='<span class="ico">✦</span><div><b>'+escape(n||'Tekst')+'</b><p>'+escape(w.value||'')+'</p></div>';break;case 'sensor':html='<span class="ico">◉</span><div><b>'+escape(n||'Sensor')+'</b><div class="value">'+escape(st===undefined?'—':st)+'</div><p>'+escape(e)+'</p></div>';break;case 'light':case 'switch':case 'cover':html='<span class="ico">'+(w.type==='light'?'💡':w.type==='cover'?'🪟':'🔌')+'</span><div><b>'+escape(n||(w.type==='light'?'Lys':w.type==='cover'?'Gardin':'Kontakt'))+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;case 'button':html='<span class="ico">◉</span><div><b>'+escape(n||'Knap')+'</b><p>'+escape(st===undefined?'Tryk for handling':st)+'</p></div>';break;case 'music':var ms=musicStates[e]||{},art=safeMusicPicture(ms.picture||'');html='<div class="musicArtwork" style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14);background-position:center;background-size:cover;'+(art?'background-image:url(&quot;'+escape(art)+'&quot;);':'')+'"></div><div><b>'+escape(n||'Musik')+'</b><p>'+escape(ms.title||'Ingen sang')+'</p><p>'+escape(ms.artist||'')+'</p><div class="musicPlayIndicator">'+(st==='playing'?'⏸':'▶')+'</div></div>';break;default:html='<span>＋</span>';}
+function iconMarkup(w,emoji,defaultIcon){
+ var chosen=(w&&w.icon)||'';
+ var name=chosen||defaultIcon||'';
+ if(!/^[a-z0-9_]{1,48}$/.test(name))name='';
+ if(!name)return '<span class="ico">'+escape(emoji)+'</span>';
+ return '<span class="ico"><span class="materialWrap"><span class="material-symbols-outlined">'+escape(name)+'</span></span><span class="emojiFallback">'+escape(emoji)+'</span></span>';
+}
+function applyLanguage(){
+ var codes={
+  en:['Customize with your phone','Edit with phone','Back to screensaver','Tap to open dashboard','Scan the QR code to start','Select a tile on your iPad','Finish editing'],
+  da:['Tilpas med telefonen','Rediger med telefon','Tilbage til pauseskærm','Tryk for at åbne dashboardet','Scan QR koden for at begynde','Vælg et felt på iPad','Afslut redigering'],
+  de:['Mit Telefon anpassen','Mit Telefon bearbeiten','Zum Bildschirmschoner','Tippen für Dashboard','QR-Code zum Start scannen','Kachel auf dem iPad wählen','Bearbeitung beenden'],
+  fr:['Personnaliser avec téléphone','Modifier sur téléphone','Retour à la veille','Toucher pour le tableau de bord','Scannez le QR code','Choisir une tuile sur iPad','Terminer'],
+  es:['Personaliza con tu teléfono','Editar en el teléfono','Volver al reloj','Toca para abrir el panel','Escanea el código QR','Elige un cuadro en iPad','Finalizar'],
+  it:['Personalizza dal telefono','Modifica dal telefono','Torna allo screensaver','Tocca per aprire','Scansiona il codice QR','Scegli un riquadro su iPad','Fine modifica'],
+  pt:['Personalize no telefone','Editar no telefone','Voltar ao relógio','Toque para abrir','Leia o código QR','Selecione um bloco no iPad','Terminar'],
+  nl:['Aanpassen op je telefoon','Bewerken via telefoon','Terug naar klok','Tik voor dashboard','Scan de QR-code','Kies een tegel op de iPad','Klaar'],
+  sv:['Anpassa med telefonen','Redigera med telefon','Tillbaka till klockan','Tryck för panelen','Skanna QR-koden','Välj en ruta på iPad','Avsluta'],
+  no:['Tilpass med telefon','Rediger med telefon','Tilbake til klokken','Trykk for oversikt','Skann QR-koden','Velg en rute på iPad','Ferdig'],
+  fi:['Muokkaa puhelimella','Muokkaa puhelimella','Takaisin kelloon','Avaa näkymä','Skannaa QR-koodi','Valitse ruutu iPadista','Valmis'],
+  pl:['Dostosuj na telefonie','Edytuj na telefonie','Powrót do zegara','Dotknij, aby otworzyć','Zeskanuj kod QR','Wybierz kafelek na iPadzie','Zakończ'],
+  uk:['Налаштуйте з телефона','Редагувати з телефона','Назад до годинника','Торкніться для відкриття','Скануйте QR-код','Виберіть плитку на iPad','Готово'],
+  ja:['スマホで設定','スマホで編集','時計に戻る','タップして開く','QRコードを読み取る','iPadでタイルを選択','完了'],
+  zh:['通过手机设置','通过手机编辑','返回时钟','点击打开面板','扫描二维码','在 iPad 上选择方块','完成'],
+  ko:['휴대폰에서 설정','휴대폰에서 편집','시계로 돌아가기','탭하여 열기','QR 코드 스캔','iPad에서 타일 선택','완료'],
+  ar:['التخصيص عبر الهاتف','التعديل عبر الهاتف','العودة إلى الساعة','اضغط لفتح اللوحة','امسح رمز QR','اختر مربعاً على iPad','إنهاء'],
+  hi:['फोन से सेट करें','फोन से संपादित करें','घड़ी पर वापस जाएँ','डैशबोर्ड खोलें','QR कोड स्कैन करें','iPad पर टाइल चुनें','पूर्ण']
+ };
+ var lang=config.language||'en',c=codes[lang]||codes.en;
+ document.documentElement.lang=lang;
+ var h=el('head');if(h){var small=h.querySelector('small');if(small)small.textContent=c[0];}
+ el('editBtn').title=c[1];el('sleepBtn').title=c[2];el('tapHint').textContent=c[3];
+ el('pairTitle').textContent=config.setupComplete?c[1]:c[4];
+ el('pairContinue').textContent=c[5]+' →';
+ el('pairEnd').textContent=c[6];
+}
+function renderSlot(i){var w=config.slots[i]||{type:'empty'},e=w.entity||'',st=states[e],html='',n=w.label||'';switch(w.type){case 'clock':html=iconMarkup(w,'◷','schedule')<div><div class="tinyClock"></div><p>'+escape(n||'Ur')+'</p></div>';break;case 'text':html=iconMarkup(w,'✦','notes')<div><b>'+escape(n||'Tekst')+'</b><p>'+escape(w.value||'')+'</p></div>';break;case 'sensor':html=iconMarkup(w,'◉','sensors')<div><b>'+escape(n||'Sensor')+'</b><div class="value">'+escape(st===undefined?'—':st)+'</div><p>'+escape(e)+'</p></div>';break;case 'light':case 'switch':case 'cover':html=iconMarkup(w,w.type==='light'?'💡':w.type==='cover'?'🪟':'🔌',w.type==='light'?'lightbulb':w.type==='cover'?'blinds':'toggle_on')<div><b>'+escape(n||(w.type==='light'?'Lys':w.type==='cover'?'Gardin':'Kontakt'))+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;case 'button':html=iconMarkup(w,'◉','touch_app')<div><b>'+escape(n||'Knap')+'</b><p>'+escape(st===undefined?'Tryk for handling':st)+'</p></div>';break;case 'music':var ms=musicStates[e]||{},art=safeMusicPicture(ms.picture||'');html=iconMarkup(w,'♫','music_note')+'<div class="musicArtwork" style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14);background-position:center;background-size:cover;'+(art?'background-image:url(&quot;'+escape(art)+'&quot;);':'')+'"></div><div><b>'+escape(n||'Musik')+'</b><p>'+escape(ms.title||'Ingen sang')+'</p><p>'+escape(ms.artist||'')+'</p><div class="musicPlayIndicator">'+(st==='playing'?'⏸':'▶')+'</div></div>';break;default:html=iconMarkup(w,'＋','add');}
 var d=document.createElement('button');d.className='slot '+(w.type==='empty'?'empty ':'')+(w.type==='music'?'musicbox':'');d.type='button';d.innerHTML=html;d.onclick=function(ev){if(holdConsumed){holdConsumed=false;return;}if(pair.active&&pair.editing){selectForPhone(i);return;}var action=ev.target.getAttribute('data-music');if(action){musicAction(w,action);return;}performTileAction(w,i,ev);};bindHold(d,w);return d;}
 function draw(){updatePageNav();var g=el('grid');g.innerHTML='';for(var i=0;i<6;i++){var cell=renderSlot(i);if(pair.active&&pair.editing&&pair.selected===i)cell.className+=' pair-selected';g.appendChild(cell);}clock();}
 function refreshLiveValues(){var cells=el('grid').children;for(var i=0;i<cells.length&&i<6;i++){var w=config.slots[i]||{},e=w.entity||'',st=states[e],c=cells[i];if(w.type==='sensor'){var v=c.querySelector('.value');if(v)v.textContent=st===undefined?'—':st;}
@@ -446,6 +483,6 @@ el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{s
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
 setInterval(function(){clock();if(screen==='dashboard'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
 setInterval(readStates,5000);setInterval(pollPhoneChanges,1100);setInterval(function(){cycleNature(false);},60000);
-load();applyLanguage();updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
+load();applyLanguage();try{if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"').then(function(){document.body.className+=' material-ready';draw();},function(){});}}catch(e){}updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
 })();
 </script></body></html>
