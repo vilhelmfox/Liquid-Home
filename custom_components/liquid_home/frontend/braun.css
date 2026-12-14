@@ -17,6 +17,8 @@ body{background:var(--surface)}
 .slot,.slot.musicbox,.slot.empty{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none;padding:17px}
 .slot{transition:border-color var(--motion) ease,background-color var(--motion) ease,transform var(--motion) ease!important;-webkit-transition:border-color var(--motion) ease,background-color var(--motion) ease,-webkit-transform var(--motion) ease!important}
 .slot:active{background:#F9F2EC!important;border-color:var(--accent)!important;-webkit-transform:scale(.992)!important;transform:scale(.992)!important}
+.slot.is-on:before{content:"";position:absolute;top:10px;left:0;width:3px;height:calc(100% - 20px);background:var(--accent)}
+.slot.is-on .material-symbols-outlined,.slot.is-on .musicPlayIndicator{color:var(--accent)}
 .slot b{font-size:18px;font-weight:650;letter-spacing:-.025em}
 .slot p{color:var(--muted);opacity:1;font-size:12px}
 .slot .ico,.slot .material-symbols-outlined{color:var(--ink)}
