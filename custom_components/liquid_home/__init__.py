@@ -107,7 +107,7 @@ class PairNew(HomeAssistantView):
         ipad_key = secrets.token_urlsafe(30)
         phone_key = secrets.token_urlsafe(30)
         self.store[sid] = {"ipad": ipad_key, "phone": phone_key, "expiry": time.monotonic()+TTL, "authorized": False,
-                           "selected": -1, "revision": 0, "updates": [], "count": 0, "settings": {"idle": idle, "rules": rules, "tapAction": tap, "backgroundMode": settings.get("backgroundMode", "default") if settings.get("backgroundMode") in ("default", "nature", "custom") else "default", "setupComplete": settings.get("setupComplete") is True}, "widgets": widgets}
+                           "selected": -1, "revision": 0, "updates": [], "count": 0, "settings": {"idle": idle, "rules": rules, "tapAction": tap, "backgroundMode": settings.get("backgroundMode", "default") if settings.get("backgroundMode") in ("default", "nature", "custom") else "default", "setupComplete": settings.get("setupComplete") is True}, "widgets": widgets, "page_index": 0, "page_name": "Home", "page_count": 1, "all_widgets": [widgets]}
         return as_json(request, {"id": sid, "ipad_key": ipad_key,
                                  "qr": "/api/liquid_home/qr/"+sid, "expires_seconds": TTL})
 
@@ -163,7 +163,9 @@ class PairState(HomeAssistantView):
                                  "expires_seconds": max(0, int(item["expiry"]-time.monotonic())),
                                  "settings": item["settings"] if not is_ipad else None,
                                  "authorized": item.get("authorized", False),
-                                 "widget": item["widgets"][item["selected"]] if not is_ipad and item["selected"] >= 0 else None})
+                                 "widget": item["widgets"][item["selected"]] if not is_ipad and item["selected"] >= 0 else None,
+                                 "page_index": item.get("page_index", 0), "page_name": item.get("page_name", "Home"),
+                                 "page_count": item.get("page_count", 1)})
 
 
 class PairEntities(HomeAssistantView):
@@ -215,6 +217,45 @@ class PairSelect(HomeAssistantView):
 
 
 
+class PairPage(HomeAssistantView):
+    """Update the active page and its widgets from the paired iPad."""
+    url = "/api/liquid_home/page/{sid}"
+    name = "api:liquid_home:page"
+    requires_auth = False
+
+    def __init__(self, sessions, devices, storage):
+        self.sessions, self.devices, self.storage = sessions, devices, storage
+
+    async def post(self, request, sid):
+        item = active(self.sessions, sid)
+        if not item:
+            return as_json(request, {"error": "Session expired"}, 404)
+        try:
+            data = await request.json()
+        except Exception:
+            return as_json(request, {"error": "Invalid JSON"}, 400)
+        if not secrets.compare_digest(str(data.get("key", "")), item["ipad"]):
+            return as_json(request, {"error": "Unauthorized"}, 403)
+        index, name, pages = data.get("page_index"), data.get("page_name"), data.get("pages_widgets")
+        if type(index) is not int or not isinstance(name, str) or not 1 <= len(name) <= 48:
+            return as_json(request, {"error": "Invalid page"}, 400)
+        if not isinstance(pages, list) or not 1 <= len(pages) <= 8 or index >= len(pages) or index < 0:
+            return as_json(request, {"error": "Maximum eight pages"}, 400)
+        if any(not isinstance(page, list) or len(page) != 6 or
+               any(not isinstance(w, dict) or len(str(w)) > 2000 for w in page) for page in pages):
+            return as_json(request, {"error": "Invalid page tiles"}, 400)
+        item["page_index"], item["page_name"], item["page_count"] = index, name, len(pages)
+        item["all_widgets"] = pages
+        item["widgets"] = pages[index]
+        item["selected"] = -1
+        item["revision"] += 1
+        if item.get("authorized") and item.get("device_id") in self.devices:
+            all_widgets = [w for page in pages for w in page]
+            self.devices[item["device_id"]]["entities"] = permitted_entities(all_widgets, item["settings"]["rules"])
+            await self.storage.async_save(self.devices)
+        return as_json(request, {"ok": True, "page_index": index})
+
+
 class PairAuthorize(HomeAssistantView):
     url = "/api/liquid_home/authorize/{sid}"
     name = "api:liquid_home:authorize"
@@ -243,7 +284,7 @@ class PairAuthorize(HomeAssistantView):
         # A random device credential with ONLY configured entity access.
         did = secrets.token_urlsafe(16)
         key = secrets.token_urlsafe(32)
-        self.devices[did] = {"key": key, "entities": permitted_entities(session["widgets"], session["settings"]["rules"])}
+        self.devices[did] = {"key": key, "entities": permitted_entities([w for page in session.get("all_widgets", [session["widgets"]]) for w in page], session["settings"]["rules"])}
         await self.storage.async_save(self.devices)
         session["authorized"] = True
         session["device_id"] = did
@@ -344,6 +385,8 @@ class PairUpdate(HomeAssistantView):
                 await self.storage.async_save(self.devices)
             item["authorized"] = False
             item["widgets"] = [{"type": "empty"} for _ in range(6)]
+            item["all_widgets"] = [item["widgets"]]
+            item["page_index"], item["page_name"], item["page_count"] = 0, "Home", 1
             item["selected"] = -1
             item["settings"] = {"idle": 2, "rules": [], "tapAction": "dashboard", "backgroundMode": "default", "setupComplete": False}
             item["revision"] += 1
@@ -363,7 +406,25 @@ class PairUpdate(HomeAssistantView):
             return as_json(request, {"ok": True, "tap_action": action})
         # Other settings are allowed only through the paired phone key.
         update = None
-        if "background_mode" in data:
+        if "page_action" in data:
+            action = data["page_action"]
+            if not isinstance(action, dict) or action.get("op") not in ("add", "rename", "delete"):
+                return as_json(request, {"error": "Invalid page action"}, 400)
+            name = action.get("name", "")
+            if not isinstance(name, str) or len(name) > 48:
+                return as_json(request, {"error": "Page name too long"}, 400)
+            if action["op"] == "add" and item.get("page_count", 1) >= 8:
+                return as_json(request, {"error": "Maximum eight pages"}, 400)
+            if action["op"] == "delete" and item.get("page_count", 1) <= 1:
+                return as_json(request, {"error": "Keep at least one page"}, 400)
+            update = {"type": "page_action", "op": action["op"], "name": name or "Page"}
+        elif "language" in data:
+            language = data["language"]
+            if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2}(?:-[a-z]{2})?", language):
+                return as_json(request, {"error": "Invalid language"}, 400)
+            item["settings"]["language"] = language
+            update = {"type": "language", "value": language}
+        elif "background_mode" in data:
             mode = data["background_mode"]
             if mode not in ("default", "nature", "custom"):
                 return as_json(request, {"error": "Ugyldig baggrund"}, 400)
@@ -424,7 +485,7 @@ class PairUpdate(HomeAssistantView):
             update = {"type": "ha_disconnect"}
         if update is not None:
             if update.get("type") == "rules" and item.get("authorized") and item.get("device_id") in self.devices:
-                self.devices[item["device_id"]]["entities"] = permitted_entities(item["widgets"], item["settings"]["rules"])
+                self.devices[item["device_id"]]["entities"] = permitted_entities([w for page in item.get("all_widgets", [item["widgets"]]) for w in page], item["settings"]["rules"])
                 await self.storage.async_save(self.devices)
             item["revision"] += 1
             item["count"] += 1
@@ -439,10 +500,10 @@ class PairUpdate(HomeAssistantView):
         if not isinstance(widget, dict):
             return as_json(request, {"error": "Der mangler et widget"}, 400)
         kind = widget.get("type")
-        if kind not in ("empty", "clock", "text", "sensor", "button", "music", "light", "switch", "cover"):
+        if kind not in ("empty", "clock", "text", "sensor", "button", "music", "light", "switch", "cover", "climate", "fan", "lock", "vacuum", "humidifier", "water_heater", "scene", "script", "number", "select", "button_entity", "automation", "input_number", "input_select"):
             return as_json(request, {"error": "Ukendt widgettype"}, 400)
         clean = {"type": kind}
-        for field in ("label", "value", "entity", "service", "actionTarget", "actionService", "mediaSource", "mediaType"):
+        for field in ("label", "value", "entity", "service", "actionTarget", "actionService", "mediaSource", "mediaType", "icon"):
             value = widget.get(field, "")
             if not isinstance(value, str) or len(value) > 180:
                 return as_json(request, {"error": "Et tekstfelt er for langt"}, 400)
@@ -451,6 +512,8 @@ class PairUpdate(HomeAssistantView):
         if action_type not in ("default", "none", "toggle", "service", "url", "saver", "settings", "qr"):
             return as_json(request, {"error": "Ukendt trykhandling"}, 400)
         clean["actionType"] = action_type
+        if clean.get("icon") and not re.fullmatch(r"[a-z0-9_]{1,48}", clean["icon"]):
+            return as_json(request, {"error": "Invalid icon"}, 400)
         # Fixed tile types always use server-defined commands; ignore stale advanced actions.
         if kind in ("light","switch","cover","music","clock","sensor","text","empty"):
             clean["actionType"] = "default"
@@ -462,6 +525,9 @@ class PairUpdate(HomeAssistantView):
         item["count"] += 1
         item["updates"].append({"rev": item["revision"], "slot": slot, "widget": clean})
         item["widgets"][slot] = clean
+        all_widgets = item.get("all_widgets")
+        if isinstance(all_widgets, list) and item.get("page_index", 0) < len(all_widgets):
+            all_widgets[item["page_index"]][slot] = clean
         if item.get("authorized") and item.get("device_id") in self.devices:
             self.devices[item["device_id"]]["entities"] = permitted_entities(item["widgets"], item["settings"]["rules"])
             await self.storage.async_save(self.devices)
@@ -492,6 +558,7 @@ async def async_setup_entry(hass, entry) -> bool:
     hass.http.register_view(PairState(store))
     hass.http.register_view(PairEntities(store, hass))
     hass.http.register_view(PairSelect(store))
+    hass.http.register_view(PairPage(store, devices, storage))
     hass.http.register_view(PairUpdate(store, devices, storage))
     authorize_view = PairAuthorize(store, devices, storage, pin)
     hass.http.register_view(authorize_view)
