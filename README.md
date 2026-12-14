@@ -4,7 +4,12 @@
   <p>Glass-style dashboard for iPad Air 1 and other screens, powered by Home Assistant.</p>
 </div>
 
-# Liquid Home 2.2.0
+# Liquid Home 2.2.1
+
+## Fixes in 2.2.1
+- **Fixed iPad Settings:** connected all previously missing handlers for the settings gear, close button, language, wallpaper/photo, timeout, screensaver tap, page management, notification rules and phone editor. These buttons were present in 2.2.0 but not functional.
+- **Fixed English default language:** replaced legacy hard-coded Danish status messages and instructions on the iPad and phone with English. The Danish translation remains available when explicitly chosen.
+- **Regression check:** GitHub Actions now checks that all iPad Settings controls have handlers and that no Apply button has been reintroduced for live sliders.
 
 ## What's new in 2.2.0
 - **Settings directly on the iPad:** tap the gear icon to change language, wallpapers and photos, screensaver timeout and tap behavior, add/rename/delete dashboard pages and manage notifications. Hold the screensaver to access settings without leaving it. **Dashboard tile types, Home Assistant entity assignments, icons and tile contents are still configured on the phone.**
