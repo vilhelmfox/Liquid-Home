@@ -1,0 +1,36 @@
+/* Liquid Home Studio — editorial Braun-inspired interface. Works on older mobile Safari. */
+:root{--surface:#F8F7F4;--panel:#FFF;--ink:#181818;--muted:#625F58;--line:#CBC9C4;--accent:#EA580C}
+html,body{background:var(--surface)!important;color:var(--ink)!important;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{background-image:none!important}
+main{max-width:640px;padding:24px 18px 70px}
+h1{font-size:32px;line-height:1.13;letter-spacing:-.04em;font-weight:700}
+h2{font-size:20px;letter-spacing:-.03em}
+.muted,label{color:var(--muted)!important}
+.glass,#wizardBox{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.glass{padding:18px;margin-top:12px}
+#status{color:var(--ink)}
+.chip{background:#F3F2EE;color:var(--ink);border:1px solid var(--line);border-radius:5px}
+input,select,textarea,#deviceFilter,#entitySelect,#quickAction{border:1px solid var(--line)!important;color:var(--ink)!important;background:var(--panel)!important;border-radius:6px!important;padding:12px!important;font-size:15px;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+button,#wizard .choice,#wizard .secondary{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:6px!important;box-shadow:none!important;font-weight:600}
+button:active,#wizard .choice:active{border-color:var(--accent)!important;background:#F9F1EB!important}
+button:disabled{opacity:.45}
+#save,#connectPhone,#wizardNext,#addRulePhone{background:var(--accent)!important;color:white!important;border-color:var(--accent)!important}
+#save:active,#connectPhone:active,#wizardNext:active,#addRulePhone:active{background:#C94B08!important}
+#deletePage,#resetSetup{color:#A72C21!important;border-color:#A72C21!important;background:#FFF!important}
+#message,#pageMessage,#languageMessage,#entityStatus{color:var(--muted)}
+#wizard{background:var(--surface)!important}
+#wizardBox{background:var(--panel)!important}
+#wizard .warning{color:#9A3A08!important}
+#wizard .progressText{color:var(--muted)!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+#wizard .choice{min-height:54px}
+#wizard .choice.chosen{background:#FFF3EA!important;border-color:var(--accent)!important;color:var(--ink)!important}
+.studioBrand{padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.studioBrand img{border-radius:8px;filter:grayscale(100%);-webkit-filter:grayscale(100%)}
+.iconPreview{border-color:var(--line)!important;border-radius:6px!important}
+#iconResults{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#ruleList,#rulesList{font-family:inherit}
+#pagesPanel button{margin-top:7px}
+.glass,#wizardBox{animation:none!important;-webkit-animation:none!important}
+button{transition:background-color .16s ease,border-color .16s ease!important;-webkit-transition:background-color .16s ease,border-color .16s ease!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;-webkit-animation:none!important;transition:none!important;-webkit-transition:none!important}}
