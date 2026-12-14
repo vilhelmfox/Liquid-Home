@@ -1,53 +1,43 @@
-# Liquid Home v2.0.4 – officielt appikon
+<div align="center">
+  <img src="custom_components/liquid_home/frontend/logo.png" alt="Liquid Home" width="128" height="128" />
+  <h1>Liquid Home</h1>
+  <p>Glass-style dashboard for iPad Air 1 and other screens, powered by Home Assistant.</p>
+</div>
 
-**Nyt i v2.0.4:** Brugerens blå huslogo er tilføjet som appikon (Apple touch icon og favicon) samt diskret i iPad headeren, pauseskærmen, QR opsætningen og telefoneditoren. De eksisterende dashboardfunktioner er bevaret.
+# Liquid Home 2.1.0
 
-**Rettet i v2.0.3:** Lys, kontakter og gardiner gemmes nu i et format, som både nye og ældre Liquid Home serverversioner forstår. Fejlen **Ukendt widgettype** ved valg af f.eks. Gardin undgås dermed. Hvis Home Assistant stadig bruger gammel kode efter en HACS opdatering, skal du genstarte Home Assistant for at indlæse Python ændringer.
+## What's new
+- **Multiple dashboard pages**: up to eight pages, six tiles on each. Switch using the arrows on the iPad. Add, rename or delete pages from the paired phone editor.
+- **Material Symbols**: searchable catalog of **4,304** icon names sourced from Google's official Material Symbols Outlined codepoints. Pick any icon for a tile. The editor uses the Google Fonts stylesheet to render these; the iPad retains an emoji fallback if fonts do not load.
+- **More tile styling**: choose an accent/border color and an icon size per tile.
+- **Languages**: English is the default. Choose from 18 languages in the phone editor. Main configuration labels and iPad prompts have translations; some advanced explanations still fall back to English.
+- **Devices**: lights, switches, fans, blinds, speakers, sensors, thermostats, vacuum cleaners, humidifiers, water heaters, scenes, scripts, automations, buttons, numeric controls, selections, valves, remotes, and view-only cameras. Some options depend on what the Home Assistant integration exposes.
+- **Branding**: the blue house logo appears on GitHub, in the Home Assistant integration's `brand/` directory, in the iPad header, and in the phone editor. **It is removed from the screensaver.**
 
-**Rettet i v2.0.2:** Telefoneditoren kontrollerer nu, om QR sessionen er godkendt med Liquid Home parringskoden, inden enhederne hentes. Efter godkendelse hentes enheder automatisk. Hvis HA afviser adgang, vises den faktiske fejl og HTTP status frem for en misvisende genstartsbesked. Hver ny QR session skal stadig godkendes med parringskoden.
+## Installation
 
-**Rettet i v2.0.1:** Telefoneditorens enhedsvælger bruger felttypen som filter og rydder søgeteksten ved typeændring.
+1. In HACS, add `https://github.com/vilhelmfox/Liquid-Home` as a custom **Integration** repository if not already added.
+2. Download or redownload the **main** branch through HACS, then restart Home Assistant.
+3. Add Liquid Home under **Settings → Devices & services → Add integration** if not already configured.
+4. Open `http://homeassistant.local:8123/liquid_home/index.html?v=210` on your iPad.
+5. Scan the QR code with your phone. Enter the pairing code generated in the HA integration's configuration dialog.
+6. On the phone, select the language, add pages, customize icons and choose Home Assistant entities. Tap a tile on your iPad while in edit mode, then save it on the phone.
+7. Finish edit mode using **✓** on the iPad to operate devices.
 
-**Nyt i v2.0:** Du vælger blot felttype og, hvor det er nødvendigt, en Home Assistant enhed. Ur kræver ingen indstillinger. Lys: tryk tænd/sluk, hold for lysstyrke og farve når understøttet. Kontakt: tryk tænd/sluk. Musik: tryk afspil/pause, vis albumgrafik når tilgængelig, hold for lydstyrke og skift nummer. Gardin: tryk åbn/luk, hold for præcis position. Sensor viser tilstand. Tidligere lydnotifikationer og emoji valg er bevaret.
+Existing six-tile dashboards are migrated to a single page without deleting their settings. Existing widgets remain available.
 
-**Opgradering:** Felter fra ældre udgaver kan fortsat vises, men vælg deres nye type i telefoneditoren og gem dem igen, så de får de automatiske handlinger.
+## Privacy and security
 
-Liquid Home giver din iPad et glasagtigt ur og et dashboard med seks felter. Hele tilpasningen foregår fra telefonen via en QR kode.
+Liquid Home is a **prototype** and is **not security audited**. It uses unencrypted HTTP on local installations, so use it **only on a trusted local network**. Do not expose port 8123 directly to the internet. Long-lived Home Assistant tokens are not sent to the iPad. Features such as remotely unlocking doors, disarming alarms and installing software are intentionally excluded from the kiosk controller.
 
-## Hvorfor får jeg 404: Not Found?
+## Material Symbols attribution
 
-Hvis adressen `http://homeassistant.local:8123/liquid_home/index.html` giver 404, er Liquid Home endnu **ikke indlæst og aktiveret** i Home Assistant, eller du bruger en gammel installation.
+Icon names are derived from Google's [Material Symbols](https://fonts.google.com/icons) (Apache License, Version 2.0). See the [Material Symbols documentation](https://developers.google.com/fonts/docs/material_symbols). The icon font is delivered from Google Fonts when online; the name catalog is bundled locally.
 
-**Vigtigt:** En integration kan ikke selv vise en hjælpeside på sin Home Assistant adresse, før Home Assistant har startet integrationen. Derfor er denne vejledning også på GitHub, selv når den lokale adresse endnu ikke virker.
+## Compatibility and status
 
-### Første installation (ingen filredigering)
+Designed for iPad Air 1 / iOS 12 Safari and current Home Assistant custom integrations. The source code is syntax checked via GitHub Actions but **not yet end-to-end tested** on every listed device type or old iPad. Home Assistant 2026.3+ can use icons shipped in a custom integration's `brand/` directory. Whether the logo appears inside HACS depends on HACS support.
 
-1. Installér **HACS** i Home Assistant, hvis du ikke allerede har det.
-2. Åbn **HACS → ⋮ → Custom repositories**.
-3. Tilføj `https://github.com/vilhelmfox/Liquid-Home` som typen **Integration**.
-4. Download **Liquid Home** i HACS.
-5. **Genstart Home Assistant** under Indstillinger → System.
-6. Åbn **Indstillinger → Enheder og tjenester → Tilføj integration** og søg efter **Liquid Home**.
-7. Home Assistant viser en **automatisk genereret parringskode**. Du skal ikke selv finde på en. Gem den et sikkert sted, og tryk **Send**.
-8. Åbn **http://homeassistant.local:8123/liquid_home/index.html** på iPad'en.
-9. iPad'en viser en **QR kode**. Scan den med telefonens kamera for at åbne telefoneditoren.
-10. På telefonen indtaster du den genererede parringskode én gang og vælger dine Home Assistant enheder fra listerne.
+## Troubleshooting
 
-### Hvor finder jeg koden igen?
-
-Åbn **Indstillinger → Enheder og tjenester → Liquid Home → Konfigurer**. Her kan du se koden og generere en ny, uden at redigere YAML eller filer.
-
-QR koden på iPad'en åbner den rigtige telefoneditor til netop din iPad. Den indeholder ikke den hemmelige parringskode; koden indtastes kun på telefonen. En kodeændring tilbagekalder ikke allerede parrede enhedsnøgler.
-
-### Hvis Liquid Home stadig viser 404
-
-- Kontrollér, at integrationen er downloadet i HACS, og genstart Home Assistant.
-- Kontrollér, at den også er tilføjet under **Enheder og tjenester**.
-- Genindlæs siden på iPad'en.
-- Se **Indstillinger → System → Logfiler**, og kig efter `liquid_home` fejl.
-
-## Sikkerhed
-
-Denne version er en prototype, som ikke er afprøvet på alle Home Assistant versioner. Forbindelsen via HTTP er ukrypteret, også ved brug af parringskoden og enhedsnøgler. Brug den kun på et betroet lokalnetværk. Giv aldrig Home Assistant direkte internetadgang gennem port 8123 uden korrekt beskyttelse.
-
-Du behøver hverken Long-Lived Access Token eller at ændre `configuration.yaml` ved en ny installation.
+If `/liquid_home/index.html` returns 404, make sure the integration is added under **Devices & services**, not just downloaded from HACS. If devices cannot be listed, authorize the pairing session with the current pairing code on the phone. For failures look under **Settings → System → Logs** for `liquid_home`.
