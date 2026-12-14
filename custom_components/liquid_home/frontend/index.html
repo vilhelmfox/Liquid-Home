@@ -164,7 +164,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <input id="lightBrightness" type="range" min="1" max="100" value="75">
 <label class="lightLabel" for="lightHue"><span>Farve</span><b id="lightHueValue">180°</b></label>
 <input id="lightHue" type="range" min="0" max="360" value="180">
-<div class="lightActions"><button id="lightClose" type="button">Luk</button><button id="lightApply" type="button">Anvend</button></div>
+<div class="lightActions"><button id="lightClose" type="button">Close</button></div>
 <div id="lightFeedback" aria-live="polite"></div>
 </div></div>
 <div id="curtainOverlay" role="dialog" aria-label="Avanceret gardinstyring"><div id="curtainCard">
@@ -172,20 +172,20 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div class="lightLabel"><span>Åbning</span><b id="curtainPercent">50 %</b></div>
 <input type="range" min="0" max="100" value="50" id="curtainPosition">
 <div class="lightActions"><button id="curtainCloseAll" data-i18n="closeAll">Close completely</button><button id="curtainOpenAll" data-i18n="openAll">Open completely</button></div>
-<div class="lightActions"><button id="curtainDismiss">Tilbage</button><button id="curtainApply" data-i18n="applyPosition">Apply position</button></div>
+<div class="lightActions"><button id="curtainDismiss">Close</button></div>
 <div id="curtainFeedback" class="muted" style="margin-top:9px;font-size:12px"></div>
 </div></div><div id="deviceOverlay" role="dialog" aria-label="Device controls" style="display:none;position:absolute;inset:0;top:0;right:0;bottom:0;left:0;z-index:45;background:rgba(2,12,25,.86);align-items:center;justify-content:center;padding:16px">
 <div id="deviceCard" style="max-width:460px;width:100%;border-radius:24px;padding:22px;background:#244660;border:1px solid rgba(255,255,255,.25)">
 <h2 id="deviceTitle">Device</h2><p id="deviceDescription"></p><div id="deviceControls"></div>
 <div id="deviceFeedback" style="font-size:13px;margin:12px 0"></div>
-<button id="deviceApply" type="button" style="width:100%;min-height:44px;margin:4px 0">Apply</button>
+
 <button id="deviceClose" type="button" style="width:100%;min-height:44px;margin:4px 0">Close</button></div></div>
 <div id="musicOverlay" role="dialog" aria-label="Musikstyring"><div id="musicCard">
 <div style="color:#bde4ff;font-size:12px;letter-spacing:2px">MUSIK</div><h2 id="musicPlayerTitle">Musik</h2>
 <div id="musicAlbumArt" style="width:110px;height:110px;margin:8px auto;background:rgba(255,255,255,.12);border-radius:20px;background-size:cover;background-position:center"></div>
 <p id="musicNowPlaying">Vælg en medieafspiller på telefonen.</p>
 <label class="lightLabel" for="musicVolume"><span>Lydstyrke</span><b id="musicVolumeValue">50 %</b></label><input id="musicVolume" type="range" min="0" max="100" value="50" style="width:100%">
-<button type="button" id="musicVolumeApply" data-i18n="musicSetVolume">Set volume</button>
+
 <div class="musicRow"><button type="button" id="musicPrev">⏮</button><button type="button" id="musicToggle">⏯</button><button type="button" id="musicNext">⏭</button></div>
 <button id="musicPlayMedia" type="button">▶ Afspil valgt sang eller playliste</button>
 <div id="musicFeedback" style="font-size:12px;min-height:21px;margin:10px 0"></div>
@@ -461,26 +461,28 @@ function openDevicePanel(w){
  el('deviceTitle').textContent=w.label||entity||'Device';
  el('deviceDescription').textContent='State: '+status;
  el('deviceFeedback').textContent='';
- el('deviceApply').style.display='block';
+ 
  if(['climate','number','humidifier','water_heater','valve'].indexOf(w.type)>=0){
   var field=document.createElement('input'),label=document.createElement('label');
   var config={climate:['temperature',a.min_temp||10,a.max_temp||35,a.temperature||20,0.5],number:['value',a.min===undefined?0:a.min,a.max===undefined?100:a.max,Number(status)||0,a.step||1],humidifier:['humidity',0,100,a.humidity||50,1],water_heater:['temperature',a.min_temp||30,a.max_temp||75,a.temperature||50,1],valve:['position',0,100,a.current_position||0,1]}[w.type];
   label.textContent=config[0];field.type='range';field.id='genericSlider';field.min=config[1];field.max=config[2];field.step=config[4];field.value=config[3];field.style.width='100%';
   var value=document.createElement('b');value.id='genericValue';value.textContent=field.value;
-  field.oninput=function(){value.textContent=this.value;};
+  field.oninput=function(){value.textContent=this.value;scheduleLiveDevice(false);};
+  field.onchange=function(){scheduleLiveDevice(true);};
   controls.appendChild(label);controls.appendChild(value);controls.appendChild(field);
   activeDeviceService={climate:'set_temperature',number:'set_value',humidifier:'set_humidity',water_heater:'set_temperature',valve:'set_valve_position'}[w.type];
  }else if(w.type==='select'){
   var sel=document.createElement('select');sel.id='genericSelect';sel.style.width='100%';sel.style.minHeight='44px';
   var opts=a.options||[];for(var i=0;i<opts.length;i++){var o=document.createElement('option');o.textContent=opts[i];o.value=opts[i];sel.appendChild(o);}
   if(opts.length)sel.value=status;
+  sel.onchange=function(){scheduleLiveDevice(true);};
   controls.appendChild(sel);activeDeviceService='select_option';
  }else if(w.type==='vacuum'){
   var btn=document.createElement('button');btn.textContent='Return to base';btn.type='button';btn.onclick=function(){tileService(entity,'vacuum.return_to_base');};controls.appendChild(btn);
   activeDeviceService='start';
  }else{
   el('deviceDescription').textContent=w.type==='camera'?'Camera status only; live video requires Home Assistant authentication.':'This device does not offer extra settings.';
-  el('deviceApply').style.display='none';
+  
  }
  el('deviceOverlay').style.display='flex';lastTouch=Date.now();
 }
@@ -622,28 +624,55 @@ el('saver').onclick=function(){if(saverHeld){saverHeld=false;return;}performSave
 el('saver').onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();performSaverTap();}};
 el('curtainDismiss').onclick=closeCurtain;
 el('curtainOverlay').onclick=function(ev){if(ev.target===el('curtainOverlay'))closeCurtain();};
-el('curtainPosition').oninput=function(){el('curtainPercent').textContent=this.value+' %';};
+/* Coalesced live updates: one outstanding HA command per controller, with a final send on release. */
+var liveControllers={};
+function liveSend(channel,path,entity,makeData,feedback,immediate){
+ var st=liveControllers[channel];
+ if(!st||st.entity!==entity){
+  if(st&&st.timer)clearTimeout(st.timer);
+  st={entity:entity,timer:null,busy:false,lastSent:0,pending:null};
+  liveControllers[channel]=st;
+ }
+ st.pending={path:path,data:makeData,feedback:feedback};
+ function flush(){
+  st.timer=null;
+  if(st.busy||!st.pending)return;
+  var task=st.pending;st.pending=null;st.busy=true;st.lastSent=Date.now();
+  request('POST',task.path,task.data,function(ok,r){
+   st.busy=false;
+   if(!ok&&task.feedback){var out=el(task.feedback);if(out)out.textContent=deviceError(r);}
+   if(st.pending&&!st.timer)st.timer=setTimeout(flush,Math.max(0,220-(Date.now()-st.lastSent)));
+  });
+ }
+ if(st.timer)clearTimeout(st.timer);
+ if(immediate&&!st.busy){flush();return;}
+ st.timer=setTimeout(flush,Math.max(immediate?0:100,230-(Date.now()-st.lastSent)));
+}
+function sendCurtainPosition(immediate){
+ if(!curtainEntity)return;
+ var entity=curtainEntity,pos=Math.round(Number(el('curtainPosition').value));
+ liveSend('curtain','services/cover/set_cover_position',entity,{entity_id:entity,position:pos},'curtainFeedback',immediate);
+}
+function sendLightLive(immediate){
+ if(!lightEntity)return;
+ var entity=lightEntity,attrs=entityAttributes[entity]||{},modes=attrs.supported_color_modes||[];
+ var brightness=Math.max(1,Math.min(255,Math.round(Number(el('lightBrightness').value)*255/100)));
+ var data={entity_id:entity};
+ if(modes.length&&modes.indexOf('onoff')<0)data.brightness=brightness;
+ if(modes.indexOf('hs')>=0||modes.indexOf('rgb')>=0||modes.indexOf('rgbw')>=0||
+    modes.indexOf('rgbww')>=0||modes.indexOf('xy')>=0)data.rgb_color=lightRGB(el('lightHue').value);
+ liveSend('light','services/light/turn_on',entity,data,'lightFeedback',immediate);
+}
+el('curtainPosition').oninput=function(){el('curtainPercent').textContent=this.value+' %';sendCurtainPosition(false);};
+el('curtainPosition').onchange=function(){sendCurtainPosition(true);};
 el('curtainCloseAll').onclick=function(){curtainService('close_cover');el('curtainPosition').value=0;el('curtainPercent').textContent='0 %';};
 el('curtainOpenAll').onclick=function(){curtainService('open_cover');el('curtainPosition').value=100;el('curtainPercent').textContent='100 %';};
-el('curtainApply').onclick=function(){curtainService('set_cover_position',Number(el('curtainPosition').value));};
 el('lightClose').onclick=closeLight;
 el('lightOverlay').onclick=function(ev){if(ev.target===el('lightOverlay'))closeLight();};
-el('lightBrightness').oninput=function(){el('lightBrightnessValue').textContent=this.value+' %';};
-el('lightHue').oninput=function(){el('lightHueValue').textContent=this.value+'°';};
-el('lightApply').onclick=function(){
- if(!lightEntity)return;
- var brightness=Math.max(1,Math.min(255,Math.round(Number(el('lightBrightness').value)*255/100)));
- var rgb=lightRGB(el('lightHue').value),attrs=entityAttributes[lightEntity]||{},modes=attrs.supported_color_modes||[];
- var params={entity_id:lightEntity};
- if(modes.length&&modes.indexOf('onoff')<0)params.brightness=brightness;
- if(modes.indexOf('hs')>=0||modes.indexOf('rgb')>=0||modes.indexOf('rgbw')>=0||modes.indexOf('rgbww')>=0||modes.indexOf('xy')>=0)params.rgb_color=rgb;
- el('lightApply').disabled=true;
- el('lightFeedback').textContent='Sender indstillinger …';
- request('POST','services/light/turn_on',params,function(ok){
-   el('lightApply').disabled=false;
-   el('lightFeedback').textContent=ok?'✓ Lys opdateret':'Kunne ikke indstille lyset. Kontrollér HA forbindelse og om lyset understøtter farver.';
- });
-};
+el('lightBrightness').oninput=function(){el('lightBrightnessValue').textContent=this.value+' %';sendLightLive(false);};
+el('lightBrightness').onchange=function(){sendLightLive(true);};
+el('lightHue').oninput=function(){el('lightHueValue').textContent=this.value+'°';sendLightLive(false);};
+el('lightHue').onchange=function(){sendLightLive(true);};
 document.addEventListener('touchmove',function(ev){
  if(ev.target&&ev.target.tagName==='INPUT'&&ev.target.type==='range')return;
  if(ev.cancelable)ev.preventDefault();
@@ -654,8 +683,13 @@ el('musicOverlay').onclick=function(e){if(e.target===el('musicOverlay'))closeMus
 el('musicPrev').onclick=function(){if(activeMusicWidget)musicAction(activeMusicWidget,'previous');};
 el('musicToggle').onclick=function(){if(activeMusicWidget)musicAction(activeMusicWidget,'toggle');};
 el('musicNext').onclick=function(){if(activeMusicWidget)musicAction(activeMusicWidget,'next');};
-el('musicVolume').oninput=function(){el('musicVolumeValue').textContent=this.value+' %';};
-el('musicVolumeApply').onclick=function(){if(!activeMusicWidget)return;var v=Number(el('musicVolume').value)/100;request('POST','services/media_player/volume_set',{entity_id:activeMusicWidget.entity,volume_level:v},function(ok,r){el('musicFeedback').textContent=ok?'✓ Lydstyrke indstillet':deviceError(r);});};
+function sendMusicVolume(immediate){
+ if(!activeMusicWidget)return;
+ var entity=activeMusicWidget.entity,v=Number(el('musicVolume').value)/100;
+ liveSend('music','services/media_player/volume_set',entity,{entity_id:entity,volume_level:v},'musicFeedback',immediate);
+}
+el('musicVolume').oninput=function(){el('musicVolumeValue').textContent=this.value+' %';sendMusicVolume(false);};
+el('musicVolume').onchange=function(){sendMusicVolume(true);};
 el('musicPlayMedia').onclick=function(){if(activeMusicWidget)playConfiguredMedia(activeMusicWidget);};
 el('sleepBtn').onclick=function(){setScreen('saver');};
 var saverHoldTimer=null,saverHoldUsed=false;
@@ -664,25 +698,21 @@ el('saver').addEventListener('touchend',function(){if(saverHoldTimer)clearTimeou
 el('saver').addEventListener('touchmove',function(){if(saverHoldTimer)clearTimeout(saverHoldTimer);},false);
 el('deviceClose').onclick=closeDevicePanel;
 el('deviceOverlay').onclick=function(ev){if(ev.target===el('deviceOverlay'))closeDevicePanel();};
-el('deviceApply').onclick=function(){
- var w=activeDeviceWidget;if(!w||!activeDeviceService)return;var entity=w.entity,domain=entity.split('.')[0],payload={entity_id:entity};
- if(activeDeviceService==='select_option'){payload.option=el('genericSelect').value;}
- else if(el('genericSlider')){var v=Number(el('genericSlider').value),key=activeDeviceService==='set_temperature'?'temperature':activeDeviceService==='set_humidity'?'humidity':activeDeviceService==='set_valve_position'?'position':'value';payload[key]=key==='position'?Math.round(v):v;}
- request('POST','services/'+domain+'/'+activeDeviceService,payload,function(ok,r){el('deviceFeedback').textContent=ok?'✓ Updated':deviceError(r);});
-};
-el('settingsBtn').onclick=localSettingsOpen;
-el('localCloseSettings').onclick=localSettingsClose;
-el('localPhoneEdit').onclick=function(){localSettingsClose();startPair();};
-el('localLanguage').onchange=function(){config.language=this.value;save();applyLanguage();updateTapHint();if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(el('localSettings'),config.language);};
-el('localBgMode').onchange=function(){config.backgroundMode=this.value;save();applyBackground();};
-el('localPhoto').onchange=function(){if(this.files&&this.files[0])localPhotoUpload(this.files[0]);};
-el('localIdle').onchange=function(){config.idle=Math.max(0,Math.min(120,parseInt(this.value,10)||0));save();};
-el('localTap').onchange=function(){config.tapAction=this.value;save();updateTapHint();};
-el('localAddPage').onclick=function(){localPageEdit('add');};
-el('localRenamePage').onclick=function(){localPageEdit('rename');};
-el('localRemovePage').onclick=function(){localPageEdit('delete');};
-el('localAddRule').onclick=addLocalRule;
-el('localTestRule').onclick=function(){notificationToast(el('localRuleTitle').value||localText('testNotification'),el('localRuleBody').value,el('localRuleEmoji').value||'🔔');};
+function scheduleLiveDevice(immediate){
+ var w=activeDeviceWidget;
+ if(!w||!activeDeviceService)return;
+ var entity=w.entity,domain=entity.split('.')[0],payload={entity_id:entity};
+ if(activeDeviceService==='select_option'){
+  var selected=el('genericSelect');if(!selected)return;payload.option=selected.value;
+ }else{
+  var slider=el('genericSlider');if(!slider)return;
+  var v=Number(slider.value),key=activeDeviceService==='set_temperature'?'temperature':
+    activeDeviceService==='set_humidity'?'humidity':
+    activeDeviceService==='set_valve_position'?'position':'value';
+  payload[key]=key==='position'?Math.round(v):v;
+ }
+ liveSend('device','services/'+domain+'/'+activeDeviceService,entity,payload,'deviceFeedback',immediate);
+}
 el('prevPage').onclick=function(){changePage(-1);};
 el('nextPage').onclick=function(){changePage(1);};
 el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','Lydtest. Hvis du hører et ding, er lyden aktiveret i Safari.','🔊');};
