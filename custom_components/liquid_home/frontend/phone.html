@@ -26,6 +26,14 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <div class="glass" id="languagePanel"><h2 id="languageTitle">Language</h2><p class="muted" id="languageHelp" data-i18n="languageHelp">Choose the language. English is the default.</p>
 <select id="appLanguage"><option value="en">English</option><option value="da">Dansk</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select>
 <div id="languageMessage" class="muted"></div></div>
+<div class="glass" id="phoneCSSPanel">
+<h2 data-i18n="cssTitle">Custom CSS</h2>
+<p class="muted" data-i18n="cssHelp">Optional CSS overrides for this iPad. Preview before saving.</p>
+<textarea id="phoneCSS" rows="7" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="/* .slot { border-color: #EA580C; } */" style="width:100%;font-family:monospace;font-size:13px"></textarea>
+<button id="phoneCSSApply" type="button" data-i18n="cssSave">Save CSS</button>
+<button id="phoneCSSReset" type="button" data-i18n="cssReset">Reset CSS</button>
+<div id="phoneCSSMessage" class="muted"></div>
+</div>
 <div class="glass" id="pagesPanel"><h2 id="pagesTitle">Dashboard pages</h2><p class="muted" id="pagesHelp">Use ‹ and › on the iPad to switch pages. Each page has six tiles.</p>
 <div id="activePageName">Home · 1/1</div><label for="newPageName" id="pageNameLabel">Page name</label><input id="newPageName" maxlength="48" placeholder="e.g. Upstairs">
 <button id="addPage" type="button">＋ Add page</button><button id="renamePage" type="button">Rename current page</button>
@@ -362,6 +370,12 @@ function applyEditorLanguage(code){
  if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(document.body,code);
  showWizardStep(wizardStep);
 }
+el('phoneCSSApply').onclick=function(){
+ var css=el('phoneCSS').value;
+ if(css.length>16000){el('phoneCSSMessage').textContent='CSS is limited to 16 KB';return;}
+ saveChange({custom_css:css},'phoneCSSMessage');
+};
+el('phoneCSSReset').onclick=function(){el('phoneCSS').value='';saveChange({custom_css:''},'phoneCSSMessage');};
 el('appLanguage').onchange=function(){var lang=this.value;applyEditorLanguage(lang);saveChange({language:lang},'languageMessage');};
 
 el('wizardNext').onclick=wizardAdvance;
