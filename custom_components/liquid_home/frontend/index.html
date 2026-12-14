@@ -175,6 +175,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div id="musicFeedback" style="font-size:12px;min-height:21px;margin:10px 0"></div>
 <button id="musicDismiss" type="button">Luk</button>
 </div></div>
+<script src="/liquid_home/locales.js"></script>
 <script>
 (function(){'use strict';
 var KEY='liquid_home_v05',defaults={slots:[{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'}],rules:[],bg:'',idle:2,tapAction:'dashboard',backgroundMode:'default',setupComplete:false,natureIndex:-1,natureChangedAt:0,language:'en',pageIndex:0,pages:null};
@@ -219,7 +220,7 @@ function handlePageAction(u){
 function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Kunne ikke gemme','Billedet kan være for stort. Prøv et mindre foto.','⚠');return false;}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}ensurePages();}
 function localSettingsOpen(){
- ensurePages();lastTouch=Date.now();el('localSettings').style.display='block';
+ ensurePages();lastTouch=Date.now();el('localSettings').style.display='block';if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(el('localSettings'),config.language||'en');
  el('localLanguage').value=config.language||'en';
  el('localBgMode').value=config.backgroundMode||'default';
  el('localIdle').value=config.idle===undefined?2:config.idle;
@@ -232,13 +233,13 @@ function localSettingsClose(){el('localSettings').style.display='none';lastTouch
 function localPageEdit(op){
  ensurePages();var name=(el('localPageName').value||'Page').trim().slice(0,48);
  if(op==='add'){
-  if(config.pages.length>=8){el('localSettingsMessage').textContent='Maximum eight pages';return;}
+  if(config.pages.length>=8){el('localSettingsMessage').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t('limitPages',config.language):'Maximum eight pages';return;}
   config.pages.push({name:name||'Page',slots:blankSlots()});
   config.pageIndex=config.pages.length-1;
  }else if(op==='rename'){config.pages[config.pageIndex].name=name||'Page';}
  else if(op==='delete'){
-  if(config.pages.length===1){el('localSettingsMessage').textContent='At least one page required';return;}
-  if(!confirm('Delete this dashboard page?'))return;
+  if(config.pages.length===1){el('localSettingsMessage').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t('onePage',config.language):'At least one page required';return;}
+  if(!confirm(window.LiquidHomeL10n?window.LiquidHomeL10n.t('deletePageConfirm',config.language):'Delete this dashboard page?'))return;
   config.pages.splice(config.pageIndex,1);
   config.pageIndex=Math.min(config.pageIndex,config.pages.length-1);
  }
@@ -246,7 +247,7 @@ function localPageEdit(op){
 }
 function localPhotoUpload(file){
  if(!file||!/^image\//.test(file.type)||file.size>12*1024*1024){
-  el('localSettingsMessage').textContent='Choose a photo under 12 MB';return;
+  el('localSettingsMessage').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t('noPhoto',config.language):'Choose a photo under 12 MB';return;
  }
  var reader=new FileReader();
  reader.onload=function(){
@@ -258,8 +259,8 @@ function localPhotoUpload(file){
     canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
     config.bg=canvas.toDataURL('image/jpeg',.68);
     config.backgroundMode='custom';applyBackground();
-    if(save()){el('localSettingsMessage').textContent='Photo saved';el('localBgMode').value='custom';}
-   }catch(e){el('localSettingsMessage').textContent='Could not process photo';}
+    if(save()){el('localSettingsMessage').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t('photoSaved',config.language):'Photo saved';el('localBgMode').value='custom';}
+   }catch(e){el('localSettingsMessage').textContent=window.LiquidHomeL10n?window.LiquidHomeL10n.t('photoError',config.language):'Could not process photo';}
   };
   img.onerror=function(){el('localSettingsMessage').textContent='Unsupported image';};
   img.src=reader.result;
@@ -473,6 +474,7 @@ function applyLanguage(){
  el('pairTitle').textContent=config.setupComplete?c[1]:c[4];
  el('pairContinue').textContent=c[5]+' →';
  el('pairEnd').textContent=c[6];
+ if(window.LiquidHomeL10n){window.LiquidHomeL10n.apply(document.body,lang);window.LiquidHomeL10n.apply(el('localSettings'),lang);}
 }
 function renderSlot(i){var w=config.slots[i]||{type:'empty'},e=w.entity||'',st=states[e],html='',n=w.label||'';switch(w.type){case 'clock':html=iconMarkup(w,'◷','schedule')+'<div><div class="tinyClock"></div><p>'+escape(n||'Ur')+'</p></div>';break;case 'text':html=iconMarkup(w,'✦','notes')+'<div><b>'+escape(n||'Tekst')+'</b><p>'+escape(w.value||'')+'</p></div>';break;case 'sensor':html=iconMarkup(w,'◉','sensors')+'<div><b>'+escape(n||'Sensor')+'</b><div class="value">'+escape(st===undefined?'—':st)+'</div><p>'+escape(e)+'</p></div>';break;case 'light':case 'switch':case 'cover':html=iconMarkup(w,w.type==='light'?'💡':w.type==='cover'?'🪟':'🔌',w.type==='light'?'lightbulb':w.type==='cover'?'blinds':'toggle_on')+'<div><b>'+escape(n||(w.type==='light'?'Lys':w.type==='cover'?'Gardin':'Kontakt'))+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;case 'climate':case 'vacuum':case 'humidifier':case 'water_heater':case 'scene':case 'script':case 'automation':case 'button_entity':case 'number':case 'select':case 'lock':case 'valve':case 'remote':case 'camera':
 var defs={climate:['🌡️','thermostat'],vacuum:['🧹','robot_2'],humidifier:['💧','humidity_high'],water_heater:['♨️','water_heater'],scene:['🎬','movie'],script:['▶️','play_arrow'],automation:['⚙️','settings'],button_entity:['🔘','touch_app'],number:['🔢','tune'],select:['📋','list'],lock:['🔒','lock'],valve:['🚰','valve'],remote:['📺','tv'],camera:['📷','videocam']};
@@ -611,7 +613,7 @@ el('musicVolumeApply').onclick=function(){if(!activeMusicWidget)return;var v=Num
 el('musicPlayMedia').onclick=function(){if(activeMusicWidget)playConfiguredMedia(activeMusicWidget);};
 el('sleepBtn').onclick=function(){setScreen('saver');};
 var saverHoldTimer=null,saverHoldUsed=false;
-el('saver').addEventListener('touchstart',function(){saverHoldUsed=false;saverHoldTimer=setTimeout(function(){saverHoldUsed=true;localSettingsOpen();},950);},false);
+el('saver').addEventListener('touchstart',function(){saverHoldUsed=false;saverHoldTimer=setTimeout(function(){saverHoldUsed=true;saverHeld=true;localSettingsOpen();},950);},false);
 el('saver').addEventListener('touchend',function(){if(saverHoldTimer)clearTimeout(saverHoldTimer);},false);
 el('saver').addEventListener('touchmove',function(){if(saverHoldTimer)clearTimeout(saverHoldTimer);},false);
 el('deviceClose').onclick=closeDevicePanel;
@@ -625,7 +627,7 @@ el('deviceApply').onclick=function(){
 el('settingsBtn').onclick=localSettingsOpen;
 el('localCloseSettings').onclick=localSettingsClose;
 el('localPhoneEdit').onclick=function(){localSettingsClose();startPair();};
-el('localLanguage').onchange=function(){config.language=this.value;save();applyLanguage();updateTapHint();};
+el('localLanguage').onchange=function(){config.language=this.value;save();applyLanguage();updateTapHint();if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(el('localSettings'),config.language);};
 el('localBgMode').onchange=function(){config.backgroundMode=this.value;save();applyBackground();};
 el('localPhoto').onchange=function(){if(this.files&&this.files[0])localPhotoUpload(this.files[0]);};
 el('localIdle').onchange=function(){config.idle=Math.max(0,Math.min(120,parseInt(this.value,10)||0));save();};
