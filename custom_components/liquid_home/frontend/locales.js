@@ -62,7 +62,12 @@ function apply(root,locale){if(!root)return;var lang=words[locale]?locale:'en';
   var tag=node.tagName;
   if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA'||node.getAttribute('data-no-i18n')!==null)return;
   var key=node.getAttribute('data-i18n');
-  if(key){node.textContent=t(key,lang);return;}
+  if(key){
+ var keys=key.split(','),names=[];
+ for(var ki=0;ki<keys.length;ki++)names.push(t(keys[ki],lang));
+ node.textContent=(node.getAttribute('data-prefix')||'')+names.join(' / ');
+ return;
+}
   var attrs=['title','placeholder','aria-label'];
   for(var i=0;i<attrs.length;i++){
    var a=attrs[i],old=node.getAttribute('data-li-original-'+a);
