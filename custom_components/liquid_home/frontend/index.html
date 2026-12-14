@@ -505,7 +505,7 @@ function iconMarkup(w,emoji,defaultIcon){
 function applyLanguage(){
  var codes={
   en:['Customize with your phone','Edit with phone','Back to screensaver','Tap to open dashboard','Scan the QR code to start','Select a tile on your iPad','Finish editing'],
-  da:['Customize with your phone','Edit on phone','Back to screensaver','Tap to open dashboard','Scan QR koden for at begynde','Select a tile på iPad','Finish editing'],
+  da:['Tilpas med telefonen','Rediger med telefon','Tilbage til pauseskærm','Tryk for at åbne dashboardet','Scan QR koden for at begynde','Vælg et felt på iPad','Afslut redigering'],
   de:['Mit Telefon anpassen','Mit Telefon bearbeiten','Zum Bildschirmschoner','Tippen für Dashboard','QR-Code zum Start scannen','Kachel auf dem iPad wählen','Bearbeitung beenden'],
   fr:['Personnaliser avec téléphone','Modifier sur téléphone','Retour à la veille','Toucher pour le tableau de bord','Scannez le QR code','Choisir une tuile sur iPad','Terminer'],
   es:['Personaliza con tu teléfono','Editar en el teléfono','Volver al reloj','Toca para abrir el panel','Escanea el código QR','Elige un cuadro en iPad','Finalizar'],
@@ -513,7 +513,7 @@ function applyLanguage(){
   pt:['Personalize no telefone','Editar no telefone','Voltar ao relógio','Toque para abrir','Leia o código QR','Selecione um bloco no iPad','Terminar'],
   nl:['Aanpassen op je telefoon','Bewerken via telefoon','Terug naar klok','Tik voor dashboard','Scan de QR-code','Kies een tegel op de iPad','Klaar'],
   sv:['Anpassa med telefonen','Redigera med telefon','Tillbaka till klockan','Tryck för panelen','Skanna QR-koden','Välj en ruta på iPad','Avsluta'],
-  no:['Tilpass med telefon','Edit on phone','Tilbake til klokken','Trykk for oversikt','Skann QR-koden','Velg en rute på iPad','Ferdig'],
+  no:['Tilpass med telefon','Rediger med telefon','Tilbake til klokken','Trykk for oversikt','Skann QR-koden','Velg en rute på iPad','Ferdig'],
   fi:['Muokkaa puhelimella','Muokkaa puhelimella','Takaisin kelloon','Avaa näkymä','Skannaa QR-koodi','Valitse ruutu iPadista','Valmis'],
   pl:['Dostosuj na telefonie','Edytuj na telefonie','Powrót do zegara','Dotknij, aby otworzyć','Zeskanuj kod QR','Wybierz kafelek na iPadzie','Zakończ'],
   uk:['Налаштуйте з телефона','Редагувати з телефона','Назад до годинника','Торкніться для відкриття','Скануйте QR-код','Виберіть плитку на iPad','Готово'],
@@ -743,7 +743,7 @@ function scheduleLiveDevice(immediate){
 }
 el('prevPage').onclick=function(){changePage(-1);};
 el('nextPage').onclick=function(){changePage(1);};
-el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','If you hear a ding, Safari can play notification sounds.','🔊');};
+el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast(localText('testNotification'),localText('testSound'),'🔊');};
 el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{startPair();}};
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
 setInterval(function(){clock();if(screen==='dashboard'&&el('localSettings').style.display!=='block'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
