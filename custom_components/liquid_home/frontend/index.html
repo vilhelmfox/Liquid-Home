@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="da"><head>
+<html lang="en"><head>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Liquid Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#172b36"><link rel="apple-touch-icon" sizes="256x256" href="/liquid_home/logo.png"><link rel="icon" type="image/png" href="/liquid_home/logo.png"><title>Liquid Home v2.0.4</title>
+<meta http-equiv="Expires" content="0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Liquid Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#172b36"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link rel="apple-touch-icon" sizes="256x256" href="/liquid_home/logo.png"><link rel="icon" type="image/png" href="/liquid_home/logo.png"><title>Liquid Home v2.0.4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;overflow:hidden;position:relative;overscroll-behavior:none;-webkit-overflow-scrolling:auto;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:white;background:#18384a}button,input,select{font:inherit}button{cursor:pointer}button:focus{outline-color:#cef4ff}
 #backdrop{position:fixed;top:0;right:0;bottom:0;left:0;background:linear-gradient(160deg,#7dbac0 0%,#668f9e 31%,#2d6c6c 60%,#102c37 100%);z-index:0;overflow:hidden}
@@ -97,10 +98,16 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}}
 
 .brandHead{display:flex;align-items:center;gap:9px}.brandIcon{width:34px;height:34px;border-radius:9px;object-fit:cover;flex-shrink:0}.setupBrand{width:44px;height:44px;border-radius:12px;vertical-align:middle;margin-right:8px}.saverBrand{position:absolute;width:34px;height:34px;bottom:20px;left:50%;margin-left:-17px;opacity:.5;pointer-events:none}
+
+#pageNav{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
+#pageNav button{min-width:42px;min-height:32px;padding:2px 12px;color:#e8f7ff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);border-radius:14px;font-size:26px}
+#pageNav button:disabled{opacity:.3}#pageLabel{font-size:12px;min-width:92px;text-align:center;color:#e4f2ff}
+.material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:27px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+#grid{padding-bottom:42px}
 </style></head><body>
 <div id="backdrop"><div id="scenery"></div><div class="mountain far"></div><div class="mountain near"></div><div class="lake"></div><img id="bgPhoto" alt=""><div id="veil"></div></div>
-<div id="saver" class="screen" role="button" tabindex="0" aria-label="Pauseskærm"><img class="saverBrand" src="/liquid_home/logo.png" alt=""><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tryk for at åbne dashboardet</div></div>
-<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid"></div></div>
+<div id="saver" class="screen" role="button" tabindex="0" aria-label="Pauseskærm"><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tryk for at åbne dashboardet</div></div>
+<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid"></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel">Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
 <div id="toastStack" aria-live="polite"></div><div id="safariTip">Fjern Safari-toppen: Del → Føj til hjemmeskærm, åbn derefter ikonet</div>
 <div id="pairPanel"><div id="pairCard"><div id="setupIntro"><img class="setupBrand" src="/liquid_home/logo.png" alt=""> Velkommen til Liquid Home</div><h2 id="pairTitle">Tilpas med telefonen</h2><p><b>1.</b> Scan QR koden med din telefon.<br><b>2.</b> Luk dette vindue, og tryk på det felt på iPad'en, du vil ændre.<br><b>3.</b> Vælg indhold og gem på telefonen.</p><img id="pairQR" alt="QR kode til telefonens editor"><p id="pairStatus">Opretter sikker forbindelse …</p><button id="pairContinue" type="button">Vælg et felt på iPad →</button><button id="pairEnd" type="button">Afslut redigering</button></div></div>
 <div id="lightOverlay" role="dialog" aria-label="Avanceret lysstyring">
@@ -134,14 +141,47 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 </div></div>
 <script>
 (function(){'use strict';
-var KEY='liquid_home_v05',defaults={slots:[{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'}],rules:[],bg:'',idle:2,tapAction:'dashboard',backgroundMode:'default',setupComplete:false,natureIndex:-1,natureChangedAt:0};
+var KEY='liquid_home_v05',defaults={slots:[{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'}],rules:[],bg:'',idle:2,tapAction:'dashboard',backgroundMode:'default',setupComplete:false,natureIndex:-1,natureChangedAt:0,language:'en',pageIndex:0,pages:null};
 var musicStates={},entityAttributes={},config=defaults,token='',deviceId='',deviceKey='',states={},baseline=false,lastTouch=Date.now(),screen='saver',polling=false;
 try{var savedAuth=JSON.parse(localStorage.getItem('liquid_home_access')||'null');if(savedAuth&&savedAuth.id&&savedAuth.key){deviceId=savedAuth.id;deviceKey=savedAuth.key;token='local';}}catch(e){}
 var virginInstall=true;var pair={active:false,editing:false,id:'',key:'',selected:-1,rev:0,busy:false};
 function el(id){return document.getElementById(id)}
 function escape(s){return String(s===undefined?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Kunne ikke gemme','Billedet kan være for stort. Prøv et mindre foto.','⚠');return false;}}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}}
+function blankSlots(){return [{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'},{type:'empty'}];}
+function ensurePages(){
+ if(!config.pages||!config.pages.length||!Array.isArray(config.pages))config.pages=[{name:'Home',slots:config.slots||blankSlots()}];
+ if(typeof config.pageIndex!=='number'||config.pageIndex<0||config.pageIndex>=config.pages.length)config.pageIndex=0;
+ if(!config.pages[config.pageIndex].slots)config.pages[config.pageIndex].slots=blankSlots();
+ config.slots=config.pages[config.pageIndex].slots;
+ if(!config.language)config.language='en';
+}
+function syncPages(){
+ if(!pair.active)return;
+ pairRequest('POST','page/'+encodeURIComponent(pair.id),{
+  key:pair.key,page_index:config.pageIndex,page_name:config.pages[config.pageIndex].name,
+  pages_widgets:config.pages.map(function(p){return p.slots;})
+ },function(ok,r){if(!ok)toast('Page sync',r.error||'Unable to sync page','⚠');});
+}
+function updatePageNav(){
+ var n=config.pages.length;
+ el('pageLabel').textContent=config.pages[config.pageIndex].name+' · '+(config.pageIndex+1)+'/'+n;
+ el('prevPage').disabled=n<2;el('nextPage').disabled=n<2;
+}
+function changePage(delta){
+ var n=config.pages.length;if(n<2)return;
+ config.pageIndex=(config.pageIndex+delta+n)%n;
+ config.slots=config.pages[config.pageIndex].slots;
+ pair.selected=-1;save();draw();syncPages();
+}
+function handlePageAction(u){
+ var op=u.op,name=String(u.name||'Page').slice(0,48);
+ if(op==='add'&&config.pages.length<8){config.pages.push({name:name,slots:blankSlots()});config.pageIndex=config.pages.length-1;}
+ else if(op==='rename'){config.pages[config.pageIndex].name=name;}
+ else if(op==='delete'&&config.pages.length>1){config.pages.splice(config.pageIndex,1);config.pageIndex=Math.min(config.pageIndex,config.pages.length-1);}
+ config.slots=config.pages[config.pageIndex].slots;pair.selected=-1;save();draw();syncPages();
+}
+function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Kunne ikke gemme','Billedet kan være for stort. Prøv et mindre foto.','⚠');return false;}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}ensurePages();}
 function clock(){var d=new Date();var t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);el('glassClock').textContent=t;el('glassDate').textContent=d.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'});var cl=document.getElementsByClassName('tinyClock');for(var i=0;i<cl.length;i++)cl[i].textContent=t;}
 function tapDescription(){var a=config.tapAction||'dashboard';return a==='dashboard'?'Tryk for at åbne dashboardet':a==='qr'?'Tryk for QR kode':'Hold fingeren nede for QR kode';}
 function updateTapHint(){el('tapHint').textContent=tapDescription();}
@@ -270,7 +310,7 @@ function safeMusicPicture(src){
 }
 function renderSlot(i){var w=config.slots[i]||{type:'empty'},e=w.entity||'',st=states[e],html='',n=w.label||'';switch(w.type){case 'clock':html='<span class="ico">◷</span><div><div class="tinyClock"></div><p>'+escape(n||'Ur')+'</p></div>';break;case 'text':html='<span class="ico">✦</span><div><b>'+escape(n||'Tekst')+'</b><p>'+escape(w.value||'')+'</p></div>';break;case 'sensor':html='<span class="ico">◉</span><div><b>'+escape(n||'Sensor')+'</b><div class="value">'+escape(st===undefined?'—':st)+'</div><p>'+escape(e)+'</p></div>';break;case 'light':case 'switch':case 'cover':html='<span class="ico">'+(w.type==='light'?'💡':w.type==='cover'?'🪟':'🔌')+'</span><div><b>'+escape(n||(w.type==='light'?'Lys':w.type==='cover'?'Gardin':'Kontakt'))+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;case 'button':html='<span class="ico">◉</span><div><b>'+escape(n||'Knap')+'</b><p>'+escape(st===undefined?'Tryk for handling':st)+'</p></div>';break;case 'music':var ms=musicStates[e]||{},art=safeMusicPicture(ms.picture||'');html='<div class="musicArtwork" style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14);background-position:center;background-size:cover;'+(art?'background-image:url(&quot;'+escape(art)+'&quot;);':'')+'"></div><div><b>'+escape(n||'Musik')+'</b><p>'+escape(ms.title||'Ingen sang')+'</p><p>'+escape(ms.artist||'')+'</p><div class="musicPlayIndicator">'+(st==='playing'?'⏸':'▶')+'</div></div>';break;default:html='<span>＋</span>';}
 var d=document.createElement('button');d.className='slot '+(w.type==='empty'?'empty ':'')+(w.type==='music'?'musicbox':'');d.type='button';d.innerHTML=html;d.onclick=function(ev){if(holdConsumed){holdConsumed=false;return;}if(pair.active&&pair.editing){selectForPhone(i);return;}var action=ev.target.getAttribute('data-music');if(action){musicAction(w,action);return;}performTileAction(w,i,ev);};bindHold(d,w);return d;}
-function draw(){var g=el('grid');g.innerHTML='';for(var i=0;i<6;i++){var cell=renderSlot(i);if(pair.active&&pair.editing&&pair.selected===i)cell.className+=' pair-selected';g.appendChild(cell);}clock();}
+function draw(){updatePageNav();var g=el('grid');g.innerHTML='';for(var i=0;i<6;i++){var cell=renderSlot(i);if(pair.active&&pair.editing&&pair.selected===i)cell.className+=' pair-selected';g.appendChild(cell);}clock();}
 function refreshLiveValues(){var cells=el('grid').children;for(var i=0;i<cells.length&&i<6;i++){var w=config.slots[i]||{},e=w.entity||'',st=states[e],c=cells[i];if(w.type==='sensor'){var v=c.querySelector('.value');if(v)v.textContent=st===undefined?'—':st;}
 else if(w.type==='button'||w.type==='light'||w.type==='switch'||w.type==='cover'){var p=c.querySelector('p');if(p)p.textContent=st===undefined?'Tryk for handling':st;}
 else if(w.type==='music'){var ms=musicStates[e]||{},ps=c.querySelectorAll('p');if(ps.length>0)ps[0].textContent=ms.title||'Ingen sang';if(ps.length>1)ps[1].textContent=ms.artist||'';var b=c.querySelector('.musicPlayIndicator');if(b)b.textContent=st==='playing'?'⏸':'▶';var art=c.querySelector('.musicArtwork');if(art){var url=safeMusicPicture(ms.picture||'');art.style.backgroundImage=url?'url("'+url+'")':'none';}}
@@ -305,7 +345,7 @@ function startPair(){
   el('editBtn').textContent='✓';el('editBtn').title='Afslut redigering';pair.active=true;pair.editing=true;pair.id=r.id;pair.key=r.ipad_key;pair.rev=0;pair.selected=-1;
   el('pairQR').style.display='block';el('pairQR').src=r.qr;
   el('pairStatus').textContent='QR koden virker i 15 minutter. Telefonen skal være på samme Home Assistant adresse.';
-  document.body.className+=' pair-mode';draw();
+  document.body.className+=' pair-mode';draw();syncPages();
  });
 }
 function selectForPhone(index){
@@ -324,13 +364,15 @@ function pollPhoneChanges(){
   var updates=r.updates||[];
   for(var j=0;j<updates.length;j++){
    var u=updates[j];
-   if(u.type==='tap_action'&&['dashboard','qr','none'].indexOf(u.value)>=0){config.tapAction=u.value;save();updateTapHint();toast('Trykhandling opdateret','Ændret fra telefonen.','✓');}
+   if(u.type==='page_action'){handlePageAction(u);}
+   else if(u.type==='language'){config.language=u.value;save();applyLanguage();}
+   else if(u.type==='tap_action'&&['dashboard','qr','none'].indexOf(u.value)>=0){config.tapAction=u.value;save();updateTapHint();toast('Trykhandling opdateret','Ændret fra telefonen.','✓');}
    else if(u.type==='idle'){config.idle=u.value;save();toast('Pauseskærm','Tid gemt fra telefonen.','✓');}
    else if(u.type==='rules'){config.rules=u.value;save();toast('Notifikationer opdateret','Regler gemt fra telefonen.','✓');}
    else if(u.type==='test_notification'){notificationToast(u.title,u.body,u.emoji||'🔔');}
    else if(u.type==='background'){var previous=config.bg;config.bg=u.value;config.backgroundMode=u.value?'custom':'default';if(save())applyBackground();else config.bg=previous;}
    else if(u.type==='background_mode'){config.backgroundMode=u.value;config.natureIndex=-1;config.natureChangedAt=0;save();applyBackground();}
-   else if(u.type==='reset_all'){try{localStorage.removeItem(KEY);}catch(e){}config=JSON.parse(JSON.stringify(defaults));token='';deviceId='';deviceKey='';try{localStorage.removeItem('liquid_home_access');}catch(e){}states={};musicStates={};baseline=false;virginInstall=true;save();updateTapHint();applyBackground();draw();setScreen('saver');document.body.className+=' first-run';el('pairTitle').textContent='Scan QR koden for at komme i gang';el('pairPanel').style.display='block';toast('Nulstillet','Start opsætningen på telefonen.','✓');}
+   else if(u.type==='reset_all'){try{localStorage.removeItem(KEY);}catch(e){}config=JSON.parse(JSON.stringify(defaults));ensurePages();token='';deviceId='';deviceKey='';try{localStorage.removeItem('liquid_home_access');}catch(e){}states={};musicStates={};baseline=false;virginInstall=true;save();updateTapHint();applyBackground();draw();setScreen('saver');document.body.className+=' first-run';el('pairTitle').textContent='Scan QR koden for at komme i gang';el('pairPanel').style.display='block';toast('Nulstillet','Start opsætningen på telefonen.','✓');}
    else if(u.type==='setup_complete'){config.setupComplete=true;save();document.body.className=document.body.className.replace(' first-run','');el('pairPanel').style.display='none';setScreen('saver');toast('Klar!','Din Liquid Home er sat op. Tryk på uret for dashboardet.','✓');}
    else if(u.type==='device_authorization'){
       deviceId=u.id;deviceKey=u.key;token='local';
@@ -397,11 +439,13 @@ el('musicVolume').oninput=function(){el('musicVolumeValue').textContent=this.val
 el('musicVolumeApply').onclick=function(){if(!activeMusicWidget)return;var v=Number(el('musicVolume').value)/100;request('POST','services/media_player/volume_set',{entity_id:activeMusicWidget.entity,volume_level:v},function(ok,r){el('musicFeedback').textContent=ok?'✓ Lydstyrke indstillet':deviceError(r);});};
 el('musicPlayMedia').onclick=function(){if(activeMusicWidget)playConfiguredMedia(activeMusicWidget);};
 el('sleepBtn').onclick=function(){setScreen('saver');};
+el('prevPage').onclick=function(){changePage(-1);};
+el('nextPage').onclick=function(){changePage(1);};
 el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','Lydtest. Hvis du hører et ding, er lyden aktiveret i Safari.','🔊');};
 el('editBtn').onclick=function(){if(pair.active&&pair.editing){endPair();}else{startPair();}};
 document.addEventListener('touchstart',function(){lastTouch=Date.now();unlockNotificationAudio();},{passive:true});document.addEventListener('click',function(){lastTouch=Date.now();unlockNotificationAudio();});
 setInterval(function(){clock();if(screen==='dashboard'&&el('curtainOverlay').style.display!=='flex'&&el('lightOverlay').style.display!=='flex'&&el('musicOverlay').style.display!=='flex'&&config.idle>0&&Date.now()-lastTouch>config.idle*60000)setScreen('saver');},1000);
 setInterval(readStates,5000);setInterval(pollPhoneChanges,1100);setInterval(function(){cycleNature(false);},60000);
-load();updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
+load();applyLanguage();updateTapHint();applyBackground();clock();setScreen('saver');if(!config.setupComplete){setTimeout(startPair,400);}if(navigator.standalone===true)document.body.className='standalone';
 })();
 </script></body></html>
