@@ -114,7 +114,8 @@ button{-webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transiti
 <p class="muted">Efter du trykker Færdig, åbner du dashboardet på iPad'en. Scan QR koden igen, og tryk på det felt du vil indstille. På telefonen vælger du lys, gardiner, musik, sensor eller andet.</p>
 <p class="muted">Kort tryk på lys og gardiner styrer dem. Langt tryk åbner ekstra betjening.</p></div>
 <div class="nav"><button type="button" class="secondary" id="wizardBack">Back</button><button type="button" id="wizardNext">Continue</button></div>
-<div class="muted" id="wizardMessage"></div></div></div><script>
+<div class="muted" id="wizardMessage"></div></div></div><script src="/liquid_home/locales.js"></script>
+<script>
 (function(){'use strict';
 function el(x){return document.getElementById(x)}
 function qp(name){var m=new RegExp('[?&]'+name+'=([^&]+)').exec(location.search);return m?decodeURIComponent(m[1]):''}
@@ -358,6 +359,7 @@ function applyEditorLanguage(code){
  for(var i=0;i<ids.length;i++)el(ids[i]).textContent=l[i];
  document.documentElement.lang=code;
  document.documentElement.dir=code==='ar'?'rtl':'ltr';
+ if(window.LiquidHomeL10n)window.LiquidHomeL10n.apply(document.body,code);
 }
 el('appLanguage').onchange=function(){var lang=this.value;applyEditorLanguage(lang);saveChange({language:lang},'languageMessage');};
 
