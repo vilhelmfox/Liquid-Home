@@ -158,10 +158,10 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <button id="localTestRule" data-i18n="testSound" type="button">Test notification sound</button>
 </div>
 <section id="customCssSettings">
-<h3 id="customCssHeading">Custom CSS</h3>
-<p id="customCssHint">Optional. Overrides the default Braun style. Changes are saved on this iPad.</p>
+<h3 id="customCssHeading" data-i18n="cssTitle">Custom CSS</h3>
+<p id="customCssHint" data-i18n="cssHelp">Optional CSS overrides for this iPad. Preview before saving.</p>
 <textarea id="customCssInput" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="/* Example: .slot { border-color: #EA580C; } */"></textarea>
-<div class="settingsRow"><button id="customCssPreview" type="button">Preview CSS</button><button id="customCssSave" type="button">Save CSS</button><button id="customCssReset" type="button">Reset CSS</button></div>
+<div class="settingsRow"><button id="customCssPreview" type="button" data-i18n="cssPreview">Preview CSS</button><button id="customCssSave" type="button" data-i18n="cssSave">Save CSS</button><button id="customCssReset" type="button" data-i18n="cssReset">Reset CSS</button></div>
 </section>
 <p id="localSettingsMessage" data-no-i18n role="status"></p>
 <div class="settingsRow"><button id="localPhoneEdit" data-i18n="editPhone" type="button">Edit device tiles on phone</button><button id="localCloseSettings" data-i18n="done" type="button">Done</button></div>
@@ -618,6 +618,7 @@ function pollPhoneChanges(){
   for(var j=0;j<updates.length;j++){
    var u=updates[j];
    if(u.type==='page_action'){handlePageAction(u);}
+   else if(u.type==='custom_css'){if(typeof u.value==='string')saveUserCSS(u.value);}
    else if(u.type==='language'){config.language=u.value;save();applyLanguage();}
    else if(u.type==='tap_action'&&['dashboard','qr','none'].indexOf(u.value)>=0){config.tapAction=u.value;save();updateTapHint();toast('Trykhandling opdateret','Updated from your phone.','✓');}
    else if(u.type==='idle'){config.idle=u.value;save();toast('Screensaver','Tid gemt fra telefonen.','✓');}
