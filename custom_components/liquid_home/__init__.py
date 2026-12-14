@@ -34,6 +34,22 @@ ALLOWED_SERVICES = {
     "scene": {"turn_on"},
     "script": {"turn_on"},
     "media_player": {"media_play_pause", "media_play", "media_pause", "media_next_track", "media_previous_track", "play_media", "volume_set"},
+    "climate": {"set_temperature", "set_hvac_mode"},
+    "vacuum": {"start", "pause", "return_to_base", "stop"},
+    "humidifier": {"turn_on", "turn_off", "set_humidity"},
+    "water_heater": {"turn_on", "turn_off", "set_temperature"},
+    "automation": {"toggle", "turn_on", "turn_off"},
+    "button": {"press"},
+    "number": {"set_value"},
+    "input_number": {"set_value"},
+    "select": {"select_option"},
+    "input_select": {"select_option"},
+    "lock": {"lock"},
+    "siren": {"turn_off"},
+    "valve": {"open_valve", "close_valve", "set_valve_position"},
+    "remote": {"turn_on", "turn_off"},
+    "update": {"install"},
+
 }
 
 
@@ -182,7 +198,7 @@ class PairEntities(HomeAssistantView):
             return as_json(request, {"error": "Forbindelse udløbet"}, 403)
         if not item.get("authorized"):
             return as_json(request, {"error": "Godkend først med din Liquid Home kode"}, 403)
-        domains = {"light", "cover", "switch", "fan", "media_player", "sensor", "binary_sensor", "scene", "script", "climate", "input_boolean"}
+        domains = {"light", "cover", "switch", "fan", "media_player", "sensor", "binary_sensor", "scene", "script", "climate", "input_boolean", "lock", "vacuum", "humidifier", "water_heater", "automation", "button", "number", "input_number", "select", "input_select", "siren", "valve", "remote", "update", "camera", "alarm_control_panel", "device_tracker", "person", "weather", "sun", "calendar", "timer", "counter"}
         entities = [{"id": st.entity_id, "name": str(st.attributes.get("friendly_name") or st.entity_id)[:100], "domain": st.domain}
                     for st in self.hass.states.async_all() if st.domain in domains]
         entities.sort(key=lambda x: (x["domain"], x["name"].casefold()))
@@ -316,6 +332,10 @@ class DeviceProxy(HomeAssistantView):
                         attrs[k]=state.attributes.get(k)
                 if entity.startswith("cover."):
                     attrs["current_position"]=state.attributes.get("current_position")
+                if entity.startswith(("climate.", "number.", "input_number.", "select.", "input_select.", "humidifier.", "water_heater.", "valve.")):
+                    for k in ("min", "max", "step", "options", "temperature", "target_temp_low", "target_temp_high", "min_temp", "max_temp", "hvac_modes", "current_temperature", "humidity", "current_position"):
+                        if k in state.attributes:
+                            attrs[k] = state.attributes[k]
                 if entity.startswith("media_player."):
                     for k in ("media_title","media_artist","source","entity_picture","volume_level"):
                         attrs[k]=state.attributes.get(k, "")
@@ -331,7 +351,7 @@ class DeviceProxy(HomeAssistantView):
         domain=data.get("domain","");service=data.get("service","");payload=data.get("data",{})
         if domain not in ALLOWED_SERVICES or service not in ALLOWED_SERVICES[domain]:
             return as_json(request,{"error":"Handlingen er ikke tilladt"},403)
-        if not isinstance(payload,dict) or set(payload)-{"entity_id","brightness","rgb_color","position","media_content_id","media_content_type","volume_level"}:
+        if not isinstance(payload,dict) or set(payload)-{"entity_id","brightness","rgb_color","position","media_content_id","media_content_type","volume_level","temperature","humidity","value","option","hvac_mode"}:
             return as_json(request,{"error":"Ugyldige parametre"},400)
         entity=payload.get("entity_id","")
         if not isinstance(entity,str) or entity not in device.get("entities",[]) or not entity.startswith(domain+"."):
@@ -348,6 +368,22 @@ class DeviceProxy(HomeAssistantView):
             return as_json(request,{"error":"Ugyldigt medie"},400)
         if "media_content_type" in payload and (not isinstance(payload["media_content_type"],str) or len(payload["media_content_type"])>40):
             return as_json(request,{"error":"Ugyldig medietype"},400)
+        for numeric in ("temperature", "humidity", "value"):
+            if numeric in payload and (type(payload[numeric]) not in (int, float)
+                                       or not -100 <= payload[numeric] <= 150):
+                return as_json(request, {"error": "Invalid numeric value"}, 400)
+        for choice in ("option", "hvac_mode"):
+            if choice in payload and (not isinstance(payload[choice], str) or
+                                      not 1 <= len(payload[choice]) <= 100):
+                return as_json(request, {"error": "Invalid selection"}, 400)
+        if "option" in payload:
+            state = self.hass.states.get(entity)
+            if not state or payload["option"] not in state.attributes.get("options", []):
+                return as_json(request, {"error": "Selection unavailable"}, 400)
+        if "hvac_mode" in payload:
+            state = self.hass.states.get(entity)
+            if not state or payload["hvac_mode"] not in state.attributes.get("hvac_modes", []):
+                return as_json(request, {"error": "HVAC mode unavailable"}, 400)
         if not self.hass.services.has_service(domain, service):
             return as_json(request,{"error":"Service findes ikke"},404)
         try:
