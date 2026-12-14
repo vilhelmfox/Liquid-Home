@@ -102,6 +102,7 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 #pageNav{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
 #pageNav button{min-width:42px;min-height:32px;padding:2px 12px;color:#e8f7ff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.13);border-radius:14px;font-size:26px}
 #pageNav button:disabled{opacity:.3}#pageLabel{font-size:12px;min-width:92px;text-align:center;color:#e4f2ff}
+.slot .material-symbols-outlined{font-size:var(--tile-icon-size,32px)}.slot .ico{font-size:var(--tile-icon-size,32px)}
 .materialWrap{display:none;align-items:center;justify-content:center}.material-ready .materialWrap{display:inline-flex}.material-ready .emojiFallback{display:none}
 .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:27px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
 #grid{padding-bottom:42px}
@@ -129,7 +130,13 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 <div class="lightActions"><button id="curtainCloseAll">Luk helt</button><button id="curtainOpenAll">Åbn helt</button></div>
 <div class="lightActions"><button id="curtainDismiss">Tilbage</button><button id="curtainApply">Anvend position</button></div>
 <div id="curtainFeedback" class="muted" style="margin-top:9px;font-size:12px"></div>
-</div></div><div id="musicOverlay" role="dialog" aria-label="Musikstyring"><div id="musicCard">
+</div></div><div id="deviceOverlay" role="dialog" aria-label="Device controls" style="display:none;position:absolute;inset:0;top:0;right:0;bottom:0;left:0;z-index:45;background:rgba(2,12,25,.86);align-items:center;justify-content:center;padding:16px">
+<div id="deviceCard" style="max-width:460px;width:100%;border-radius:24px;padding:22px;background:#244660;border:1px solid rgba(255,255,255,.25)">
+<h2 id="deviceTitle">Device</h2><p id="deviceDescription"></p><div id="deviceControls"></div>
+<div id="deviceFeedback" style="font-size:13px;margin:12px 0"></div>
+<button id="deviceApply" type="button" style="width:100%;min-height:44px;margin:4px 0">Apply</button>
+<button id="deviceClose" type="button" style="width:100%;min-height:44px;margin:4px 0">Close</button></div></div>
+<div id="musicOverlay" role="dialog" aria-label="Musikstyring"><div id="musicCard">
 <div style="color:#bde4ff;font-size:12px;letter-spacing:2px">MUSIK</div><h2 id="musicPlayerTitle">Musik</h2>
 <div id="musicAlbumArt" style="width:110px;height:110px;margin:8px auto;background:rgba(255,255,255,.12);border-radius:20px;background-size:cover;background-position:center"></div>
 <p id="musicNowPlaying">Vælg en medieafspiller på telefonen.</p>
@@ -226,6 +233,15 @@ function tileService(entity,svc){
  request('POST','services/'+parts[0]+'/'+parts[1],{entity_id:entity},function(ok,result){toast(ok?'Handling udført':'Kunne ikke styre enheden',ok?entity:deviceError(result),ok?'✓':'⚠');});
 }
 function performTileAction(w,i,ev){
+ var kind=w.type,entity=w.entity||'',domain=entity.split('.')[0];
+ if(kind==='climate'||kind==='number'||kind==='select'||kind==='camera'){openDevicePanel(w);return;}
+ if(kind==='scene'||kind==='script'||kind==='button_entity'){tileService(entity,domain+'.'+(kind==='button_entity'?'press':'turn_on'));return;}
+ if(kind==='automation'){tileService(entity,'automation.toggle');return;}
+ if(kind==='lock'){tileService(entity,'lock.lock');return;} // unlock deliberately not exposed via HTTP
+ if(kind==='vacuum'){tileService(entity,'vacuum.'+(states[entity]==='cleaning'?'pause':'start'));return;}
+ if(kind==='humidifier'||kind==='water_heater'||kind==='remote'){tileService(entity,domain+'.'+(states[entity]==='on'?'turn_off':'turn_on'));return;}
+ if(kind==='valve'){tileService(entity,'valve.'+(states[entity]==='open'?'close_valve':'open_valve'));return;}
+
  if(w.type==='clock'||w.type==='sensor'||w.type==='text'||w.type==='empty')return;
  if(w.type==='music'){musicAction(w,'toggle');return;}
  if(w.type==='cover'){toggleCurtain(w.entity);return;}
@@ -288,13 +304,13 @@ function openLight(w){
 }
 function closeLight(){el('lightOverlay').style.display='none';lightEntity='';lastTouch=Date.now();}
 function bindHold(d,w){
- if(!isLightTile(w)&&!isCurtainTile(w)&&w.type!=='music')return;
+ if(!isLightTile(w)&&!isCurtainTile(w)&&w.type!=='music'&&['climate','vacuum','humidifier','water_heater','number','select','valve','remote','camera'].indexOf(w.type)<0)return;
  d.addEventListener('touchstart',function(ev){
    if((pair.active&&pair.editing)||el('lightOverlay').style.display==='flex'||el('curtainOverlay').style.display==='flex')return;
    var t=ev.touches&&ev.touches[0];if(!t)return;
    lightStartX=t.clientX;lightStartY=t.clientY;holdConsumed=false;
    if(holdTimer)clearTimeout(holdTimer);
-   holdTimer=setTimeout(function(){holdConsumed=true;holdTimer=null;if(isCurtainTile(w))openCurtain(w);else if(w.type==='music')openMusic(w);else openLight(w);},650);
+   holdTimer=setTimeout(function(){holdConsumed=true;holdTimer=null;if(isCurtainTile(w))openCurtain(w);else if(w.type==='music')openMusic(w);else if(isLightTile(w))openLight(w);else openDevicePanel(w);},650);
  },false);
  d.addEventListener('touchmove',function(ev){
    var t=ev.touches&&ev.touches[0];
@@ -303,8 +319,41 @@ function bindHold(d,w){
  function endHold(){if(holdTimer)clearTimeout(holdTimer);holdTimer=null;}
  d.addEventListener('touchend',endHold,false);
  d.addEventListener('touchcancel',endHold,false);
- d.addEventListener('contextmenu',function(ev){ev.preventDefault();if(!(pair.active&&pair.editing)){holdConsumed=true;if(isCurtainTile(w))openCurtain(w);else if(w.type==='music')openMusic(w);else openLight(w);}},false);
+ d.addEventListener('contextmenu',function(ev){ev.preventDefault();if(!(pair.active&&pair.editing)){holdConsumed=true;if(isCurtainTile(w))openCurtain(w);else if(w.type==='music')openMusic(w);else if(isLightTile(w))openLight(w);else openDevicePanel(w);}},false);
 }
+
+var activeDeviceWidget=null,activeDeviceMode='',activeDeviceService='';
+function openDevicePanel(w){
+ activeDeviceWidget=w;activeDeviceMode=w.type;activeDeviceService='';
+ var entity=w.entity||'',domain=entity.split('.')[0],a=entityAttributes[entity]||{},status=states[entity]||'—';
+ var controls=el('deviceControls');controls.innerHTML='';
+ el('deviceTitle').textContent=w.label||entity||'Device';
+ el('deviceDescription').textContent='State: '+status;
+ el('deviceFeedback').textContent='';
+ el('deviceApply').style.display='block';
+ if(['climate','number','humidifier','water_heater','valve'].indexOf(w.type)>=0){
+  var field=document.createElement('input'),label=document.createElement('label');
+  var config={climate:['temperature',a.min_temp||10,a.max_temp||35,a.temperature||20,0.5],number:['value',a.min===undefined?0:a.min,a.max===undefined?100:a.max,Number(status)||0,a.step||1],humidifier:['humidity',0,100,a.humidity||50,1],water_heater:['temperature',a.min_temp||30,a.max_temp||75,a.temperature||50,1],valve:['position',0,100,a.current_position||0,1]}[w.type];
+  label.textContent=config[0];field.type='range';field.id='genericSlider';field.min=config[1];field.max=config[2];field.step=config[4];field.value=config[3];field.style.width='100%';
+  var value=document.createElement('b');value.id='genericValue';value.textContent=field.value;
+  field.oninput=function(){value.textContent=this.value;};
+  controls.appendChild(label);controls.appendChild(value);controls.appendChild(field);
+  activeDeviceService={climate:'set_temperature',number:'set_value',humidifier:'set_humidity',water_heater:'set_temperature',valve:'set_valve_position'}[w.type];
+ }else if(w.type==='select'){
+  var sel=document.createElement('select');sel.id='genericSelect';sel.style.width='100%';sel.style.minHeight='44px';
+  var opts=a.options||[];for(var i=0;i<opts.length;i++){var o=document.createElement('option');o.textContent=opts[i];o.value=opts[i];sel.appendChild(o);}
+  if(opts.length)sel.value=status;
+  controls.appendChild(sel);activeDeviceService='select_option';
+ }else if(w.type==='vacuum'){
+  var btn=document.createElement('button');btn.textContent='Return to base';btn.type='button';btn.onclick=function(){tileService(entity,'vacuum.return_to_base');};controls.appendChild(btn);
+  activeDeviceService='start';
+ }else{
+  el('deviceDescription').textContent=w.type==='camera'?'Camera status only; live video requires Home Assistant authentication.':'This device does not offer extra settings.';
+  el('deviceApply').style.display='none';
+ }
+ el('deviceOverlay').style.display='flex';lastTouch=Date.now();
+}
+function closeDevicePanel(){el('deviceOverlay').style.display='none';activeDeviceWidget=null;lastTouch=Date.now();}
 function safeMusicPicture(src){
  if(typeof src!=='string')return '';
  return /^\/api\/media_player_proxy\/[a-z0-9_.-]+(?:\?[^\s"'<>]*)?$/.test(src)?src:'';
@@ -345,11 +394,16 @@ function applyLanguage(){
  el('pairContinue').textContent=c[5]+' →';
  el('pairEnd').textContent=c[6];
 }
-function renderSlot(i){var w=config.slots[i]||{type:'empty'},e=w.entity||'',st=states[e],html='',n=w.label||'';switch(w.type){case 'clock':html=iconMarkup(w,'◷','schedule')<div><div class="tinyClock"></div><p>'+escape(n||'Ur')+'</p></div>';break;case 'text':html=iconMarkup(w,'✦','notes')<div><b>'+escape(n||'Tekst')+'</b><p>'+escape(w.value||'')+'</p></div>';break;case 'sensor':html=iconMarkup(w,'◉','sensors')<div><b>'+escape(n||'Sensor')+'</b><div class="value">'+escape(st===undefined?'—':st)+'</div><p>'+escape(e)+'</p></div>';break;case 'light':case 'switch':case 'cover':html=iconMarkup(w,w.type==='light'?'💡':w.type==='cover'?'🪟':'🔌',w.type==='light'?'lightbulb':w.type==='cover'?'blinds':'toggle_on')<div><b>'+escape(n||(w.type==='light'?'Lys':w.type==='cover'?'Gardin':'Kontakt'))+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;case 'button':html=iconMarkup(w,'◉','touch_app')<div><b>'+escape(n||'Knap')+'</b><p>'+escape(st===undefined?'Tryk for handling':st)+'</p></div>';break;case 'music':var ms=musicStates[e]||{},art=safeMusicPicture(ms.picture||'');html=iconMarkup(w,'♫','music_note')+'<div class="musicArtwork" style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14);background-position:center;background-size:cover;'+(art?'background-image:url(&quot;'+escape(art)+'&quot;);':'')+'"></div><div><b>'+escape(n||'Musik')+'</b><p>'+escape(ms.title||'Ingen sang')+'</p><p>'+escape(ms.artist||'')+'</p><div class="musicPlayIndicator">'+(st==='playing'?'⏸':'▶')+'</div></div>';break;default:html=iconMarkup(w,'＋','add');}
-var d=document.createElement('button');d.className='slot '+(w.type==='empty'?'empty ':'')+(w.type==='music'?'musicbox':'');d.type='button';d.innerHTML=html;d.onclick=function(ev){if(holdConsumed){holdConsumed=false;return;}if(pair.active&&pair.editing){selectForPhone(i);return;}var action=ev.target.getAttribute('data-music');if(action){musicAction(w,action);return;}performTileAction(w,i,ev);};bindHold(d,w);return d;}
+function renderSlot(i){var w=config.slots[i]||{type:'empty'},e=w.entity||'',st=states[e],html='',n=w.label||'';switch(w.type){case 'clock':html=iconMarkup(w,'◷','schedule')<div><div class="tinyClock"></div><p>'+escape(n||'Ur')+'</p></div>';break;case 'text':html=iconMarkup(w,'✦','notes')<div><b>'+escape(n||'Tekst')+'</b><p>'+escape(w.value||'')+'</p></div>';break;case 'sensor':html=iconMarkup(w,'◉','sensors')<div><b>'+escape(n||'Sensor')+'</b><div class="value">'+escape(st===undefined?'—':st)+'</div><p>'+escape(e)+'</p></div>';break;case 'light':case 'switch':case 'cover':html=iconMarkup(w,w.type==='light'?'💡':w.type==='cover'?'🪟':'🔌',w.type==='light'?'lightbulb':w.type==='cover'?'blinds':'toggle_on')<div><b>'+escape(n||(w.type==='light'?'Lys':w.type==='cover'?'Gardin':'Kontakt'))+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;case 'climate':case 'vacuum':case 'humidifier':case 'water_heater':case 'scene':case 'script':case 'automation':case 'button_entity':case 'number':case 'select':case 'lock':case 'valve':case 'remote':case 'camera':
+var defs={climate:['🌡️','thermostat'],vacuum:['🧹','robot_2'],humidifier:['💧','humidity_high'],water_heater:['♨️','water_heater'],scene:['🎬','movie'],script:['▶️','play_arrow'],automation:['⚙️','settings'],button_entity:['🔘','touch_app'],number:['🔢','tune'],select:['📋','list'],lock:['🔒','lock'],valve:['🚰','valve'],remote:['📺','tv'],camera:['📷','videocam']};
+var def=defs[w.type]||['◉','home'];html=iconMarkup(w,def[0],def[1])+'<div><b>'+escape(n||e||w.type)+'</b><p>'+escape(st===undefined?'—':st)+'</p></div>';break;
+case 'button':html=iconMarkup(w,'◉','touch_app')<div><b>'+escape(n||'Knap')+'</b><p>'+escape(st===undefined?'Tryk for handling':st)+'</p></div>';break;case 'music':var ms=musicStates[e]||{},art=safeMusicPicture(ms.picture||'');html=iconMarkup(w,'♫','music_note')+'<div class="musicArtwork" style="width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.14);background-position:center;background-size:cover;'+(art?'background-image:url(&quot;'+escape(art)+'&quot;);':'')+'"></div><div><b>'+escape(n||'Musik')+'</b><p>'+escape(ms.title||'Ingen sang')+'</p><p>'+escape(ms.artist||'')+'</p><div class="musicPlayIndicator">'+(st==='playing'?'⏸':'▶')+'</div></div>';break;default:html=iconMarkup(w,'＋','add');}
+var d=document.createElement('button');d.className='slot '+(w.type==='empty'?'empty ':'')+(w.type==='music'?'musicbox':'');d.type='button';d.innerHTML=html;
+if(/^#[0-9a-f]{6}$/i.test(w.accent||''))d.style.borderColor=w.accent;
+if(['24','32','40'].indexOf(w.iconSize)>=0)d.style.setProperty('--tile-icon-size',w.iconSize+'px');d.onclick=function(ev){if(holdConsumed){holdConsumed=false;return;}if(pair.active&&pair.editing){selectForPhone(i);return;}var action=ev.target.getAttribute('data-music');if(action){musicAction(w,action);return;}performTileAction(w,i,ev);};bindHold(d,w);return d;}
 function draw(){updatePageNav();var g=el('grid');g.innerHTML='';for(var i=0;i<6;i++){var cell=renderSlot(i);if(pair.active&&pair.editing&&pair.selected===i)cell.className+=' pair-selected';g.appendChild(cell);}clock();}
 function refreshLiveValues(){var cells=el('grid').children;for(var i=0;i<cells.length&&i<6;i++){var w=config.slots[i]||{},e=w.entity||'',st=states[e],c=cells[i];if(w.type==='sensor'){var v=c.querySelector('.value');if(v)v.textContent=st===undefined?'—':st;}
-else if(w.type==='button'||w.type==='light'||w.type==='switch'||w.type==='cover'){var p=c.querySelector('p');if(p)p.textContent=st===undefined?'Tryk for handling':st;}
+else if(w.type!=='empty'&&w.type!=='clock'&&w.type!=='text'&&w.type!=='sensor'&&w.type!=='music'){var p=c.querySelector('p');if(p)p.textContent=st===undefined?'Tryk for handling':st;}
 else if(w.type==='music'){var ms=musicStates[e]||{},ps=c.querySelectorAll('p');if(ps.length>0)ps[0].textContent=ms.title||'Ingen sang';if(ps.length>1)ps[1].textContent=ms.artist||'';var b=c.querySelector('.musicPlayIndicator');if(b)b.textContent=st==='playing'?'⏸':'▶';var art=c.querySelector('.musicArtwork');if(art){var url=safeMusicPicture(ms.picture||'');art.style.backgroundImage=url?'url("'+url+'")':'none';}}
 }}
 function request(method,path,obj,cb){if(!deviceId||!deviceKey){cb(false,{error:'iPad er ikke godkendt endnu. Forbind den fra telefonen.'});return;}
@@ -476,6 +530,14 @@ el('musicVolume').oninput=function(){el('musicVolumeValue').textContent=this.val
 el('musicVolumeApply').onclick=function(){if(!activeMusicWidget)return;var v=Number(el('musicVolume').value)/100;request('POST','services/media_player/volume_set',{entity_id:activeMusicWidget.entity,volume_level:v},function(ok,r){el('musicFeedback').textContent=ok?'✓ Lydstyrke indstillet':deviceError(r);});};
 el('musicPlayMedia').onclick=function(){if(activeMusicWidget)playConfiguredMedia(activeMusicWidget);};
 el('sleepBtn').onclick=function(){setScreen('saver');};
+el('deviceClose').onclick=closeDevicePanel;
+el('deviceOverlay').onclick=function(ev){if(ev.target===el('deviceOverlay'))closeDevicePanel();};
+el('deviceApply').onclick=function(){
+ var w=activeDeviceWidget;if(!w||!activeDeviceService)return;var entity=w.entity,domain=entity.split('.')[0],payload={entity_id:entity};
+ if(activeDeviceService==='select_option'){payload.option=el('genericSelect').value;}
+ else if(el('genericSlider')){var v=Number(el('genericSlider').value),key=activeDeviceService==='set_temperature'?'temperature':activeDeviceService==='set_humidity'?'humidity':activeDeviceService==='set_valve_position'?'position':'value';payload[key]=key==='position'?Math.round(v):v;}
+ request('POST','services/'+domain+'/'+activeDeviceService,payload,function(ok,r){el('deviceFeedback').textContent=ok?'✓ Updated':deviceError(r);});
+};
 el('prevPage').onclick=function(){changePage(-1);};
 el('nextPage').onclick=function(){changePage(1);};
 el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','Lydtest. Hvis du hører et ding, er lyden aktiveret i Safari.','🔊');};
