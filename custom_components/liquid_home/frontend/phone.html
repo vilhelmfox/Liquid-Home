@@ -293,6 +293,71 @@ el('form').onsubmit=function(ev){
   el('save').disabled=false;el('message').textContent=ok?'✓ Gemt! Tryk på feltet på iPad for at prøve det.':(r.error||'Kunne ikke gemme');
  });
 };
+
+var materialNames=[];
+function updateIconPreview(){
+ var n=el('iconSearch').value.trim().toLowerCase().replace(/ /g,'_');
+ if(!/^[a-z0-9_]{1,48}$/.test(n))n='';
+ el('iconPreviewGlyph').textContent=n||'home';
+ el('iconPreviewName').textContent=n||'Default icon';
+}
+function searchIconNames(){
+ var input=el('iconSearch'),term=input.value.trim().toLowerCase().replace(/ /g,'_'),pick=el('iconResults');
+ pick.innerHTML='';
+ var normal=document.createElement('option');normal.value='';normal.textContent='Default icon';pick.appendChild(normal);
+ var found=0;
+ for(var i=0;i<materialNames.length;i++){
+  var n=materialNames[i];
+  if(term&&n.indexOf(term)<0)continue;
+  var o=document.createElement('option');o.value=n;o.textContent=n.replace(/_/g,' ');
+  pick.appendChild(o);found++;
+  if(found>=90)break;
+ }
+ updateIconPreview();
+}
+(function(){var xhr=new XMLHttpRequest();xhr.open('GET','/liquid_home/icons.json',true);
+ xhr.onreadystatechange=function(){if(xhr.readyState===4&&xhr.status===200){try{var names=JSON.parse(xhr.responseText);if(Array.isArray(names))materialNames=names;}catch(e){}searchIconNames();}};
+ xhr.send(null);
+})();
+el('iconSearch').oninput=searchIconNames;
+el('iconResults').onchange=function(){el('iconSearch').value=this.value;updateIconPreview();};
+function sendPageAction(op){
+ var name=el('newPageName').value.trim()||'Page';
+ if(op==='delete'&&!confirm('Delete the current dashboard page?'))return;
+ saveChange({page_action:{op:op,name:name}},'pageMessage',function(ok){if(ok)el('newPageName').value='';});
+}
+el('addPage').onclick=function(){sendPageAction('add');};
+el('renamePage').onclick=function(){sendPageAction('rename');};
+el('deletePage').onclick=function(){sendPageAction('delete');};
+var translations={
+ en:['Customize your dashboard','Select a tile on your iPad, then choose its content here.','Language','Dashboard pages','Use ‹ and › on the iPad to switch pages. Each page has six tiles.','Page name','＋ Add page','Rename current page','Delete current page','Tile type','Icon (search all Material Symbols)','Tile accent color','Icon size','Search devices','Choose a device','Save to iPad ✓'],
+ da:['Tilpas dit dashboard','Vælg et felt på iPad, og indstil det her.','Sprog','Dashboard sider','Skift side med ‹ og › på iPad. Hver side har seks felter.','Sidens navn','＋ Tilføj side','Omdøb siden','Slet siden','Felttype','Ikon (søg blandt alle Material Symbols)','Feltets farve','Ikonstørrelse','Søg efter enheder','Vælg enhed','Gem på iPad ✓'],
+ de:['Dashboard anpassen','Kachel auf dem iPad auswählen und hier bearbeiten.','Sprache','Dashboard-Seiten','Mit ‹ und › auf dem iPad Seiten wechseln.','Seitenname','＋ Seite hinzufügen','Seite umbenennen','Seite löschen','Kacheltyp','Symbol suchen','Akzentfarbe','Symbolgröße','Geräte suchen','Gerät wählen','Auf iPad speichern ✓'],
+ fr:['Personnaliser le tableau','Choisissez une tuile sur iPad et modifiez-la ici.','Langue','Pages du tableau','Utilisez ‹ et › pour changer de page.','Nom de la page','＋ Ajouter une page','Renommer la page','Supprimer la page','Type de tuile','Chercher une icône','Couleur','Taille de l’icône','Chercher un appareil','Choisir un appareil','Enregistrer ✓'],
+ es:['Personalizar panel','Elige un cuadro en iPad y edítalo aquí.','Idioma','Páginas','Usa ‹ y › para cambiar de página.','Nombre de página','＋ Añadir página','Renombrar página','Eliminar página','Tipo de cuadro','Buscar icono','Color','Tamaño de icono','Buscar dispositivos','Elegir dispositivo','Guardar ✓'],
+ it:['Personalizza dashboard','Seleziona un riquadro su iPad per modificarlo.','Lingua','Pagine','Usa ‹ e › per cambiare pagina.','Nome pagina','＋ Aggiungi pagina','Rinomina pagina','Elimina pagina','Tipo riquadro','Cerca icona','Colore','Dimensione icona','Cerca dispositivi','Seleziona dispositivo','Salva ✓'],
+ pt:['Personalizar painel','Escolha um bloco no iPad e edite aqui.','Idioma','Páginas','Use ‹ e › para mudar de página.','Nome da página','＋ Adicionar página','Renomear página','Excluir página','Tipo de bloco','Pesquisar ícone','Cor','Tamanho do ícone','Buscar dispositivos','Escolher dispositivo','Salvar ✓'],
+ nl:['Dashboard aanpassen','Kies een tegel op de iPad en pas hem hier aan.','Taal','Dashboardpagina’s','Gebruik ‹ en › om te wisselen.','Paginanaam','＋ Pagina toevoegen','Pagina hernoemen','Pagina verwijderen','Tegeltype','Pictogram zoeken','Accentkleur','Pictogramgrootte','Apparaten zoeken','Apparaat kiezen','Opslaan ✓'],
+ sv:['Anpassa din panel','Välj en ruta på iPad och redigera här.','Språk','Sidor','Använd ‹ och › för att byta sida.','Sidnamn','＋ Lägg till sida','Byt namn','Ta bort sida','Ruttyp','Sök ikon','Färg','Ikonstorlek','Sök enheter','Välj enhet','Spara ✓'],
+ no:['Tilpass panelet','Velg en rute på iPad og rediger her.','Språk','Sider','Bruk ‹ og › for å bytte side.','Sidenavn','＋ Legg til side','Gi nytt navn','Slett side','Rutetype','Søk ikon','Farge','Ikonstørrelse','Søk enheter','Velg enhet','Lagre ✓'],
+ fi:['Mukauta näkymää','Valitse ruutu iPadista ja muokkaa täällä.','Kieli','Sivut','Vaihda sivua painikkeilla ‹ ja ›.','Sivun nimi','＋ Lisää sivu','Nimeä uudelleen','Poista sivu','Ruututyyppi','Hae kuvake','Väri','Kuvakkeen koko','Hae laitteita','Valitse laite','Tallenna ✓'],
+ pl:['Dostosuj panel','Wybierz kafelek na iPadzie i edytuj go tutaj.','Język','Strony','Użyj ‹ i › do zmiany strony.','Nazwa strony','＋ Dodaj stronę','Zmień nazwę','Usuń stronę','Typ kafelka','Szukaj ikony','Kolor','Rozmiar ikony','Szukaj urządzeń','Wybierz urządzenie','Zapisz ✓'],
+ uk:['Налаштуйте панель','Оберіть плитку на iPad та налаштуйте її тут.','Мова','Сторінки','Змінюйте сторінки кнопками ‹ і ›.','Назва сторінки','＋ Додати','Перейменувати','Видалити','Тип плитки','Пошук іконки','Колір','Розмір іконки','Пошук пристроїв','Оберіть пристрій','Зберегти ✓'],
+ ja:['ダッシュボード設定','iPadでタイルを選んで編集します。','言語','ページ','‹ と › でページを変更します。','ページ名','＋ ページ追加','名前変更','削除','タイル種類','アイコン検索','色','サイズ','デバイス検索','デバイス選択','保存 ✓'],
+ zh:['自定义控制面板','在 iPad 上选择磁贴并在这里编辑。','语言','页面','使用 ‹ 和 › 切换页面。','页面名称','＋ 添加页面','重命名','删除','磁贴类型','搜索图标','颜色','图标尺寸','搜索设备','选择设备','保存 ✓'],
+ ko:['대시보드 설정','iPad에서 타일을 골라 편집하세요.','언어','페이지','‹ 및 › 로 페이지 전환.','페이지 이름','＋ 페이지 추가','이름 변경','페이지 삭제','타일 종류','아이콘 검색','색상','아이콘 크기','기기 검색','기기 선택','저장 ✓'],
+ ar:['تخصيص لوحة التحكم','حدد مربعاً على iPad لتعديله هنا.','اللغة','الصفحات','استخدم ‹ و › للتنقل.','اسم الصفحة','＋ إضافة صفحة','إعادة التسمية','حذف الصفحة','نوع المربع','البحث عن أيقونة','اللون','حجم الأيقونة','البحث عن الأجهزة','اختيار جهاز','حفظ ✓'],
+ hi:['डैशबोर्ड सेट करें','iPad पर टाइल चुनकर यहाँ बदलें।','भाषा','पेज','‹ और › से पेज बदलें।','पेज का नाम','＋ पेज जोड़ें','नाम बदलें','पेज हटाएँ','टाइल प्रकार','आइकन खोजें','रंग','आइकन आकार','डिवाइस खोजें','डिवाइस चुनें','सहेजें ✓']
+};
+function applyEditorLanguage(code){
+ var l=translations[code]||translations.en;
+ var ids=['studioTitle','studioHelp','languageTitle','pagesTitle','pagesHelp','pageNameLabel','addPage','renamePage','deletePage','kindLabel','iconSearchLabel','accentLabel','iconSizeLabel','deviceSearchLabel','deviceSelectLabel','save'];
+ for(var i=0;i<ids.length;i++)el(ids[i]).textContent=l[i];
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==='ar'?'rtl':'ltr';
+}
+el('appLanguage').onchange=function(){var lang=this.value;applyEditorLanguage(lang);saveChange({language:lang},'languageMessage');};
+
 el('wizardNext').onclick=wizardAdvance;
 el('wizardBack').onclick=function(){showWizardStep(Math.max(0,wizardStep-1));};
 var choices=el('wizard').querySelectorAll('[data-bg]');for(var ci=0;ci<choices.length;ci++)choices[ci].onclick=function(){setWizardBgChoice(this.getAttribute('data-bg'));};
