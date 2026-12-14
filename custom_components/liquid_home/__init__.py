@@ -48,7 +48,6 @@ ALLOWED_SERVICES = {
     "siren": {"turn_off"},
     "valve": {"open_valve", "close_valve", "set_valve_position"},
     "remote": {"turn_on", "turn_off"},
-    "update": {"install"},
 
 }
 
