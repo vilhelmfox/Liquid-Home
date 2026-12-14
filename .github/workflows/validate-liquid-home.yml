@@ -37,5 +37,17 @@ jobs:
           assert manifest['config_flow'] is True
           assert (root/'logo.png').exists()
           assert Path('custom_components/liquid_home/brand/icon.png').exists()
+          ipad = (root/'index.html').read_text(encoding='utf-8')
+          for element in ('settingsBtn','localCloseSettings','localPhoneEdit','localLanguage','localBgMode',
+                          'localPhoto','localIdle','localTap','localAddPage','localRenamePage',
+                          'localRemovePage','localAddRule','localTestRule'):
+              marker = "el('" + element + "')."
+              assert marker+'onclick=' in ipad or marker+'onchange=' in ipad, (
+                  'Missing iPad settings control handler: ' + element
+              )
+          for obsolete in ('id="lightApply"', 'id="curtainApply"', 'id="deviceApply"', 'id="musicVolumeApply"'):
+              assert obsolete not in ipad, 'Obsolete apply button: ' + obsolete
+          locale_js=(root/'locales.js').read_text(encoding='utf-8')
+          assert 'wizardWords' in locale_js and 'mainUIWords' in locale_js
           print('Liquid Home source validation passed; icon count:', len(icons))
           PY
