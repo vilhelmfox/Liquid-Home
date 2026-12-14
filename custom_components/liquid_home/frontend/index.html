@@ -106,10 +106,38 @@ button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 .materialWrap{display:none;align-items:center;justify-content:center}.material-ready .materialWrap{display:inline-flex}.material-ready .emojiFallback{display:none}
 .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:27px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
 #grid{padding-bottom:42px}
+
+#localSettings{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(7,22,37,.9);padding:12px;overflow:auto;-webkit-overflow-scrolling:touch;justify-content:center;align-items:flex-start}
+.localSettingsCard{max-width:570px;width:100%;margin:12px auto;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.32);background:rgba(30,67,92,.98);box-shadow:0 12px 45px rgba(0,0,0,.4)}
+.localSettingsCard h2{margin:0 0 8px}.localSettingsCard p{font-size:13px;line-height:1.4}.localSettingsCard h3{margin:16px 0 7px}
+.localSettingsCard label{display:block;font-size:13px;margin:12px 0 5px}
+.localSettingsCard select,.localSettingsCard input{width:100%;background:#102e47;color:#fff;min-height:40px;padding:8px;border:1px solid #7ba5bf;border-radius:11px}
+.localSettingsCard input[type=file]{font-size:13px}.settingsRow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.settingsRow button{flex:1;min-width:85px;min-height:42px;border-radius:12px;color:#0c243b;background:#cbe9ff;border:0;padding:8px}
+#localSettingsMessage{min-height:18px}
 </style></head><body>
 <div id="backdrop"><div id="scenery"></div><div class="mountain far"></div><div class="mountain near"></div><div class="lake"></div><img id="bgPhoto" alt=""><div id="veil"></div></div>
 <div id="saver" class="screen" role="button" tabindex="0" aria-label="Pauseskærm"><div id="glassClock">12:45</div><div id="glassDate"></div><div id="tapHint">Tryk for at åbne dashboardet</div></div>
-<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid"></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel">Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
+<div id="dashboard" class="screen"><div id="head"><div class="brandHead"><img src="/liquid_home/logo.png" alt="" class="brandIcon"><div><strong>Liquid Home</strong><small>Tilpas med telefonen</small></div></div><div id="headButtons"><button class="round" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button><button class="round" id="soundBtn" title="Afprøv notifikationslyden">🔊</button><button class="round" id="editBtn" title="Rediger med telefon">▦</button><button class="round" id="sleepBtn" title="Tilbage til pauseskærm">◌</button></div></div><div id="grid"></div><div id="pageNav"><button id="prevPage" type="button" aria-label="Previous page">‹</button><span id="pageLabel">Home · 1/1</span><button id="nextPage" type="button" aria-label="Next page">›</button></div></div>
+<div id="localSettings" role="dialog" aria-modal="true" aria-label="Dashboard settings" style="display:none">
+<div class="localSettingsCard">
+<h2 id="localSettingsHeading">Dashboard settings</h2>
+<p id="localSettingsHelp">Change screensaver, language and pages here. Configure device tiles using the phone QR editor.</p>
+<label for="localLanguage" id="localLanguageLabel">Language</label>
+<select id="localLanguage"><option value="en">English</option><option value="da">Dansk</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ja">日本語</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select>
+<label for="localBgMode" id="localBgModeLabel">Background</label>
+<select id="localBgMode"><option value="default">Built-in landscape</option><option value="nature">Nature photos (hourly)</option><option value="custom">My photo</option></select>
+<label id="localPhotoLabel" for="localPhoto">Choose a background photo</label><input id="localPhoto" type="file" accept="image/*">
+<label for="localIdle" id="localIdleLabel">Screensaver after minutes (0 = never)</label>
+<input id="localIdle" type="number" min="0" max="120" value="2">
+<label for="localTap" id="localTapLabel">Tap on screensaver</label>
+<select id="localTap"><option value="dashboard">Open dashboard</option><option value="qr">Open QR editor</option><option value="none">Do nothing</option></select>
+<h3 id="localPagesHeading">Pages</h3><div id="localPageLabel">Home · 1/1</div>
+<input id="localPageName" maxlength="48" placeholder="Page name">
+<div class="settingsRow"><button id="localAddPage" type="button">Add page</button><button id="localRenamePage" type="button">Rename</button><button id="localRemovePage" type="button">Delete</button></div>
+<p id="localSettingsMessage" role="status"></p>
+<div class="settingsRow"><button id="localPhoneEdit" type="button">Edit device tiles on phone</button><button id="localCloseSettings" type="button">Done</button></div>
+</div></div>
 <div id="toastStack" aria-live="polite"></div><div id="safariTip">Fjern Safari-toppen: Del → Føj til hjemmeskærm, åbn derefter ikonet</div>
 <div id="pairPanel"><div id="pairCard"><div id="setupIntro"><img class="setupBrand" src="/liquid_home/logo.png" alt=""> Velkommen til Liquid Home</div><h2 id="pairTitle">Tilpas med telefonen</h2><p><b>1.</b> Scan QR koden med din telefon.<br><b>2.</b> Luk dette vindue, og tryk på det felt på iPad'en, du vil ændre.<br><b>3.</b> Vælg indhold og gem på telefonen.</p><img id="pairQR" alt="QR kode til telefonens editor"><p id="pairStatus">Opretter sikker forbindelse …</p><button id="pairContinue" type="button">Vælg et felt på iPad →</button><button id="pairEnd" type="button">Afslut redigering</button></div></div>
 <div id="lightOverlay" role="dialog" aria-label="Avanceret lysstyring">
@@ -190,6 +218,54 @@ function handlePageAction(u){
 }
 function save(){try{if(config.pages&&config.pages[config.pageIndex])config.pages[config.pageIndex].slots=config.slots;localStorage.setItem(KEY,JSON.stringify(config));return true;}catch(e){toast('Kunne ikke gemme','Billedet kan være for stort. Prøv et mindre foto.','⚠');return false;}}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.slots&&s.slots.length===6){virginInstall=false;config=s;config.rules=config.rules||[];config.idle=config.idle===undefined?2:config.idle;config.bg=config.bg||'';config.tapAction=['dashboard','qr','none'].indexOf(config.tapAction)>=0?config.tapAction:'dashboard';if(!config.backgroundMode)config.backgroundMode='custom';if(config.setupComplete===undefined)config.setupComplete=true;}}catch(e){}ensurePages();}
+function localSettingsOpen(){
+ ensurePages();lastTouch=Date.now();el('localSettings').style.display='block';
+ el('localLanguage').value=config.language||'en';
+ el('localBgMode').value=config.backgroundMode||'default';
+ el('localIdle').value=config.idle===undefined?2:config.idle;
+ el('localTap').value=config.tapAction||'dashboard';
+ el('localPageLabel').textContent=config.pages[config.pageIndex].name+' · '+(config.pageIndex+1)+'/'+config.pages.length;
+ el('localPageName').value=config.pages[config.pageIndex].name;
+ el('localSettingsMessage').textContent='';
+}
+function localSettingsClose(){el('localSettings').style.display='none';lastTouch=Date.now();save();if(screen==='dashboard')draw();}
+function localPageEdit(op){
+ ensurePages();var name=(el('localPageName').value||'Page').trim().slice(0,48);
+ if(op==='add'){
+  if(config.pages.length>=8){el('localSettingsMessage').textContent='Maximum eight pages';return;}
+  config.pages.push({name:name||'Page',slots:blankSlots()});
+  config.pageIndex=config.pages.length-1;
+ }else if(op==='rename'){config.pages[config.pageIndex].name=name||'Page';}
+ else if(op==='delete'){
+  if(config.pages.length===1){el('localSettingsMessage').textContent='At least one page required';return;}
+  if(!confirm('Delete this dashboard page?'))return;
+  config.pages.splice(config.pageIndex,1);
+  config.pageIndex=Math.min(config.pageIndex,config.pages.length-1);
+ }
+ config.slots=config.pages[config.pageIndex].slots;save();draw();syncPages();localSettingsOpen();
+}
+function localPhotoUpload(file){
+ if(!file||!/^image\//.test(file.type)||file.size>12*1024*1024){
+  el('localSettingsMessage').textContent='Choose a photo under 12 MB';return;
+ }
+ var reader=new FileReader();
+ reader.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var canvas=document.createElement('canvas'),max=1280,r=Math.min(1,max/Math.max(img.width,img.height));
+   canvas.width=Math.max(1,Math.round(img.width*r));canvas.height=Math.max(1,Math.round(img.height*r));
+   try{
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    config.bg=canvas.toDataURL('image/jpeg',.68);
+    config.backgroundMode='custom';applyBackground();
+    if(save()){el('localSettingsMessage').textContent='Photo saved';el('localBgMode').value='custom';}
+   }catch(e){el('localSettingsMessage').textContent='Could not process photo';}
+  };
+  img.onerror=function(){el('localSettingsMessage').textContent='Unsupported image';};
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
 function clock(){var d=new Date();var t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);el('glassClock').textContent=t;el('glassDate').textContent=d.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long'});var cl=document.getElementsByClassName('tinyClock');for(var i=0;i<cl.length;i++)cl[i].textContent=t;}
 function tapDescription(){
  var a=config.tapAction||'dashboard',lang=config.language||'en';
@@ -534,6 +610,10 @@ el('musicVolume').oninput=function(){el('musicVolumeValue').textContent=this.val
 el('musicVolumeApply').onclick=function(){if(!activeMusicWidget)return;var v=Number(el('musicVolume').value)/100;request('POST','services/media_player/volume_set',{entity_id:activeMusicWidget.entity,volume_level:v},function(ok,r){el('musicFeedback').textContent=ok?'✓ Lydstyrke indstillet':deviceError(r);});};
 el('musicPlayMedia').onclick=function(){if(activeMusicWidget)playConfiguredMedia(activeMusicWidget);};
 el('sleepBtn').onclick=function(){setScreen('saver');};
+var saverHoldTimer=null,saverHoldUsed=false;
+el('saver').addEventListener('touchstart',function(){saverHoldUsed=false;saverHoldTimer=setTimeout(function(){saverHoldUsed=true;localSettingsOpen();},950);},false);
+el('saver').addEventListener('touchend',function(){if(saverHoldTimer)clearTimeout(saverHoldTimer);},false);
+el('saver').addEventListener('touchmove',function(){if(saverHoldTimer)clearTimeout(saverHoldTimer);},false);
 el('deviceClose').onclick=closeDevicePanel;
 el('deviceOverlay').onclick=function(ev){if(ev.target===el('deviceOverlay'))closeDevicePanel();};
 el('deviceApply').onclick=function(){
@@ -542,6 +622,17 @@ el('deviceApply').onclick=function(){
  else if(el('genericSlider')){var v=Number(el('genericSlider').value),key=activeDeviceService==='set_temperature'?'temperature':activeDeviceService==='set_humidity'?'humidity':activeDeviceService==='set_valve_position'?'position':'value';payload[key]=key==='position'?Math.round(v):v;}
  request('POST','services/'+domain+'/'+activeDeviceService,payload,function(ok,r){el('deviceFeedback').textContent=ok?'✓ Updated':deviceError(r);});
 };
+el('settingsBtn').onclick=localSettingsOpen;
+el('localCloseSettings').onclick=localSettingsClose;
+el('localPhoneEdit').onclick=function(){localSettingsClose();startPair();};
+el('localLanguage').onchange=function(){config.language=this.value;save();applyLanguage();updateTapHint();};
+el('localBgMode').onchange=function(){config.backgroundMode=this.value;save();applyBackground();};
+el('localPhoto').onchange=function(){if(this.files&&this.files[0])localPhotoUpload(this.files[0]);};
+el('localIdle').onchange=function(){config.idle=Math.max(0,Math.min(120,parseInt(this.value,10)||0));save();};
+el('localTap').onchange=function(){config.tapAction=this.value;save();updateTapHint();};
+el('localAddPage').onclick=function(){localPageEdit('add');};
+el('localRenamePage').onclick=function(){localPageEdit('rename');};
+el('localRemovePage').onclick=function(){localPageEdit('delete');};
 el('prevPage').onclick=function(){changePage(-1);};
 el('nextPage').onclick=function(){changePage(1);};
 el('soundBtn').onclick=function(){unlockNotificationAudio();playNotificationSound();toast('Notifikationslyd','Lydtest. Hvis du hører et ding, er lyden aktiveret i Safari.','🔊');};
